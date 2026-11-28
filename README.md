@@ -27,7 +27,7 @@ Sistem menerapkan arsitektur terpisah (*decoupled architecture*) dengan empat ko
 | **Frontend** | React, Tailwind CSS, ESC/POS 58 mm + RawBT |
 | **Backend** | Express.js, Joi (validasi skema), Prisma ORM, Neon PostgreSQL |
 | **AI Service** | Python (FastAPI / Flask), Gemini API, RapidFuzz |
-| **Data Science** | Python, Jupyter Notebook, Evaluasi Prompt & Anomali Timestamp |
+| **Data Science** | Google Forms, Google Sheets, Google Looker Studio (Microsoft Excel sebagai alternatif) |
 | **Perangkat Cetak** | HP Android (`/printer-mode`), Aplikasi RawBT, Thermal Printer Bluetooth 58 mm |
 
 ---
