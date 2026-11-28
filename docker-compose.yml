@@ -1,0 +1,105 @@
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: chickenMeetFrontend
+    ports:
+      - "${FRONTEND_PORT:-5173}:5173"
+    environment:
+      VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:4000/api/v1}
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+    networks:
+      - chickenMeetNetwork
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: chickenMeetBackend
+    ports:
+      - "${BACKEND_PORT:-4000}:4000"
+    environment:
+      NODE_ENV: ${NODE_ENV:-development}
+      PORT: 4000
+      DATABASE_URL: ${DATABASE_URL:-postgresql://postgres:postgres@postgres:5432/chicken_meet?schema=public}
+      AI_SERVICE_URL: http://ai-service:8000
+      AI_TIMEOUT_MS: ${AI_TIMEOUT_MS:-2500}
+      ADMIN_ACCESS_TOKEN: ${ADMIN_ACCESS_TOKEN:-chicken-meet-dev-token}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    depends_on:
+      - ai-service
+    networks:
+      - chickenMeetNetwork
+    restart: unless-stopped
+
+  ai-service:
+    build:
+      context: ./ai-service
+      dockerfile: Dockerfile
+    container_name: chickenMeetAiService
+    ports:
+      # Hanya dibuka di localhost untuk pengujian tim AI; komunikasi aplikasi tetap lewat jaringan internal Docker
+      - "127.0.0.1:${AI_SERVICE_PORT:-8000}:8000"
+    environment:
+      PORT: 8000
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.0-flash}
+    volumes:
+      - ./ai-service:/app
+    networks:
+      - chickenMeetNetwork
+    restart: unless-stopped
+
+  # Opsional: jalankan dengan `docker compose --profile local-db up` jika ingin pakai PostgreSQL lokal pengganti Neon
+  postgres:
+    image: postgres:16-alpine
+    container_name: chickenMeetPostgres
+    profiles:
+      - local-db
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-chicken_meet}
+    volumes:
+      - postgresData:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-chicken_meet}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - chickenMeetNetwork
+    restart: unless-stopped
+
+  # Opsional: jalankan dengan `docker compose --profile ds up` untuk membuka JupyterLab tim Data Science
+  data-science:
+    image: quay.io/jupyter/scipy-notebook:latest
+    container_name: chickenMeetDataScience
+    profiles:
+      - ds
+    ports:
+      - "${JUPYTER_PORT:-8888}:8888"
+    environment:
+      JUPYTER_ENABLE_LAB: "yes"
+    volumes:
+      - ./data-science:/home/jovyan/work
+    networks:
+      - chickenMeetNetwork
+
+networks:
+  chickenMeetNetwork:
+    driver: bridge
+
+volumes:
+  postgresData:

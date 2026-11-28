@@ -116,6 +116,37 @@ chicken-meet/
 
 ---
 
+## Menjalankan Proyek dengan Docker Compose
+
+Setelah masing-masing tim mengisi manifest dependensi (`frontend/package.json`, `backend/package.json`, dan `ai-service/requirements.txt`), seluruh layanan dapat dijalankan sekaligus dengan Docker Compose:
+
+1. Salin file `.env.example` menjadi `.env` di root repository lalu isi kredensial (`DATABASE_URL` Neon dan `GEMINI_API_KEY`):
+   ```bash
+   cp .env.example .env
+   ```
+2. Jalankan seluruh layanan utama (`frontend`, `backend`, `ai-service`):
+   ```bash
+   docker compose up --build
+   ```
+3. **Opsi tambahan (Profiles):**
+   - Pakai PostgreSQL lokal (tanpa Neon):
+     ```bash
+     docker compose --profile local-db up --build
+     ```
+   - Jalankan JupyterLab untuk tim Data Science (`http://localhost:8888`):
+     ```bash
+     docker compose --profile ds up
+     ```
+
+| Layanan | URL Lokal | Keterangan |
+| :--- | :--- | :--- |
+| **Frontend** | `http://localhost:5173` | React + Tailwind CSS (`/`, `/admin`, `/printer-mode`) |
+| **Backend API** | `http://localhost:4000` | Express.js + Prisma ORM (`/api/v1/*`) |
+| **AI Service** | `http://127.0.0.1:8000` | Python FastAPI/Flask (diakses Backend via `http://ai-service:8000`) |
+| **JupyterLab (`ds`)** | `http://localhost:8888` | Opsional untuk eksperimen tim Data Science |
+
+---
+
 ## Konvensi Pengembangan Tim
 
 1. **Penamaan Kode:** Gunakan gaya `camelCase` untuk variabel, fungsi, properti, dan file modul kode.
