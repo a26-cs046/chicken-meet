@@ -130,4 +130,5 @@ chicken-meet/
 
 ## Referensi Dokumen
 
-Simpan dan perbarui dokumen spesifikasi teknis (SRS, skema ERD, kontrak JSON lengkap, dan panduan konfigurasi RawBT) di dalam folder [`docs/`](./docs).
+- [Pembagian Tugas & Jadwal Tim (A26-CS046)](./docs/taskDistribution.md)
+- Simpan dan perbarui dokumen spesifikasi teknis lainnya (SRS, skema ERD, kontrak JSON lengkap, dan panduan konfigurasi RawBT) di dalam folder [`docs/`](./docs).
