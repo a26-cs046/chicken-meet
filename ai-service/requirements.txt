@@ -1,0 +1,13 @@
+# Web framework & ASGI server
+fastapi>=0.115.0,<1.0.0
+uvicorn[standard]>=0.34.0,<1.0.0
+pydantic>=2.10.0,<3.0.0
+python-dotenv>=1.0.1,<2.0.0
+
+# AI & Smart Search (sesuai SRS)
+google-genai>=1.7.0,<2.0.0
+rapidfuzz>=3.12.0,<4.0.0
+
+# Pengujian API
+pytest>=8.3.0,<9.0.0
+httpx>=0.28.0,<1.0.0

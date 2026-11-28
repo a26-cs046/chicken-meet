@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Environment variables (jangan pernah commit API key / kredensial DB)
+.env
+.env.local
+.env.*.local
+
+# Build & cache
+dist/
+build/
+.vite/
+.ipynb_checkpoints/
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
