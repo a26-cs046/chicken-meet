@@ -12,6 +12,8 @@ class PreprocessResult:
     is_empty: bool
     applied_steps: list[str]
 
+
+# Kamus normalisasi singkatan & bahasa informal umum pada catatan pesanan F&B
 SLANG_MAP: Dict[str, str] = {
     "ga": "tidak",
     "gak": "tidak",
@@ -71,6 +73,7 @@ SLANG_MAP: Dict[str, str] = {
     "plstk": "plastik",
 }
 
+# Daftar frasa yang dianggap tidak memiliki instruksi pesanan
 EMPTY_MARKERS = {
     "",
     "-",
@@ -209,6 +212,10 @@ def preprocess_order_note(raw_note: str, apply_slang_norm: bool = True) -> Prepr
         applied_steps=steps,
     )
 
+
+# ==========================================
+# CONTOH PENGGUNAAN & UJI CEPAT
+# ==========================================
 if __name__ == "__main__":
     sample_notes = [
         "  bang nasinya stgh aja,, sambel dipisahin ya!! yg 1 ga pake bwg   ",
