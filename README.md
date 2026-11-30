@@ -14,7 +14,7 @@ Sistem menerapkan arsitektur terpisah (*decoupled architecture*) dengan empat ko
    - `/printer-mode` : Halaman khusus HP Android toko untuk *auto-polling* antrean cetak dan mengirim perintah ESC/POS 58 mm ke **RawBT**
 2. **Backend REST API (`backend/`)** — Gerbang tunggal (*single gateway*) untuk seluruh komunikasi data, validasi input, kalkulasi harga *server-side*, mekanisme anti *double-submit* (`Idempotency-Key`), manajemen antrean cetak (`PrintJob`), pencatatan *timestamp*, serta perantara ke AI Service.
 3. **AI Service (`ai-service/`)** — Layanan internal terisolasi untuk ekstraksi catatan pesanan tidak terstruktur (NLP), rekomendasi menu pendamping, dan *Smart Search* toleran *typo*.
-4. **Data Science (`data-science/`)** — penyusunan kuesioner Google Form untuk memvalidasi kebutuhan sistem pemesanan web dari sisi pelanggan dan UMKM, penyusunan *dataset* simulasi log pesanan, *data cleaning*, perhitungan **Order Lead Time** dan **Order Accuracy**, validasi hasil dengan kunci skenario, serta *dashboard* evaluasi di Looker Studio.
+4. **Data Science (`data-science/`)** — penyusunan kuesioner Google Form untuk memvalidasi kebutuhan sistem pemesanan web dari sisi pelanggan dan UMKM, penyusunan *dataset* simulasi log pesanan, *data cleaning*, perhitungan Order Lead Time dan Order Accuracy, validasi hasil dengan kunci skenario, serta *dashboard* evaluasi di Looker Studio.
 
 > **Catatan Arsitektur:** Frontend **tidak diperbolehkan** memanggil `ai-service` secara langsung. Seluruh permintaan harus melewati Backend REST API (`/api/v1/...`).
 
