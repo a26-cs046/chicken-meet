@@ -1,0 +1,942 @@
+order_id,item_no,menu,varian,qty,unit_price,subtotal,notes,kunci_item,baris_rekaman,menu_tercatat,varian_rekaman,varian_cocok,qty_rekaman,qty_cocok,harga_rekaman,harga_cocok,catatan_rekaman,catatan_cocok,item_sesuai,pesanan_dievaluasi,alur_pemesanan
+ORD-0001,1,Ceker Mercon,Mercon,2,Rp15.000,Rp30.000,,ORD-0001|Ceker Mercon|1,1,Ya,Mercon,Ya,2,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0001,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0001|Nasi Daun Jeruk|1,2,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0002,1,Ceker Tanpa Tulang Mercon,Mercon,1,Rp18.000,Rp18.000,,ORD-0002|Ceker Tanpa Tulang Mercon|1,3,Ya,Mercon,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0002,2,Chicken Wings Goreng (3 pcs),Sambal Matah,1,Rp18.000,Rp18.000,,ORD-0002|Chicken Wings Goreng (3 pcs)|1,4,Ya,Sambal Matah,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0003,1,Chicken Wings Goreng (3 pcs),Sambal Matah,1,Rp18.000,Rp18.000,sendoknya 2 ya,ORD-0003|Chicken Wings Goreng (3 pcs)|1,5,Ya,Sambal Matah,Ya,1,Ya,Rp18.000,Ya,sendoknya 2 ya,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0003,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0003|Nasi Daun Jeruk|1,6,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0004,1,Ceker Mercon,Biasa,1,Rp15.000,Rp15.000,,ORD-0004|Ceker Mercon|1,7,Ya,Biasa,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0004,2,Ceker Mercon,Mercon,1,Rp15.000,Rp15.000,,ORD-0004|Ceker Mercon|2,8,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0004,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0004|Nasi Daun Jeruk|1,9,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0004,4,Good Day,-,1,Rp5.000,Rp5.000,,ORD-0004|Good Day|1,10,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0005,1,Ceker Mercon,Biasa,3,Rp15.000,Rp45.000,,ORD-0005|Ceker Mercon|1,11,Ya,Biasa,Ya,3,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0005,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0005|Nasi Daun Jeruk|1,12,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0006,1,Ceker Mercon,Woku,1,Rp15.000,Rp15.000,,ORD-0006|Ceker Mercon|1,13,Ya,Woku,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0007,1,Chicken Wings Goreng (3 pcs),Tanpa Sambal,1,Rp18.000,Rp18.000,,ORD-0007|Chicken Wings Goreng (3 pcs)|1,15,Ya,Tanpa Sambal,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0007,2,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0007|Nasi Daun Jeruk|1,16,Ya,-,Ya,2,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0007,3,Teh Pucuk,-,1,Rp5.000,Rp5.000,,ORD-0007|Teh Pucuk|1,17,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0008,1,Chicken Wings Goreng (3 pcs),Sambal Matah,1,Rp18.000,Rp18.000,pedesnya jangan kebangetan,ORD-0008|Chicken Wings Goreng (3 pcs)|1,18,Ya,Sambal Matah,Ya,1,Ya,Rp18.000,Ya,pedesnya jangan kebangetan,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0008,2,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0008|Nutrisari|1,19,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0009,1,Sayap Mercon (3 pcs),Mercon,2,Rp20.000,Rp40.000,,ORD-0009|Sayap Mercon (3 pcs)|1,20,Ya,Mercon,Ya,2,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0009,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0009|Nasi Daun Jeruk|1,,Tidak,,,,,,,,,Tidak,Ya,Manual (WA diteruskan)
+ORD-0010,1,Chicken Pop (M),-,1,Rp12.000,Rp12.000,,ORD-0010|Chicken Pop (M)|1,21,Ya,-,Ya,1,Ya,Rp12.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0010,2,Sayap Mercon (3 pcs),Mercon,1,Rp20.000,Rp20.000,,ORD-0010|Sayap Mercon (3 pcs)|1,22,Ya,Mercon,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0010,3,Ceker Mercon,Mercon,1,Rp15.000,Rp15.000,,ORD-0010|Ceker Mercon|1,23,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0011,1,Bakso Mercon,Biasa,1,Rp15.000,Rp15.000,ok,ORD-0011|Bakso Mercon|1,24,Ya,Biasa,Ya,1,Ya,Rp15.000,Ya,ok,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0012,1,Sayap Mercon (3 pcs),Woku,1,Rp20.000,Rp20.000,,ORD-0012|Sayap Mercon (3 pcs)|1,25,Ya,Woku,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0012,2,Bakso Mercon,Mercon,1,Rp15.000,Rp15.000,,ORD-0012|Bakso Mercon|1,26,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0013,1,Ceker Tanpa Tulang Mercon,Woku,2,Rp18.000,Rp36.000,kuahnya dikit aja,ORD-0013|Ceker Tanpa Tulang Mercon|1,27,Ya,Woku,Ya,2,Ya,Rp18.000,Ya,kuahnya dikit aja,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0013,2,Sayap Mercon (3 pcs),Mercon,3,Rp20.000,Rp60.000,,ORD-0013|Sayap Mercon (3 pcs)|1,28,Ya,Mercon,Ya,3,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0014,1,Kulit Crispy,-,2,Rp10.000,Rp20.000,,ORD-0014|Kulit Crispy|1,29,Ya,-,Ya,2,Ya,Rp10.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0014,2,Air Mineral,-,1,Rp4.000,Rp4.000,,ORD-0014|Air Mineral|1,30,Ya,-,Ya,1,Ya,Rp4.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0015,1,Sayap Mercon (3 pcs),Biasa,1,Rp20.000,Rp20.000,,ORD-0015|Sayap Mercon (3 pcs)|1,31,Ya,Biasa,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0015,2,Sayap Mercon (3 pcs),Woku,1,Rp20.000,Rp20.000,,ORD-0015|Sayap Mercon (3 pcs)|2,32,Ya,Woku,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0015,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0015|Nasi Daun Jeruk|1,33,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0015,4,Air Mineral,-,1,Rp4.000,Rp4.000,,ORD-0015|Air Mineral|1,34,Ya,-,Ya,1,Ya,Rp4.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0016,1,Ceker Mercon,Mercon,1,Rp15.000,Rp15.000,,ORD-0016|Ceker Mercon|1,35,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0016,2,Ceker Tanpa Tulang Mercon,Woku,1,Rp18.000,Rp18.000,,ORD-0016|Ceker Tanpa Tulang Mercon|1,36,Ya,Woku,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0016,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0016|Nasi Daun Jeruk|1,37,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0016,4,Good Day,-,2,Rp5.000,Rp10.000,,ORD-0016|Good Day|1,38,Ya,-,Ya,2,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0017,1,Chicken Pop (M),-,1,Rp12.000,Rp12.000,,ORD-0017|Chicken Pop (M)|1,39,Ya,-,Ya,1,Ya,Rp12.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0017,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0017|Nasi Daun Jeruk|1,40,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0018,1,Chicken Wings Goreng (3 pcs),Sambal Matah,1,Rp18.000,Rp18.000,,ORD-0018|Chicken Wings Goreng (3 pcs)|1,41,Ya,Sambal Matah,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0019,1,Chicken Pop (M),-,1,Rp12.000,Rp12.000,,ORD-0019|Chicken Pop (M)|1,42,Ya,-,Ya,1,Ya,Rp12.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0019,2,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0019|Nasi Daun Jeruk|1,43,Ya,-,Ya,2,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0019,3,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0019|Nutrisari|1,44,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0020,1,Sayap Mercon (3 pcs),Woku,1,Rp20.000,Rp20.000,,ORD-0020|Sayap Mercon (3 pcs)|1,45,Ya,Woku,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0020,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0020|Nasi Daun Jeruk|1,46,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0021,1,Chicken Wings Goreng (3 pcs),Sambal Matah,3,Rp18.000,Rp54.000,,ORD-0021|Chicken Wings Goreng (3 pcs)|1,,Tidak,,,,,,,,,Tidak,Tidak,Manual (WA diteruskan)
+ORD-0021,2,Sayap Mercon (3 pcs),Biasa,2,Rp20.000,Rp40.000,,ORD-0021|Sayap Mercon (3 pcs)|1,,Tidak,,,,,,,,,Tidak,Tidak,Manual (WA diteruskan)
+ORD-0021,3,Good Day,-,1,Rp5.000,Rp5.000,,ORD-0021|Good Day|1,,Tidak,,,,,,,,,Tidak,Tidak,Manual (WA diteruskan)
+ORD-0022,1,Ceker Mercon,Mercon,1,Rp15.000,Rp15.000,,ORD-0022|Ceker Mercon|1,47,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0022,2,Sayap Mercon (3 pcs),Woku,3,Rp20.000,Rp60.000,,ORD-0022|Sayap Mercon (3 pcs)|1,48,Ya,Woku,Ya,3,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0023,1,Ceker Mercon,Biasa,2,Rp15.000,Rp30.000,nasinya dipisah ya,ORD-0023|Ceker Mercon|1,49,Ya,Biasa,Ya,2,Ya,Rp15.000,Ya,nasinya dipisah ya,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0023,2,Teh Pucuk,-,1,Rp5.000,Rp5.000,,ORD-0023|Teh Pucuk|1,50,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0024,1,Chicken Wings Goreng (3 pcs),Sambal Matah,3,Rp18.000,Rp54.000,nasinya dipisah ya,ORD-0024|Chicken Wings Goreng (3 pcs)|1,51,Ya,Tanpa Sambal,Tidak,3,Ya,Rp18.000,Ya,nasinya dipisah ya,Ya,Tidak,Ya,Manual (WA diteruskan)
+ORD-0024,2,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0024|Nutrisari|1,52,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0025,1,Sayap Mercon (3 pcs),Mercon,1,Rp20.000,Rp20.000,pedesnya jangan kebangetan,ORD-0025|Sayap Mercon (3 pcs)|1,53,Ya,Mercon,Ya,1,Ya,Rp20.000,Ya,pedesnya jangan kebangetan,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0026,1,Ceker Mercon,Woku,1,Rp15.000,Rp15.000,,ORD-0026|Ceker Mercon|1,54,Ya,Woku,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0026,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0026|Nasi Daun Jeruk|1,55,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0027,1,Kulit Crispy,-,3,Rp10.000,Rp30.000,,ORD-0027|Kulit Crispy|1,56,Ya,-,Ya,2,Tidak,Rp10.000,Ya,,Ya,Tidak,Ya,Manual (WA diteruskan)
+ORD-0027,2,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0027|Nasi Daun Jeruk|1,57,Ya,-,Ya,2,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0028,1,Sayap Mercon (3 pcs),Biasa,1,Rp20.000,Rp20.000,extra pedes ya kak,ORD-0028|Sayap Mercon (3 pcs)|1,58,Ya,Biasa,Ya,1,Ya,Rp20.000,Ya,extra pedes ya kak,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0028,2,Ceker Tanpa Tulang Mercon,Biasa,1,Rp18.000,Rp18.000,,ORD-0028|Ceker Tanpa Tulang Mercon|1,59,Ya,Biasa,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0028,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0028|Nasi Daun Jeruk|1,,Tidak,,,,,,,,,Tidak,Ya,Manual (WA diteruskan)
+ORD-0029,1,Bakso Mercon,Mercon,1,Rp15.000,Rp15.000,,ORD-0029|Bakso Mercon|1,60,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0029,2,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0029|Nutrisari|1,61,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0030,1,Sayap Mercon (3 pcs),Biasa,1,Rp20.000,Rp20.000,,ORD-0030|Sayap Mercon (3 pcs)|1,62,Ya,Biasa,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0030,2,Ceker Tanpa Tulang Mercon,Mercon,1,Rp18.000,Rp18.000,,ORD-0030|Ceker Tanpa Tulang Mercon|1,,Tidak,,,,,,,,,Tidak,Ya,Manual (WA diteruskan)
+ORD-0030,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0030|Nasi Daun Jeruk|1,63,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0031,1,Bakso Mercon,Mercon,2,Rp15.000,Rp30.000,,ORD-0031|Bakso Mercon|1,64,Ya,Mercon,Ya,2,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0031,2,Bakso Mercon,Biasa,1,Rp15.000,Rp15.000,,ORD-0031|Bakso Mercon|2,65,Ya,Biasa,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0031,3,Chicken Wings Goreng (3 pcs),Tanpa Sambal,1,Rp18.000,Rp18.000,,ORD-0031|Chicken Wings Goreng (3 pcs)|1,66,Ya,Tanpa Sambal,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0031,4,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0031|Nasi Daun Jeruk|1,67,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0032,1,Chicken Wings Goreng (3 pcs),Sambal Matah,3,Rp18.000,Rp54.000,,ORD-0032|Chicken Wings Goreng (3 pcs)|1,69,Ya,Sambal Matah,Ya,3,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0032,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0032|Nasi Daun Jeruk|1,70,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0032,3,Teh Pucuk,-,1,Rp5.000,Rp5.000,,ORD-0032|Teh Pucuk|1,71,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0033,1,Sayap Mercon (3 pcs),Mercon,2,Rp20.000,Rp40.000,,ORD-0033|Sayap Mercon (3 pcs)|1,72,Ya,Mercon,Ya,2,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0033,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0033|Nasi Daun Jeruk|1,73,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0033,3,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0033|Nutrisari|1,74,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0034,1,Ceker Mercon,Woku,1,Rp15.000,Rp15.000,nasinya dipisah ya,ORD-0034|Ceker Mercon|1,75,Ya,Biasa,Tidak,1,Ya,Rp15.000,Ya,nasinya dipisah ya,Ya,Tidak,Ya,Manual (WA diteruskan)
+ORD-0034,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0034|Nasi Daun Jeruk|1,76,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0035,1,Ceker Mercon,Biasa,1,Rp15.000,Rp15.000,nasinya dipisah ya,ORD-0035|Ceker Mercon|1,77,Ya,Biasa,Ya,1,Ya,Rp15.000,Ya,nasinya dipisah ya,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0035,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0035|Nasi Daun Jeruk|1,78,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0036,1,Ceker Tanpa Tulang Mercon,Mercon,1,Rp18.000,Rp18.000,,ORD-0036|Ceker Tanpa Tulang Mercon|1,79,Ya,Mercon,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0036,2,Chicken Wings Goreng (3 pcs),Tanpa Sambal,1,Rp18.000,Rp18.000,,ORD-0036|Chicken Wings Goreng (3 pcs)|1,80,Ya,Tanpa Sambal,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0036,3,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0036|Nasi Daun Jeruk|1,81,Ya,-,Ya,2,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0037,1,Sayap Mercon (3 pcs),Woku,2,Rp20.000,Rp40.000,,ORD-0037|Sayap Mercon (3 pcs)|1,82,Ya,Woku,Ya,2,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0037,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0037|Nasi Daun Jeruk|1,83,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0037,3,Air Mineral,-,1,Rp4.000,Rp4.000,,ORD-0037|Air Mineral|1,84,Ya,-,Ya,1,Ya,Rp4.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0038,1,Chicken Pop (M),-,1,Rp12.000,Rp12.000,,ORD-0038|Chicken Pop (M)|1,85,Ya,-,Ya,1,Ya,Rp12.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0038,2,Ceker Mercon,Biasa,2,Rp15.000,Rp30.000,,ORD-0038|Ceker Mercon|1,86,Ya,Biasa,Ya,2,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0038,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0038|Nasi Daun Jeruk|1,87,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0039,1,Bakso Mercon,Mercon,1,Rp15.000,Rp15.000,,ORD-0039|Bakso Mercon|1,88,Ya,Woku,Tidak,1,Ya,Rp15.000,Ya,,Ya,Tidak,Ya,Manual (WA diteruskan)
+ORD-0040,1,Ceker Mercon,Biasa,1,Rp15.000,Rp15.000,sendoknya 2 ya,ORD-0040|Ceker Mercon|1,89,Ya,Biasa,Ya,1,Ya,Rp15.000,Ya,sendoknya 2 ya,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0040,2,Sayap Mercon (3 pcs),Mercon,2,Rp20.000,Rp40.000,,ORD-0040|Sayap Mercon (3 pcs)|1,90,Ya,Mercon,Ya,2,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0040,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0040|Nasi Daun Jeruk|1,91,Ya,-,Ya,2,Tidak,Rp6.000,Ya,,Ya,Tidak,Ya,Manual (WA diteruskan)
+ORD-0041,1,Ceker Mercon,Mercon,1,Rp15.000,Rp15.000,,ORD-0041|Ceker Mercon|1,92,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0042,1,Ceker Mercon,Woku,1,Rp15.000,Rp15.000,ga pake bawang goreng,ORD-0042|Ceker Mercon|1,93,Ya,Woku,Ya,1,Ya,Rp15.000,Ya,ga pake bawang goreng,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0042,2,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0042|Nasi Daun Jeruk|1,94,Ya,-,Ya,2,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0043,1,Ceker Tanpa Tulang Mercon,Woku,1,Rp18.000,Rp18.000,bumbunya dibanyakin,ORD-0043|Ceker Tanpa Tulang Mercon|1,95,Ya,Woku,Ya,1,Ya,Rp18.000,Ya,bumbunya dibanyakin,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0043,2,Bakso Mercon,Mercon,3,Rp15.000,Rp45.000,,ORD-0043|Bakso Mercon|1,96,Ya,Mercon,Ya,3,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0043,3,Sayap Mercon (3 pcs),Biasa,1,Rp20.000,Rp20.000,,ORD-0043|Sayap Mercon (3 pcs)|1,,Tidak,,,,,,,,,Tidak,Ya,Manual (WA diteruskan)
+ORD-0043,4,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0043|Nasi Daun Jeruk|1,97,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0043,5,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0043|Nutrisari|1,98,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0044,1,Chicken Wings Goreng (3 pcs),Tanpa Sambal,1,Rp18.000,Rp18.000,nasinya dipisah ya,ORD-0044|Chicken Wings Goreng (3 pcs)|1,99,Ya,Tanpa Sambal,Ya,1,Ya,Rp18.000,Ya,nasinya dipisah ya,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0044,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0044|Nasi Daun Jeruk|1,100,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0045,1,Chicken Pop (M),-,1,Rp12.000,Rp12.000,,ORD-0045|Chicken Pop (M)|1,101,Ya,-,Ya,1,Ya,Rp12.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0045,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0045|Nasi Daun Jeruk|1,102,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0045,3,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0045|Nutrisari|1,,Tidak,,,,,,,,,Tidak,Ya,Manual (WA diteruskan)
+ORD-0046,1,Sayap Mercon (3 pcs),Biasa,1,Rp20.000,Rp20.000,kuahnya dikit aja,ORD-0046|Sayap Mercon (3 pcs)|1,103,Ya,Biasa,Ya,1,Ya,Rp20.000,Ya,kuahnya dikit aja,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0046,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0046|Nasi Daun Jeruk|1,104,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0046,3,Teh Pucuk,-,1,Rp5.000,Rp5.000,,ORD-0046|Teh Pucuk|1,105,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0047,1,Chicken Wings Goreng (3 pcs),Sambal Matah,1,Rp18.000,Rp18.000,,ORD-0047|Chicken Wings Goreng (3 pcs)|1,106,Ya,Tanpa Sambal,Tidak,1,Ya,Rp18.000,Ya,,Ya,Tidak,Ya,Manual (WA diteruskan)
+ORD-0047,2,Ceker Tanpa Tulang Mercon,Woku,1,Rp18.000,Rp18.000,,ORD-0047|Ceker Tanpa Tulang Mercon|1,107,Ya,Woku,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0047,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0047|Nasi Daun Jeruk|1,108,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0048,1,Ceker Mercon,Mercon,1,Rp15.000,Rp15.000,,ORD-0048|Ceker Mercon|1,109,Ya,Woku,Tidak,1,Ya,Rp15.000,Ya,,Ya,Tidak,Ya,Manual (WA diteruskan)
+ORD-0048,2,Bakso Mercon,Biasa,1,Rp15.000,Rp15.000,,ORD-0048|Bakso Mercon|1,110,Ya,Biasa,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0048,3,Good Day,-,1,Rp5.000,Rp5.000,,ORD-0048|Good Day|1,111,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0049,1,Chicken Pop (M),-,1,Rp12.000,Rp12.000,,ORD-0049|Chicken Pop (M)|1,112,Ya,-,Ya,1,Ya,Rp12.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0049,2,Chicken Wings Goreng (3 pcs),Sambal Matah,1,Rp18.000,Rp18.000,,ORD-0049|Chicken Wings Goreng (3 pcs)|1,113,Ya,Sambal Matah,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0050,1,Ceker Tanpa Tulang Mercon,Woku,1,Rp18.000,Rp18.000,,ORD-0050|Ceker Tanpa Tulang Mercon|1,114,Ya,Woku,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0050,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0050|Nasi Daun Jeruk|1,115,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0050,3,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0050|Nutrisari|1,116,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0051,1,Chicken Wings Goreng (3 pcs),Tanpa Sambal,1,Rp18.000,Rp18.000,,ORD-0051|Chicken Wings Goreng (3 pcs)|1,117,Ya,Sambal Matah,Tidak,1,Ya,Rp18.000,Ya,,Ya,Tidak,Ya,Manual (WA diteruskan)
+ORD-0051,2,Air Mineral,-,1,Rp4.000,Rp4.000,,ORD-0051|Air Mineral|1,118,Ya,-,Ya,1,Ya,Rp4.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0052,1,Ceker Tanpa Tulang Mercon,Biasa,1,Rp18.000,Rp18.000,,ORD-0052|Ceker Tanpa Tulang Mercon|1,119,Ya,Biasa,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0052,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0052|Nasi Daun Jeruk|1,,Tidak,,,,,,,,,Tidak,Ya,Manual (WA diteruskan)
+ORD-0052,3,Air Mineral,-,2,Rp4.000,Rp8.000,,ORD-0052|Air Mineral|1,120,Ya,-,Ya,2,Ya,Rp4.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0053,1,Sayap Mercon (3 pcs),Woku,1,Rp20.000,Rp20.000,,ORD-0053|Sayap Mercon (3 pcs)|1,121,Ya,Woku,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0053,2,Bakso Mercon,Woku,3,Rp15.000,Rp45.000,,ORD-0053|Bakso Mercon|1,,Tidak,,,,,,,,,Tidak,Ya,Manual (WA diteruskan)
+ORD-0054,1,Chicken Wings Goreng (3 pcs),Sambal Matah,1,Rp18.000,Rp18.000,pedesnya jangan kebangetan,ORD-0054|Chicken Wings Goreng (3 pcs)|1,122,Ya,Tanpa Sambal,Tidak,1,Ya,Rp18.000,Ya,pedesnya jangan kebangetan,Ya,Tidak,Ya,Manual (WA diteruskan)
+ORD-0054,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0054|Nasi Daun Jeruk|1,123,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0054,3,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0054|Nutrisari|1,124,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0055,1,Bakso Mercon,Biasa,1,Rp15.000,Rp15.000,,ORD-0055|Bakso Mercon|1,125,Ya,Biasa,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0055,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0055|Nasi Daun Jeruk|1,126,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0056,1,Chicken Wings Goreng (3 pcs),Tanpa Sambal,1,Rp18.000,Rp18.000,,ORD-0056|Chicken Wings Goreng (3 pcs)|1,127,Ya,Tanpa Sambal,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0056,2,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0056|Nutrisari|1,128,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0057,1,Sayap Mercon (3 pcs),Biasa,1,Rp20.000,Rp20.000,kuahnya dikit aja,ORD-0057|Sayap Mercon (3 pcs)|1,129,Ya,Biasa,Ya,1,Ya,Rp20.000,Ya,kuahnya dikit aja,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0057,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0057|Nasi Daun Jeruk|1,130,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0057,3,Nutrisari,-,2,Rp5.000,Rp10.000,,ORD-0057|Nutrisari|1,131,Ya,-,Ya,2,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0058,1,Kulit Crispy,-,2,Rp10.000,Rp20.000,,ORD-0058|Kulit Crispy|1,132,Ya,-,Ya,2,Ya,Rp10.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0058,2,Sayap Mercon (3 pcs),Woku,1,Rp20.000,Rp20.000,,ORD-0058|Sayap Mercon (3 pcs)|1,133,Ya,Woku,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0058,3,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0058|Nasi Daun Jeruk|1,134,Ya,-,Ya,2,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0058,4,Air Mineral,-,2,Rp4.000,Rp8.000,,ORD-0058|Air Mineral|1,135,Ya,-,Ya,2,Ya,Rp4.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0059,1,Bakso Mercon,Mercon,1,Rp15.000,Rp15.000,,ORD-0059|Bakso Mercon|1,137,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0059,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0059|Nasi Daun Jeruk|1,138,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0059,3,Teh Pucuk,-,1,Rp5.000,Rp5.000,,ORD-0059|Teh Pucuk|1,139,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0060,1,Chicken Pop (M),-,1,Rp12.000,Rp12.000,minumnya ga pake es,ORD-0060|Chicken Pop (M)|1,140,Ya,-,Ya,2,Tidak,Rp12.000,Ya,minumnya ga pake es,Ya,Tidak,Ya,Manual (WA diteruskan)
+ORD-0060,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0060|Nasi Daun Jeruk|1,141,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0061,1,Sayap Mercon (3 pcs),Woku,1,Rp20.000,Rp20.000,,ORD-0061|Sayap Mercon (3 pcs)|1,142,Ya,Woku,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0061,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0061|Nasi Daun Jeruk|1,143,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0061,3,Nutrisari,-,2,Rp5.000,Rp10.000,,ORD-0061|Nutrisari|1,144,Ya,-,Ya,2,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0062,1,Kulit Crispy,-,2,Rp10.000,Rp20.000,,ORD-0062|Kulit Crispy|1,145,Ya,-,Ya,2,Ya,Rp10.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0062,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0062|Nasi Daun Jeruk|1,146,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0062,3,Teh Pucuk,-,1,Rp5.000,Rp5.000,,ORD-0062|Teh Pucuk|1,147,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0063,1,Ceker Mercon,Biasa,1,Rp15.000,Rp15.000,,ORD-0063|Ceker Mercon|1,148,Ya,Biasa,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0063,2,Chicken Wings Goreng (3 pcs),Tanpa Sambal,2,Rp18.000,Rp36.000,,ORD-0063|Chicken Wings Goreng (3 pcs)|1,149,Ya,Tanpa Sambal,Ya,2,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0063,3,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0063|Nasi Daun Jeruk|1,150,Ya,-,Ya,2,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0064,1,Sayap Mercon (3 pcs),Biasa,3,Rp20.000,Rp60.000,bungkusnya dipisah per porsi,ORD-0064|Sayap Mercon (3 pcs)|1,151,Ya,Biasa,Ya,3,Ya,Rp20.000,Ya,,Tidak,Tidak,Ya,Manual (WA diteruskan)
+ORD-0064,2,Nutrisari,-,2,Rp5.000,Rp10.000,,ORD-0064|Nutrisari|1,152,Ya,-,Ya,2,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0065,1,Kulit Crispy,-,1,Rp10.000,Rp10.000,,ORD-0065|Kulit Crispy|1,153,Ya,-,Ya,1,Ya,Rp10.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0065,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0065|Nasi Daun Jeruk|1,154,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0065,3,Good Day,-,1,Rp5.000,Rp5.000,,ORD-0065|Good Day|1,155,Ya,-,Ya,2,Tidak,Rp5.000,Ya,,Ya,Tidak,Ya,Manual (WA diteruskan)
+ORD-0066,1,Ceker Mercon,Biasa,1,Rp15.000,Rp15.000,"ayamnya dipisah, tanpa daun jeruk",ORD-0066|Ceker Mercon|1,156,Ya,Biasa,Ya,1,Ya,Rp15.000,Ya,"ayamnya dipisah, tanpa daun jeruk",Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0066,2,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0066|Nasi Daun Jeruk|1,157,Ya,-,Ya,2,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0066,3,Good Day,-,1,Rp5.000,Rp5.000,,ORD-0066|Good Day|1,158,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0067,1,Bakso Mercon,Biasa,2,Rp15.000,Rp30.000,,ORD-0067|Bakso Mercon|1,159,Ya,Biasa,Ya,2,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0067,2,Sayap Mercon (3 pcs),Woku,1,Rp20.000,Rp20.000,,ORD-0067|Sayap Mercon (3 pcs)|1,160,Ya,Woku,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0067,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0067|Nasi Daun Jeruk|1,161,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0067,4,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0067|Nutrisari|1,162,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0068,1,Kulit Crispy,-,1,Rp10.000,Rp10.000,???,ORD-0068|Kulit Crispy|1,163,Ya,-,Ya,1,Ya,Rp10.000,Ya,???,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0069,1,Chicken Wings Goreng (3 pcs),Sambal Matah,1,Rp18.000,Rp18.000,,ORD-0069|Chicken Wings Goreng (3 pcs)|1,164,Ya,Tanpa Sambal,Tidak,1,Ya,Rp18.000,Ya,,Ya,Tidak,Ya,Manual (WA diteruskan)
+ORD-0069,2,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0069|Nasi Daun Jeruk|1,165,Ya,-,Ya,2,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0069,3,Teh Pucuk,-,1,Rp5.000,Rp5.000,,ORD-0069|Teh Pucuk|1,166,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0070,1,Sayap Mercon (3 pcs),Woku,1,Rp20.000,Rp20.000,sambal dipisah,ORD-0070|Sayap Mercon (3 pcs)|1,167,Ya,Biasa,Tidak,1,Ya,Rp20.000,Ya,sambal dipisah,Ya,Tidak,Ya,Manual (WA diteruskan)
+ORD-0070,2,Chicken Wings Goreng (3 pcs),Sambal Matah,3,Rp18.000,Rp54.000,,ORD-0070|Chicken Wings Goreng (3 pcs)|1,168,Ya,Sambal Matah,Ya,3,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0070,3,Good Day,-,1,Rp5.000,Rp5.000,,ORD-0070|Good Day|1,169,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0071,1,Ceker Tanpa Tulang Mercon,Mercon,1,Rp18.000,Rp18.000,,ORD-0071|Ceker Tanpa Tulang Mercon|1,170,Ya,Mercon,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0071,2,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0071|Nutrisari|1,171,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0072,1,Ceker Mercon,Biasa,1,Rp15.000,Rp15.000,,ORD-0072|Ceker Mercon|1,172,Ya,Biasa,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0072,2,Chicken Wings Goreng (3 pcs),Tanpa Sambal,2,Rp18.000,Rp36.000,,ORD-0072|Chicken Wings Goreng (3 pcs)|1,173,Ya,Tanpa Sambal,Ya,2,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0072,3,Kulit Crispy,-,1,Rp10.000,Rp10.000,,ORD-0072|Kulit Crispy|1,174,Ya,-,Ya,1,Ya,Rp10.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0072,4,Good Day,-,2,Rp5.000,Rp10.000,,ORD-0072|Good Day|1,175,Ya,-,Ya,2,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0073,1,Chicken Wings Goreng (3 pcs),Sambal Matah,1,Rp18.000,Rp18.000,,ORD-0073|Chicken Wings Goreng (3 pcs)|1,176,Ya,Sambal Matah,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0073,2,Ceker Mercon,Mercon,1,Rp15.000,Rp15.000,,ORD-0073|Ceker Mercon|1,177,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0073,3,Good Day,-,1,Rp5.000,Rp5.000,,ORD-0073|Good Day|1,178,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0074,1,Sayap Mercon (3 pcs),Mercon,3,Rp20.000,Rp60.000,"ayamnya dipisah, tanpa daun jeruk",ORD-0074|Sayap Mercon (3 pcs)|1,179,Ya,Mercon,Ya,3,Ya,Rp20.000,Ya,"ayamnya dipisah, tanpa daun jeruk",Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0074,2,Ceker Tanpa Tulang Mercon,Biasa,1,Rp18.000,Rp18.000,,ORD-0074|Ceker Tanpa Tulang Mercon|1,180,Ya,Biasa,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0075,1,Ceker Tanpa Tulang Mercon,Biasa,1,Rp18.000,Rp18.000,,ORD-0075|Ceker Tanpa Tulang Mercon|1,182,Ya,Biasa,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0075,2,Chicken Wings Goreng (3 pcs),Tanpa Sambal,1,Rp18.000,Rp18.000,,ORD-0075|Chicken Wings Goreng (3 pcs)|1,183,Ya,Tanpa Sambal,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0075,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0075|Nasi Daun Jeruk|1,184,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0075,4,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0075|Nutrisari|1,185,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0076,1,Ceker Tanpa Tulang Mercon,Mercon,1,Rp18.000,Rp18.000,,ORD-0076|Ceker Tanpa Tulang Mercon|1,186,Ya,Mercon,Ya,2,Tidak,Rp18.000,Ya,,Ya,Tidak,Ya,Manual (WA diteruskan)
+ORD-0076,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0076|Nasi Daun Jeruk|1,187,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0076,3,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0076|Nutrisari|1,188,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0077,1,Ceker Mercon,Mercon,1,Rp15.000,Rp15.000,bumbunya dibanyakin,ORD-0077|Ceker Mercon|1,189,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,bumbunya dibanyakin,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0077,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0077|Nasi Daun Jeruk|1,190,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0077,3,Teh Pucuk,-,1,Rp5.000,Rp5.000,,ORD-0077|Teh Pucuk|1,191,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0078,1,Ceker Mercon,Woku,3,Rp15.000,Rp45.000,ok,ORD-0078|Ceker Mercon|1,192,Ya,Woku,Ya,4,Tidak,Rp15.000,Ya,ok,Ya,Tidak,Ya,Manual (WA diteruskan)
+ORD-0079,1,Ceker Mercon,Biasa,1,Rp15.000,Rp15.000,sendoknya 2 ya,ORD-0079|Ceker Mercon|1,193,Ya,Biasa,Ya,1,Ya,Rp15.000,Ya,sendoknya 2 ya,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0079,2,Chicken Pop (M),-,1,Rp12.000,Rp12.000,,ORD-0079|Chicken Pop (M)|1,194,Ya,-,Ya,1,Ya,Rp12.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0079,3,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0079|Nasi Daun Jeruk|1,195,Ya,-,Ya,2,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0080,1,Ceker Tanpa Tulang Mercon,Mercon,2,Rp18.000,Rp36.000,,ORD-0080|Ceker Tanpa Tulang Mercon|1,196,Ya,Mercon,Ya,2,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0080,2,Sayap Mercon (3 pcs),Biasa,1,Rp20.000,Rp20.000,,ORD-0080|Sayap Mercon (3 pcs)|1,197,Ya,Biasa,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0080,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0080|Nasi Daun Jeruk|1,198,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0080,4,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0080|Nutrisari|1,199,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0081,1,Bakso Mercon,Woku,1,Rp15.000,Rp15.000,,ORD-0081|Bakso Mercon|1,200,Ya,Woku,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0081,2,Ceker Tanpa Tulang Mercon,Woku,1,Rp18.000,Rp18.000,,ORD-0081|Ceker Tanpa Tulang Mercon|1,201,Ya,Woku,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0081,3,Chicken Pop (M),-,1,Rp12.000,Rp12.000,,ORD-0081|Chicken Pop (M)|1,202,Ya,-,Ya,1,Ya,Rp12.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0081,4,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0081|Nasi Daun Jeruk|1,203,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0081,5,Air Mineral,-,1,Rp4.000,Rp4.000,,ORD-0081|Air Mineral|1,204,Ya,-,Ya,1,Ya,Rp4.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0082,1,Sayap Mercon (3 pcs),Woku,1,Rp20.000,Rp20.000,,ORD-0082|Sayap Mercon (3 pcs)|1,205,Ya,Woku,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0082,2,Bakso Mercon,Mercon,1,Rp15.000,Rp15.000,,ORD-0082|Bakso Mercon|1,206,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0082,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0082|Nasi Daun Jeruk|1,207,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0082,4,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0082|Nutrisari|1,208,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0083,1,Kulit Crispy,-,1,Rp10.000,Rp10.000,minumnya ga pake es,ORD-0083|Kulit Crispy|1,209,Ya,-,Ya,1,Ya,Rp10.000,Ya,minumnya ga pake es,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0083,2,Chicken Wings Goreng (3 pcs),Tanpa Sambal,1,Rp18.000,Rp18.000,,ORD-0083|Chicken Wings Goreng (3 pcs)|1,210,Ya,Tanpa Sambal,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0083,3,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0083|Nasi Daun Jeruk|1,211,Ya,-,Ya,2,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0083,4,Good Day,-,1,Rp5.000,Rp5.000,,ORD-0083|Good Day|1,212,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0084,1,Ceker Mercon,Woku,2,Rp15.000,Rp30.000,minumnya ga pake es,ORD-0084|Ceker Mercon|1,213,Ya,Mercon,Tidak,2,Ya,Rp15.000,Ya,minumnya ga pake es,Ya,Tidak,Ya,Manual (WA diteruskan)
+ORD-0084,2,Chicken Pop (M),-,1,Rp12.000,Rp12.000,,ORD-0084|Chicken Pop (M)|1,214,Ya,-,Ya,1,Ya,Rp12.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0084,3,Good Day,-,1,Rp5.000,Rp5.000,,ORD-0084|Good Day|1,215,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0085,1,Sayap Mercon (3 pcs),Woku,1,Rp20.000,Rp20.000,,ORD-0085|Sayap Mercon (3 pcs)|1,216,Ya,Woku,Ya,2,Tidak,Rp20.000,Ya,,Ya,Tidak,Ya,Manual (WA diteruskan)
+ORD-0085,2,Air Mineral,-,1,Rp4.000,Rp4.000,,ORD-0085|Air Mineral|1,217,Ya,-,Ya,1,Ya,Rp4.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0086,1,Ceker Mercon,Mercon,1,Rp15.000,Rp15.000,extra pedes ya kak,ORD-0086|Ceker Mercon|1,218,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,extra pedes ya kak,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0086,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0086|Nasi Daun Jeruk|1,219,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0087,1,Ceker Mercon,Biasa,2,Rp15.000,Rp30.000,nasinya dipisah ya,ORD-0087|Ceker Mercon|1,220,Ya,Biasa,Ya,2,Ya,Rp15.000,Ya,nasinya dipisah ya,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0087,2,Chicken Wings Goreng (3 pcs),Sambal Matah,1,Rp18.000,Rp18.000,,ORD-0087|Chicken Wings Goreng (3 pcs)|1,221,Ya,Sambal Matah,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0088,1,Bakso Mercon,Woku,1,Rp15.000,Rp15.000,tolong cepet ya kak udah laper,ORD-0088|Bakso Mercon|1,222,Ya,Woku,Ya,1,Ya,Rp15.000,Ya,tolong cepet ya kak udah laper,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0088,2,Sayap Mercon (3 pcs),Woku,1,Rp20.000,Rp20.000,,ORD-0088|Sayap Mercon (3 pcs)|1,223,Ya,Woku,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0088,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0088|Nasi Daun Jeruk|1,224,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0088,4,Good Day,-,1,Rp5.000,Rp5.000,,ORD-0088|Good Day|1,225,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0089,1,Kulit Crispy,-,1,Rp10.000,Rp10.000,,ORD-0089|Kulit Crispy|1,226,Ya,-,Ya,1,Ya,Rp10.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0089,2,Sayap Mercon (3 pcs),Biasa,1,Rp20.000,Rp20.000,,ORD-0089|Sayap Mercon (3 pcs)|1,227,Ya,Biasa,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0089,3,Teh Pucuk,-,1,Rp5.000,Rp5.000,,ORD-0089|Teh Pucuk|1,228,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0090,1,Bakso Mercon,Woku,1,Rp15.000,Rp15.000,,ORD-0090|Bakso Mercon|1,229,Ya,Woku,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0090,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0090|Nasi Daun Jeruk|1,230,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0090,3,Air Mineral,-,1,Rp4.000,Rp4.000,,ORD-0090|Air Mineral|1,231,Ya,-,Ya,1,Ya,Rp4.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0091,1,Kulit Crispy,-,1,Rp10.000,Rp10.000,,ORD-0091|Kulit Crispy|1,232,Ya,-,Ya,1,Ya,Rp10.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0091,2,Sayap Mercon (3 pcs),Woku,1,Rp20.000,Rp20.000,,ORD-0091|Sayap Mercon (3 pcs)|1,233,Ya,Woku,Ya,2,Tidak,Rp20.000,Ya,,Ya,Tidak,Ya,Manual (WA diteruskan)
+ORD-0091,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0091|Nasi Daun Jeruk|1,234,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0092,1,Sayap Mercon (3 pcs),Woku,1,Rp20.000,Rp20.000,,ORD-0092|Sayap Mercon (3 pcs)|1,235,Ya,Woku,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0092,2,Sayap Mercon (3 pcs),Biasa,1,Rp20.000,Rp20.000,,ORD-0092|Sayap Mercon (3 pcs)|2,236,Ya,Biasa,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0092,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0092|Nasi Daun Jeruk|1,237,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0092,4,Teh Pucuk,-,1,Rp5.000,Rp5.000,,ORD-0092|Teh Pucuk|1,238,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0093,1,Chicken Wings Goreng (3 pcs),Sambal Matah,1,Rp18.000,Rp18.000,,ORD-0093|Chicken Wings Goreng (3 pcs)|1,239,Ya,Sambal Matah,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0093,2,Sayap Mercon (3 pcs),Biasa,2,Rp20.000,Rp40.000,,ORD-0093|Sayap Mercon (3 pcs)|1,240,Ya,Biasa,Ya,2,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0094,1,Chicken Pop (M),-,3,Rp12.000,Rp36.000,,ORD-0094|Chicken Pop (M)|1,241,Ya,-,Ya,3,Ya,Rp12.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0094,2,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0094|Nutrisari|1,242,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0095,1,Chicken Wings Goreng (3 pcs),Sambal Matah,2,Rp18.000,Rp36.000,,ORD-0095|Chicken Wings Goreng (3 pcs)|1,243,Ya,Sambal Matah,Ya,2,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0095,2,Sayap Mercon (3 pcs),Biasa,1,Rp20.000,Rp20.000,,ORD-0095|Sayap Mercon (3 pcs)|1,244,Ya,Biasa,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0095,3,Good Day,-,1,Rp5.000,Rp5.000,,ORD-0095|Good Day|1,245,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0096,1,Chicken Wings Goreng (3 pcs),Sambal Matah,1,Rp18.000,Rp18.000,"ayamnya dipisah, tanpa daun jeruk",ORD-0096|Chicken Wings Goreng (3 pcs)|1,246,Ya,Sambal Matah,Ya,1,Ya,Rp18.000,Ya,"ayamnya dipisah, tanpa daun jeruk",Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0096,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0096|Nasi Daun Jeruk|1,247,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0097,1,Sayap Mercon (3 pcs),Woku,1,Rp20.000,Rp20.000,,ORD-0097|Sayap Mercon (3 pcs)|1,248,Ya,Woku,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0097,2,Bakso Mercon,Mercon,1,Rp15.000,Rp15.000,,ORD-0097|Bakso Mercon|1,249,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0097,3,Bakso Mercon,Biasa,1,Rp15.000,Rp15.000,,ORD-0097|Bakso Mercon|2,250,Ya,Biasa,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0097,4,Good Day,-,1,Rp5.000,Rp5.000,,ORD-0097|Good Day|1,251,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0098,1,Sayap Mercon (3 pcs),Mercon,1,Rp20.000,Rp20.000,,ORD-0098|Sayap Mercon (3 pcs)|1,252,Ya,Mercon,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0098,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0098|Nasi Daun Jeruk|1,253,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0098,3,Good Day,-,1,Rp5.000,Rp5.000,,ORD-0098|Good Day|1,254,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0099,1,Sayap Mercon (3 pcs),Biasa,2,Rp20.000,Rp40.000,,ORD-0099|Sayap Mercon (3 pcs)|1,255,Ya,Biasa,Ya,2,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0099,2,Sayap Mercon (3 pcs),Woku,1,Rp20.000,Rp20.000,,ORD-0099|Sayap Mercon (3 pcs)|2,256,Ya,Woku,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0099,3,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0099|Nasi Daun Jeruk|1,257,Ya,-,Ya,2,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0100,1,Chicken Pop (M),-,2,Rp12.000,Rp24.000,,ORD-0100|Chicken Pop (M)|1,258,Ya,-,Ya,2,Ya,Rp12.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0100,2,Chicken Wings Goreng (3 pcs),Tanpa Sambal,2,Rp18.000,Rp36.000,,ORD-0100|Chicken Wings Goreng (3 pcs)|1,259,Ya,Tanpa Sambal,Ya,2,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0100,3,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0100|Nasi Daun Jeruk|1,260,Ya,-,Ya,2,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0100,4,Air Mineral,-,1,Rp4.000,Rp4.000,,ORD-0100|Air Mineral|1,261,Ya,-,Ya,1,Ya,Rp4.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0101,1,Ceker Mercon,Biasa,1,Rp15.000,Rp15.000,,ORD-0101|Ceker Mercon|1,262,Ya,Biasa,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0101,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0101|Nasi Daun Jeruk|1,263,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0101,3,Teh Pucuk,-,2,Rp5.000,Rp10.000,,ORD-0101|Teh Pucuk|1,264,Ya,-,Ya,2,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0102,1,Ceker Mercon,Biasa,1,Rp15.000,Rp15.000,,ORD-0102|Ceker Mercon|1,265,Ya,Biasa,Ya,2,Tidak,Rp15.000,Ya,,Ya,Tidak,Ya,Manual (WA diteruskan)
+ORD-0102,2,Chicken Wings Goreng (3 pcs),Tanpa Sambal,1,Rp18.000,Rp18.000,,ORD-0102|Chicken Wings Goreng (3 pcs)|1,266,Ya,Tanpa Sambal,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0102,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0102|Nasi Daun Jeruk|1,267,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0103,1,Ceker Tanpa Tulang Mercon,Biasa,1,Rp18.000,Rp18.000,,ORD-0103|Ceker Tanpa Tulang Mercon|1,268,Ya,Biasa,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0103,2,Sayap Mercon (3 pcs),Biasa,1,Rp20.000,Rp20.000,,ORD-0103|Sayap Mercon (3 pcs)|1,269,Ya,Biasa,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0104,1,Sayap Mercon (3 pcs),Biasa,1,Rp20.000,Rp20.000,"ayamnya dipisah, tanpa daun jeruk",ORD-0104|Sayap Mercon (3 pcs)|1,270,Ya,Biasa,Ya,1,Ya,Rp20.000,Ya,"ayamnya dipisah, tanpa daun jeruk",Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0104,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0104|Nasi Daun Jeruk|1,271,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0104,3,Good Day,-,2,Rp5.000,Rp10.000,,ORD-0104|Good Day|1,272,Ya,-,Ya,2,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0105,1,Kulit Crispy,-,1,Rp10.000,Rp10.000,,ORD-0105|Kulit Crispy|1,273,Ya,-,Ya,1,Ya,Rp10.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0105,2,Chicken Pop (M),-,1,Rp12.000,Rp12.000,,ORD-0105|Chicken Pop (M)|1,274,Ya,-,Ya,1,Ya,Rp12.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0105,3,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0105|Nutrisari|1,275,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0106,1,Bakso Mercon,Mercon,3,Rp15.000,Rp45.000,,ORD-0106|Bakso Mercon|1,276,Ya,Mercon,Ya,3,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0106,2,Sayap Mercon (3 pcs),Woku,1,Rp20.000,Rp20.000,,ORD-0106|Sayap Mercon (3 pcs)|1,277,Ya,Woku,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0106,3,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0106|Nasi Daun Jeruk|1,278,Ya,-,Ya,2,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0107,1,Ceker Mercon,Woku,2,Rp15.000,Rp30.000,,ORD-0107|Ceker Mercon|1,279,Ya,Woku,Ya,2,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0107,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0107|Nasi Daun Jeruk|1,280,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0107,3,Teh Pucuk,-,1,Rp5.000,Rp5.000,,ORD-0107|Teh Pucuk|1,281,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0108,1,Ceker Mercon,Woku,1,Rp15.000,Rp15.000,,ORD-0108|Ceker Mercon|1,282,Ya,Woku,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0108,2,Sayap Mercon (3 pcs),Biasa,1,Rp20.000,Rp20.000,,ORD-0108|Sayap Mercon (3 pcs)|1,283,Ya,Biasa,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0108,3,Teh Pucuk,-,1,Rp5.000,Rp5.000,,ORD-0108|Teh Pucuk|1,284,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0109,1,Ceker Tanpa Tulang Mercon,Mercon,1,Rp18.000,Rp18.000,ga pake bawang goreng,ORD-0109|Ceker Tanpa Tulang Mercon|1,285,Ya,Mercon,Ya,1,Ya,Rp18.000,Ya,ga pake bawang goreng,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0109,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0109|Nasi Daun Jeruk|1,286,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0109,3,Air Mineral,-,1,Rp4.000,Rp4.000,,ORD-0109|Air Mineral|1,287,Ya,-,Ya,1,Ya,Rp4.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0110,1,Chicken Wings Goreng (3 pcs),Sambal Matah,1,Rp18.000,Rp18.000,,ORD-0110|Chicken Wings Goreng (3 pcs)|1,288,Ya,Sambal Matah,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0110,2,Kulit Crispy,-,1,Rp10.000,Rp10.000,,ORD-0110|Kulit Crispy|1,289,Ya,-,Ya,1,Ya,Rp10.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0110,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0110|Nasi Daun Jeruk|1,290,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0110,4,Teh Pucuk,-,1,Rp5.000,Rp5.000,,ORD-0110|Teh Pucuk|1,291,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0111,1,Chicken Wings Goreng (3 pcs),Tanpa Sambal,1,Rp18.000,Rp18.000,,ORD-0111|Chicken Wings Goreng (3 pcs)|1,292,Ya,Tanpa Sambal,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0111,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0111|Nasi Daun Jeruk|1,293,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0111,3,Air Mineral,-,1,Rp4.000,Rp4.000,,ORD-0111|Air Mineral|1,294,Ya,-,Ya,1,Ya,Rp4.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0112,1,Bakso Mercon,Mercon,1,Rp15.000,Rp15.000,,ORD-0112|Bakso Mercon|1,295,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0112,2,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0112|Nasi Daun Jeruk|1,296,Ya,-,Ya,2,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0112,3,Good Day,-,1,Rp5.000,Rp5.000,,ORD-0112|Good Day|1,297,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0113,1,Sayap Mercon (3 pcs),Biasa,1,Rp20.000,Rp20.000,minumnya ga pake es,ORD-0113|Sayap Mercon (3 pcs)|1,298,Ya,Biasa,Ya,1,Ya,Rp20.000,Ya,minumnya ga pake es,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0113,2,Chicken Wings Goreng (3 pcs),Sambal Matah,1,Rp18.000,Rp18.000,,ORD-0113|Chicken Wings Goreng (3 pcs)|1,299,Ya,Sambal Matah,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0113,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0113|Nasi Daun Jeruk|1,300,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0114,1,Ceker Tanpa Tulang Mercon,Biasa,1,Rp18.000,Rp18.000,,ORD-0114|Ceker Tanpa Tulang Mercon|1,301,Ya,Biasa,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0114,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0114|Nasi Daun Jeruk|1,302,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0114,3,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0114|Nutrisari|1,303,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0115,1,Chicken Wings Goreng (3 pcs),Tanpa Sambal,2,Rp18.000,Rp36.000,ga pake bawang goreng,ORD-0115|Chicken Wings Goreng (3 pcs)|1,304,Ya,Tanpa Sambal,Ya,2,Ya,Rp18.000,Ya,ga pake bawang goreng,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0115,2,Sayap Mercon (3 pcs),Biasa,1,Rp20.000,Rp20.000,,ORD-0115|Sayap Mercon (3 pcs)|1,305,Ya,Biasa,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0115,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0115|Nasi Daun Jeruk|1,306,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0116,1,Ceker Tanpa Tulang Mercon,Woku,1,Rp18.000,Rp18.000,,ORD-0116|Ceker Tanpa Tulang Mercon|1,307,Ya,Woku,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0116,2,Sayap Mercon (3 pcs),Woku,1,Rp20.000,Rp20.000,,ORD-0116|Sayap Mercon (3 pcs)|1,308,Ya,Woku,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0116,3,Chicken Pop (M),-,2,Rp12.000,Rp24.000,,ORD-0116|Chicken Pop (M)|1,309,Ya,-,Ya,2,Ya,Rp12.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0116,4,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0116|Nasi Daun Jeruk|1,310,Ya,-,Ya,2,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0116,5,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0116|Nutrisari|1,311,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0117,1,Chicken Wings Goreng (3 pcs),Sambal Matah,3,Rp18.000,Rp54.000,sambal dipisah,ORD-0117|Chicken Wings Goreng (3 pcs)|1,312,Ya,Sambal Matah,Ya,3,Ya,Rp18.000,Ya,sambal dipisah,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0117,2,Ceker Mercon,Woku,1,Rp15.000,Rp15.000,,ORD-0117|Ceker Mercon|1,313,Ya,Woku,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0117,3,Air Mineral,-,1,Rp4.000,Rp4.000,,ORD-0117|Air Mineral|1,314,Ya,-,Ya,1,Ya,Rp4.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0118,1,Chicken Pop (M),-,1,Rp12.000,Rp12.000,bungkusnya dipisah per porsi,ORD-0118|Chicken Pop (M)|1,315,Ya,-,Ya,1,Ya,Rp12.000,Ya,bungkusnya dipisah per porsi,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0118,2,Chicken Wings Goreng (3 pcs),Sambal Matah,1,Rp18.000,Rp18.000,,ORD-0118|Chicken Wings Goreng (3 pcs)|1,316,Ya,Sambal Matah,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0118,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0118|Nasi Daun Jeruk|1,317,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0118,4,Teh Pucuk,-,1,Rp5.000,Rp5.000,,ORD-0118|Teh Pucuk|1,318,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0119,1,Sayap Mercon (3 pcs),Woku,2,Rp20.000,Rp40.000,,ORD-0119|Sayap Mercon (3 pcs)|1,319,Ya,Woku,Ya,2,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0119,2,Air Mineral,-,1,Rp4.000,Rp4.000,,ORD-0119|Air Mineral|1,320,Ya,-,Ya,1,Ya,Rp4.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0120,1,Sayap Mercon (3 pcs),Mercon,1,Rp20.000,Rp20.000,,ORD-0120|Sayap Mercon (3 pcs)|1,321,Ya,Mercon,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0120,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0120|Nasi Daun Jeruk|1,322,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0120,3,Teh Pucuk,-,1,Rp5.000,Rp5.000,,ORD-0120|Teh Pucuk|1,323,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0121,1,Ceker Mercon,Woku,1,Rp15.000,Rp15.000,kuahnya dikit aja,ORD-0121|Ceker Mercon|1,324,Ya,Woku,Ya,1,Ya,Rp15.000,Ya,kuahnya dikit aja,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0121,2,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0121|Nasi Daun Jeruk|1,325,Ya,-,Ya,2,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0121,3,Good Day,-,1,Rp5.000,Rp5.000,,ORD-0121|Good Day|1,326,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0122,1,Chicken Wings Goreng (3 pcs),Sambal Matah,1,Rp18.000,Rp18.000,,ORD-0122|Chicken Wings Goreng (3 pcs)|1,327,Ya,Tanpa Sambal,Tidak,1,Ya,Rp18.000,Ya,,Ya,Tidak,Ya,Manual (WA diteruskan)
+ORD-0122,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0122|Nasi Daun Jeruk|1,328,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0123,1,Sayap Mercon (3 pcs),Biasa,1,Rp20.000,Rp20.000,,ORD-0123|Sayap Mercon (3 pcs)|1,329,Ya,Biasa,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0123,2,Air Mineral,-,1,Rp4.000,Rp4.000,,ORD-0123|Air Mineral|1,330,Ya,-,Ya,1,Ya,Rp4.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0124,1,Sayap Mercon (3 pcs),Woku,1,Rp20.000,Rp20.000,,ORD-0124|Sayap Mercon (3 pcs)|1,331,Ya,Woku,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0125,1,Sayap Mercon (3 pcs),Woku,2,Rp20.000,Rp40.000,nasinya dipisah ya,ORD-0125|Sayap Mercon (3 pcs)|1,333,Ya,Woku,Ya,2,Ya,Rp20.000,Ya,nasinya dipisah ya,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0125,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0125|Nasi Daun Jeruk|1,334,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0126,1,Ceker Mercon,Biasa,1,Rp15.000,Rp15.000,ga pake bawang goreng,ORD-0126|Ceker Mercon|1,335,Ya,Biasa,Ya,1,Ya,Rp15.000,Ya,ga pake bawang goreng,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0126,2,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0126|Nasi Daun Jeruk|1,336,Ya,-,Ya,2,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0126,3,Good Day,-,1,Rp5.000,Rp5.000,,ORD-0126|Good Day|1,337,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0127,1,Kulit Crispy,-,1,Rp10.000,Rp10.000,,ORD-0127|Kulit Crispy|1,338,Ya,-,Ya,1,Ya,Rp10.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0127,2,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0127|Nasi Daun Jeruk|1,339,Ya,-,Ya,2,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0128,1,Ceker Mercon,Biasa,2,Rp15.000,Rp30.000,sambal dipisah,ORD-0128|Ceker Mercon|1,340,Ya,Biasa,Ya,2,Ya,Rp15.000,Ya,sambal dipisah,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0128,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0128|Nasi Daun Jeruk|1,341,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0128,3,Teh Pucuk,-,1,Rp5.000,Rp5.000,,ORD-0128|Teh Pucuk|1,342,Ya,-,Ya,2,Tidak,Rp5.000,Ya,,Ya,Tidak,Ya,Manual (WA diteruskan)
+ORD-0129,1,Ceker Mercon,Woku,1,Rp15.000,Rp15.000,,ORD-0129|Ceker Mercon|1,343,Ya,Woku,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0129,2,Chicken Pop (M),-,1,Rp12.000,Rp12.000,,ORD-0129|Chicken Pop (M)|1,344,Ya,-,Ya,1,Ya,Rp12.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0129,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0129|Nasi Daun Jeruk|1,345,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0130,1,Chicken Wings Goreng (3 pcs),Tanpa Sambal,1,Rp18.000,Rp18.000,kuahnya dikit aja,ORD-0130|Chicken Wings Goreng (3 pcs)|1,346,Ya,Tanpa Sambal,Ya,1,Ya,Rp18.000,Ya,kuahnya dikit aja,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0130,2,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0130|Nasi Daun Jeruk|1,347,Ya,-,Ya,2,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0130,3,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0130|Nutrisari|1,348,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0131,1,Sayap Mercon (3 pcs),Biasa,2,Rp20.000,Rp40.000,,ORD-0131|Sayap Mercon (3 pcs)|1,349,Ya,Biasa,Ya,2,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0131,2,Bakso Mercon,Biasa,1,Rp15.000,Rp15.000,,ORD-0131|Bakso Mercon|1,350,Ya,Biasa,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0131,3,Chicken Wings Goreng (3 pcs),Tanpa Sambal,1,Rp18.000,Rp18.000,,ORD-0131|Chicken Wings Goreng (3 pcs)|1,351,Ya,Tanpa Sambal,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0131,4,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0131|Nasi Daun Jeruk|1,352,Ya,-,Ya,2,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0131,5,Nutrisari,-,2,Rp5.000,Rp10.000,,ORD-0131|Nutrisari|1,353,Ya,-,Ya,2,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0132,1,Sayap Mercon (3 pcs),Biasa,1,Rp20.000,Rp20.000,,ORD-0132|Sayap Mercon (3 pcs)|1,354,Ya,Biasa,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0132,2,Chicken Wings Goreng (3 pcs),Tanpa Sambal,1,Rp18.000,Rp18.000,,ORD-0132|Chicken Wings Goreng (3 pcs)|1,355,Ya,Tanpa Sambal,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0132,3,Chicken Pop (M),-,1,Rp12.000,Rp12.000,,ORD-0132|Chicken Pop (M)|1,356,Ya,-,Ya,1,Ya,Rp12.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0132,4,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0132|Nasi Daun Jeruk|1,357,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0132,5,Air Mineral,-,1,Rp4.000,Rp4.000,,ORD-0132|Air Mineral|1,358,Ya,-,Ya,1,Ya,Rp4.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0133,1,Sayap Mercon (3 pcs),Biasa,2,Rp20.000,Rp40.000,sendoknya 2 ya,ORD-0133|Sayap Mercon (3 pcs)|1,359,Ya,Biasa,Ya,2,Ya,Rp20.000,Ya,sendoknya 2 ya,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0133,2,Ceker Mercon,Biasa,1,Rp15.000,Rp15.000,,ORD-0133|Ceker Mercon|1,360,Ya,Biasa,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0133,3,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0133|Nasi Daun Jeruk|1,,Tidak,,,,,,,,,Tidak,Ya,Manual (WA diteruskan)
+ORD-0134,1,Ceker Mercon,Biasa,2,Rp15.000,Rp30.000,???,ORD-0134|Ceker Mercon|1,361,Ya,Biasa,Ya,2,Ya,Rp15.000,Ya,???,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0134,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0134|Nasi Daun Jeruk|1,362,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0135,1,Sayap Mercon (3 pcs),Mercon,1,Rp20.000,Rp20.000,,ORD-0135|Sayap Mercon (3 pcs)|1,363,Ya,Mercon,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0135,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0135|Nasi Daun Jeruk|1,364,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0135,3,Teh Pucuk,-,1,Rp5.000,Rp5.000,,ORD-0135|Teh Pucuk|1,365,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0136,1,Bakso Mercon,Woku,2,Rp15.000,Rp30.000,,ORD-0136|Bakso Mercon|1,366,Ya,Woku,Ya,3,Tidak,Rp15.000,Ya,,Ya,Tidak,Ya,Manual (WA diteruskan)
+ORD-0136,2,Kulit Crispy,-,1,Rp10.000,Rp10.000,,ORD-0136|Kulit Crispy|1,367,Ya,-,Ya,1,Ya,Rp10.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0137,1,Ceker Mercon,Biasa,1,Rp15.000,Rp15.000,kuahnya dikit aja,ORD-0137|Ceker Mercon|1,368,Ya,Biasa,Ya,1,Ya,Rp15.000,Ya,kuahnya dikit aja,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0137,2,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0137|Nasi Daun Jeruk|1,369,Ya,-,Ya,2,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0138,1,Ceker Tanpa Tulang Mercon,Mercon,1,Rp18.000,Rp18.000,,ORD-0138|Ceker Tanpa Tulang Mercon|1,370,Ya,Mercon,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0138,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0138|Nasi Daun Jeruk|1,,Tidak,,,,,,,,,Tidak,Ya,Manual (WA diteruskan)
+ORD-0139,1,Ceker Mercon,Biasa,2,Rp15.000,Rp30.000,,ORD-0139|Ceker Mercon|1,371,Ya,Biasa,Ya,2,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0139,2,Sayap Mercon (3 pcs),Mercon,1,Rp20.000,Rp20.000,,ORD-0139|Sayap Mercon (3 pcs)|1,372,Ya,Mercon,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0139,3,Sayap Mercon (3 pcs),Biasa,1,Rp20.000,Rp20.000,,ORD-0139|Sayap Mercon (3 pcs)|2,373,Ya,Biasa,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0139,4,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0139|Nasi Daun Jeruk|1,374,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0140,1,Sayap Mercon (3 pcs),Woku,2,Rp20.000,Rp40.000,,ORD-0140|Sayap Mercon (3 pcs)|1,375,Ya,Woku,Ya,2,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0140,2,Chicken Wings Goreng (3 pcs),Sambal Matah,1,Rp18.000,Rp18.000,,ORD-0140|Chicken Wings Goreng (3 pcs)|1,376,Ya,Sambal Matah,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0140,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0140|Nasi Daun Jeruk|1,377,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0140,4,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0140|Nutrisari|1,,Tidak,,,,,,,,,Tidak,Ya,Manual (WA diteruskan)
+ORD-0141,1,Bakso Mercon,Woku,1,Rp15.000,Rp15.000,bumbunya dibanyakin,ORD-0141|Bakso Mercon|1,378,Ya,Woku,Ya,1,Ya,Rp15.000,Ya,bumbunya dibanyakin,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0141,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0141|Nasi Daun Jeruk|1,,Tidak,,,,,,,,,Tidak,Ya,Manual (WA diteruskan)
+ORD-0142,1,Chicken Wings Goreng (3 pcs),Sambal Matah,1,Rp18.000,Rp18.000,,ORD-0142|Chicken Wings Goreng (3 pcs)|1,379,Ya,Sambal Matah,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0142,2,Bakso Mercon,Woku,1,Rp15.000,Rp15.000,,ORD-0142|Bakso Mercon|1,380,Ya,Woku,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0143,1,Ceker Mercon,Woku,2,Rp15.000,Rp30.000,ok,ORD-0143|Ceker Mercon|1,381,Ya,Woku,Ya,2,Ya,Rp15.000,Ya,ok,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0143,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0143|Nasi Daun Jeruk|1,382,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0143,3,Nutrisari,-,2,Rp5.000,Rp10.000,,ORD-0143|Nutrisari|1,383,Ya,-,Ya,2,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0144,1,Ceker Mercon,Woku,1,Rp15.000,Rp15.000,,ORD-0144|Ceker Mercon|1,384,Ya,Woku,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0145,1,Sayap Mercon (3 pcs),Woku,1,Rp20.000,Rp20.000,,ORD-0145|Sayap Mercon (3 pcs)|1,385,Ya,Woku,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0145,2,Bakso Mercon,Woku,2,Rp15.000,Rp30.000,,ORD-0145|Bakso Mercon|1,386,Ya,Woku,Ya,2,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0145,3,Air Mineral,-,1,Rp4.000,Rp4.000,,ORD-0145|Air Mineral|1,387,Ya,-,Ya,1,Ya,Rp4.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0146,1,Ceker Tanpa Tulang Mercon,Woku,1,Rp18.000,Rp18.000,,ORD-0146|Ceker Tanpa Tulang Mercon|1,388,Ya,Woku,Ya,2,Tidak,Rp18.000,Ya,,Ya,Tidak,Ya,Manual (WA diteruskan)
+ORD-0147,1,Ceker Mercon,Woku,1,Rp15.000,Rp15.000,,ORD-0147|Ceker Mercon|1,389,Ya,Woku,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0147,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0147|Nasi Daun Jeruk|1,390,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0148,1,Chicken Pop (M),-,1,Rp12.000,Rp12.000,,ORD-0148|Chicken Pop (M)|1,391,Ya,-,Ya,1,Ya,Rp12.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0148,2,Kulit Crispy,-,1,Rp10.000,Rp10.000,,ORD-0148|Kulit Crispy|1,,Tidak,,,,,,,,,Tidak,Ya,Manual (WA diteruskan)
+ORD-0148,3,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0148|Nasi Daun Jeruk|1,392,Ya,-,Ya,2,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0148,4,Air Mineral,-,1,Rp4.000,Rp4.000,,ORD-0148|Air Mineral|1,393,Ya,-,Ya,1,Ya,Rp4.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0149,1,Sayap Mercon (3 pcs),Mercon,2,Rp20.000,Rp40.000,,ORD-0149|Sayap Mercon (3 pcs)|1,394,Ya,Mercon,Ya,2,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0149,2,Ceker Mercon,Woku,2,Rp15.000,Rp30.000,,ORD-0149|Ceker Mercon|1,395,Ya,Woku,Ya,2,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0149,3,Air Mineral,-,2,Rp4.000,Rp8.000,,ORD-0149|Air Mineral|1,396,Ya,-,Ya,2,Ya,Rp4.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0150,1,Ceker Tanpa Tulang Mercon,Mercon,1,Rp18.000,Rp18.000,???,ORD-0150|Ceker Tanpa Tulang Mercon|1,397,Ya,Mercon,Ya,1,Ya,Rp18.000,Ya,???,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0150,2,Sayap Mercon (3 pcs),Woku,1,Rp20.000,Rp20.000,,ORD-0150|Sayap Mercon (3 pcs)|1,398,Ya,Woku,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0150,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0150|Nasi Daun Jeruk|1,399,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0151,1,Sayap Mercon (3 pcs),Mercon,1,Rp20.000,Rp20.000,,ORD-0151|Sayap Mercon (3 pcs)|1,400,Ya,Mercon,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0151,2,Ceker Tanpa Tulang Mercon,Mercon,1,Rp18.000,Rp18.000,,ORD-0151|Ceker Tanpa Tulang Mercon|1,401,Ya,Mercon,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0151,3,Bakso Mercon,Woku,2,Rp15.000,Rp30.000,,ORD-0151|Bakso Mercon|1,402,Ya,Woku,Ya,2,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0151,4,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0151|Nasi Daun Jeruk|1,403,Ya,-,Ya,2,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0151,5,Air Mineral,-,1,Rp4.000,Rp4.000,,ORD-0151|Air Mineral|1,404,Ya,-,Ya,1,Ya,Rp4.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0152,1,Ceker Mercon,Woku,2,Rp15.000,Rp30.000,,ORD-0152|Ceker Mercon|1,405,Ya,Woku,Ya,2,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0152,2,Sayap Mercon (3 pcs),Mercon,2,Rp20.000,Rp40.000,,ORD-0152|Sayap Mercon (3 pcs)|1,406,Ya,Mercon,Ya,2,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0153,1,Kulit Crispy,-,1,Rp10.000,Rp10.000,,ORD-0153|Kulit Crispy|1,,Tidak,,,,,,,,,Tidak,Tidak,Manual (WA diteruskan)
+ORD-0153,2,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0153|Nasi Daun Jeruk|1,,Tidak,,,,,,,,,Tidak,Tidak,Manual (WA diteruskan)
+ORD-0154,1,Ceker Mercon,Mercon,1,Rp15.000,Rp15.000,ga pake bawang goreng,ORD-0154|Ceker Mercon|1,407,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,ga pake bawang goreng,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0154,2,Good Day,-,1,Rp5.000,Rp5.000,,ORD-0154|Good Day|1,408,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0155,1,Ceker Mercon,Biasa,1,Rp15.000,Rp15.000,,ORD-0155|Ceker Mercon|1,409,Ya,Biasa,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0155,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0155|Nasi Daun Jeruk|1,410,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0155,3,Teh Pucuk,-,1,Rp5.000,Rp5.000,,ORD-0155|Teh Pucuk|1,411,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0156,1,Ceker Mercon,Biasa,1,Rp15.000,Rp15.000,sambal dipisah,ORD-0156|Ceker Mercon|1,412,Ya,Biasa,Ya,1,Ya,Rp15.000,Ya,sambal dipisah,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0156,2,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0156|Nutrisari|1,413,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0157,1,Chicken Wings Goreng (3 pcs),Tanpa Sambal,1,Rp18.000,Rp18.000,,ORD-0157|Chicken Wings Goreng (3 pcs)|1,414,Ya,Tanpa Sambal,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0157,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0157|Nasi Daun Jeruk|1,415,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0158,1,Chicken Wings Goreng (3 pcs),Sambal Matah,1,Rp18.000,Rp18.000,,ORD-0158|Chicken Wings Goreng (3 pcs)|1,416,Ya,Sambal Matah,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0158,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0158|Nasi Daun Jeruk|1,417,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0159,1,Sayap Mercon (3 pcs),Mercon,2,Rp20.000,Rp40.000,,ORD-0159|Sayap Mercon (3 pcs)|1,418,Ya,Mercon,Ya,2,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0159,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0159|Nasi Daun Jeruk|1,419,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0159,3,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0159|Nutrisari|1,420,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0160,1,Ceker Mercon,Biasa,1,Rp15.000,Rp15.000,,ORD-0160|Ceker Mercon|1,421,Ya,Biasa,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0160,2,Bakso Mercon,Mercon,1,Rp15.000,Rp15.000,,ORD-0160|Bakso Mercon|1,422,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0161,1,Sayap Mercon (3 pcs),Biasa,2,Rp20.000,Rp40.000,,ORD-0161|Sayap Mercon (3 pcs)|1,423,Ya,Biasa,Ya,2,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0161,2,Ceker Tanpa Tulang Mercon,Biasa,1,Rp18.000,Rp18.000,,ORD-0161|Ceker Tanpa Tulang Mercon|1,424,Ya,Biasa,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0161,3,Bakso Mercon,Woku,1,Rp15.000,Rp15.000,,ORD-0161|Bakso Mercon|1,425,Ya,Woku,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0161,4,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0161|Nasi Daun Jeruk|1,,Tidak,,,,,,,,,Tidak,Ya,Manual (WA diteruskan)
+ORD-0161,5,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0161|Nutrisari|1,426,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0162,1,Ceker Mercon,Biasa,1,Rp15.000,Rp15.000,,ORD-0162|Ceker Mercon|1,427,Ya,Biasa,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0162,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0162|Nasi Daun Jeruk|1,428,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0162,3,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0162|Nutrisari|1,429,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0163,1,Ceker Mercon,Woku,2,Rp15.000,Rp30.000,,ORD-0163|Ceker Mercon|1,430,Ya,Woku,Ya,2,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0163,2,Good Day,-,1,Rp5.000,Rp5.000,,ORD-0163|Good Day|1,431,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0164,1,Chicken Pop (M),-,1,Rp12.000,Rp12.000,bumbunya dibanyakin,ORD-0164|Chicken Pop (M)|1,432,Ya,-,Ya,1,Ya,Rp12.000,Ya,bumbunya dibanyakin,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0164,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0164|Nasi Daun Jeruk|1,433,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0164,3,Air Mineral,-,1,Rp4.000,Rp4.000,,ORD-0164|Air Mineral|1,434,Ya,-,Ya,1,Ya,Rp4.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0165,1,Chicken Pop (M),-,1,Rp12.000,Rp12.000,,ORD-0165|Chicken Pop (M)|1,435,Ya,-,Ya,1,Ya,Rp12.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0165,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0165|Nasi Daun Jeruk|1,436,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0165,3,Teh Pucuk,-,2,Rp5.000,Rp10.000,,ORD-0165|Teh Pucuk|1,437,Ya,-,Ya,2,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0166,1,Sayap Mercon (3 pcs),Biasa,1,Rp20.000,Rp20.000,,ORD-0166|Sayap Mercon (3 pcs)|1,438,Ya,Biasa,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0166,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0166|Nasi Daun Jeruk|1,439,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0166,3,Teh Pucuk,-,2,Rp5.000,Rp10.000,,ORD-0166|Teh Pucuk|1,440,Ya,-,Ya,3,Tidak,Rp5.000,Ya,,Ya,Tidak,Ya,Manual (WA diteruskan)
+ORD-0167,1,Chicken Pop (M),-,1,Rp12.000,Rp12.000,bumbunya dibanyakin,ORD-0167|Chicken Pop (M)|1,441,Ya,-,Ya,2,Tidak,Rp12.000,Ya,bumbunya dibanyakin,Ya,Tidak,Ya,Manual (WA diteruskan)
+ORD-0168,1,Ceker Mercon,Woku,1,Rp15.000,Rp15.000,,ORD-0168|Ceker Mercon|1,442,Ya,Woku,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0168,2,Ceker Mercon,Mercon,1,Rp15.000,Rp15.000,,ORD-0168|Ceker Mercon|2,443,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0168,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0168|Nasi Daun Jeruk|1,444,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0169,1,Bakso Mercon,Biasa,1,Rp15.000,Rp15.000,,ORD-0169|Bakso Mercon|1,445,Ya,Biasa,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0170,1,Ceker Mercon,Biasa,1,Rp15.000,Rp15.000,,ORD-0170|Ceker Mercon|1,446,Ya,Biasa,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0170,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0170|Nasi Daun Jeruk|1,447,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0170,3,Nutrisari,-,2,Rp5.000,Rp10.000,,ORD-0170|Nutrisari|1,448,Ya,-,Ya,2,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0171,1,Chicken Pop (M),-,1,Rp12.000,Rp12.000,,ORD-0171|Chicken Pop (M)|1,449,Ya,-,Ya,1,Ya,Rp12.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0171,2,Sayap Mercon (3 pcs),Biasa,1,Rp20.000,Rp20.000,,ORD-0171|Sayap Mercon (3 pcs)|1,450,Ya,Biasa,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0171,3,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0171|Nutrisari|1,451,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0172,1,Sayap Mercon (3 pcs),Biasa,1,Rp20.000,Rp20.000,bungkusnya dipisah per porsi,ORD-0172|Sayap Mercon (3 pcs)|1,452,Ya,Biasa,Ya,1,Ya,Rp20.000,Ya,bungkusnya dipisah per porsi,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0172,2,Chicken Wings Goreng (3 pcs),Tanpa Sambal,1,Rp18.000,Rp18.000,,ORD-0172|Chicken Wings Goreng (3 pcs)|1,453,Ya,Tanpa Sambal,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0172,3,Good Day,-,1,Rp5.000,Rp5.000,,ORD-0172|Good Day|1,454,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0173,1,Chicken Wings Goreng (3 pcs),Tanpa Sambal,1,Rp18.000,Rp18.000,ok,ORD-0173|Chicken Wings Goreng (3 pcs)|1,455,Ya,Tanpa Sambal,Ya,1,Ya,Rp18.000,Ya,ok,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0173,2,Ceker Mercon,Mercon,1,Rp15.000,Rp15.000,,ORD-0173|Ceker Mercon|1,456,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0173,3,Sayap Mercon (3 pcs),Biasa,2,Rp20.000,Rp40.000,,ORD-0173|Sayap Mercon (3 pcs)|1,457,Ya,Biasa,Ya,2,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0173,4,Teh Pucuk,-,1,Rp5.000,Rp5.000,,ORD-0173|Teh Pucuk|1,458,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0174,1,Chicken Wings Goreng (3 pcs),Sambal Matah,1,Rp18.000,Rp18.000,,ORD-0174|Chicken Wings Goreng (3 pcs)|1,459,Ya,Sambal Matah,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0174,2,Sayap Mercon (3 pcs),Biasa,2,Rp20.000,Rp40.000,,ORD-0174|Sayap Mercon (3 pcs)|1,460,Ya,Biasa,Ya,2,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0174,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0174|Nasi Daun Jeruk|1,461,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0175,1,Bakso Mercon,Mercon,1,Rp15.000,Rp15.000,,ORD-0175|Bakso Mercon|1,462,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0175,2,Chicken Pop (M),-,2,Rp12.000,Rp24.000,,ORD-0175|Chicken Pop (M)|1,463,Ya,-,Ya,2,Ya,Rp12.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0175,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0175|Nasi Daun Jeruk|1,464,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Manual (WA diteruskan)
+ORD-0176,1,Chicken Pop (M),-,1,Rp12.000,Rp12.000,,ORD-0176|Chicken Pop (M)|1,465,Ya,-,Ya,1,Ya,Rp12.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0176,2,Sayap Mercon (3 pcs),Biasa,1,Rp20.000,Rp20.000,,ORD-0176|Sayap Mercon (3 pcs)|1,466,Ya,Biasa,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0176,3,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0176|Nasi Daun Jeruk|1,467,Ya,-,Ya,2,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0177,1,Chicken Pop (M),-,1,Rp12.000,Rp12.000,,ORD-0177|Chicken Pop (M)|1,468,Ya,-,Ya,1,Ya,Rp12.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0177,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0177|Nasi Daun Jeruk|1,469,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0177,3,Good Day,-,1,Rp5.000,Rp5.000,,ORD-0177|Good Day|1,470,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0178,1,Bakso Mercon,Biasa,1,Rp15.000,Rp15.000,,ORD-0178|Bakso Mercon|1,471,Ya,Biasa,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0178,2,Teh Pucuk,-,1,Rp5.000,Rp5.000,,ORD-0178|Teh Pucuk|1,472,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0179,1,Ceker Mercon,Mercon,1,Rp15.000,Rp15.000,"ayamnya dipisah, tanpa daun jeruk",ORD-0179|Ceker Mercon|1,473,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,"ayamnya dipisah, tanpa daun jeruk",Ya,Ya,Ya,Web Auto-Print
+ORD-0179,2,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0179|Nasi Daun Jeruk|1,474,Ya,-,Ya,2,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0179,3,Air Mineral,-,1,Rp4.000,Rp4.000,,ORD-0179|Air Mineral|1,475,Ya,-,Ya,1,Ya,Rp4.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0180,1,Chicken Pop (M),-,1,Rp12.000,Rp12.000,,ORD-0180|Chicken Pop (M)|1,476,Ya,-,Ya,1,Ya,Rp12.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0180,2,Sayap Mercon (3 pcs),Biasa,1,Rp20.000,Rp20.000,,ORD-0180|Sayap Mercon (3 pcs)|1,477,Ya,Biasa,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0181,1,Chicken Pop (M),-,1,Rp12.000,Rp12.000,,ORD-0181|Chicken Pop (M)|1,478,Ya,-,Ya,1,Ya,Rp12.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0181,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0181|Nasi Daun Jeruk|1,479,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0182,1,Sayap Mercon (3 pcs),Woku,1,Rp20.000,Rp20.000,"ayamnya dipisah, tanpa daun jeruk",ORD-0182|Sayap Mercon (3 pcs)|1,480,Ya,Woku,Ya,1,Ya,Rp20.000,Ya,"ayamnya dipisah, tanpa daun jeruk",Ya,Ya,Ya,Web Auto-Print
+ORD-0182,2,Chicken Wings Goreng (3 pcs),Sambal Matah,1,Rp18.000,Rp18.000,,ORD-0182|Chicken Wings Goreng (3 pcs)|1,481,Ya,Sambal Matah,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0182,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0182|Nasi Daun Jeruk|1,482,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0183,1,Chicken Pop (M),-,3,Rp12.000,Rp36.000,ok,ORD-0183|Chicken Pop (M)|1,483,Ya,-,Ya,3,Ya,Rp12.000,Ya,ok,Ya,Ya,Ya,Web Auto-Print
+ORD-0183,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0183|Nasi Daun Jeruk|1,484,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0183,3,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0183|Nutrisari|1,485,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0184,1,Kulit Crispy,-,1,Rp10.000,Rp10.000,,ORD-0184|Kulit Crispy|1,486,Ya,-,Ya,1,Ya,Rp10.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0184,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0184|Nasi Daun Jeruk|1,487,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0185,1,Sayap Mercon (3 pcs),Woku,1,Rp20.000,Rp20.000,nasinya dipisah ya,ORD-0185|Sayap Mercon (3 pcs)|1,488,Ya,Woku,Ya,1,Ya,Rp20.000,Ya,nasinya dipisah ya,Ya,Ya,Ya,Web Auto-Print
+ORD-0185,2,Kulit Crispy,-,1,Rp10.000,Rp10.000,,ORD-0185|Kulit Crispy|1,489,Ya,-,Ya,1,Ya,Rp10.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0185,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0185|Nasi Daun Jeruk|1,490,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0186,1,Chicken Wings Goreng (3 pcs),Tanpa Sambal,1,Rp18.000,Rp18.000,,ORD-0186|Chicken Wings Goreng (3 pcs)|1,491,Ya,Tanpa Sambal,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0186,2,Ceker Mercon,Woku,1,Rp15.000,Rp15.000,,ORD-0186|Ceker Mercon|1,492,Ya,Woku,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0186,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0186|Nasi Daun Jeruk|1,493,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0186,4,Nutrisari,-,2,Rp5.000,Rp10.000,,ORD-0186|Nutrisari|1,494,Ya,-,Ya,2,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0187,1,Ceker Tanpa Tulang Mercon,Woku,1,Rp18.000,Rp18.000,,ORD-0187|Ceker Tanpa Tulang Mercon|1,495,Ya,Woku,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0187,2,Bakso Mercon,Mercon,1,Rp15.000,Rp15.000,,ORD-0187|Bakso Mercon|1,496,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0188,1,Sayap Mercon (3 pcs),Biasa,1,Rp20.000,Rp20.000,pedesnya jangan kebangetan,ORD-0188|Sayap Mercon (3 pcs)|1,497,Ya,Biasa,Ya,1,Ya,Rp20.000,Ya,pedesnya jangan kebangetan,Ya,Ya,Ya,Web Auto-Print
+ORD-0189,1,Ceker Mercon,Woku,2,Rp15.000,Rp30.000,,ORD-0189|Ceker Mercon|1,498,Ya,Woku,Ya,2,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0189,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0189|Nasi Daun Jeruk|1,499,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0189,3,Good Day,-,2,Rp5.000,Rp10.000,,ORD-0189|Good Day|1,500,Ya,-,Ya,2,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0190,1,Chicken Wings Goreng (3 pcs),Tanpa Sambal,2,Rp18.000,Rp36.000,,ORD-0190|Chicken Wings Goreng (3 pcs)|1,501,Ya,Tanpa Sambal,Ya,2,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0190,2,Sayap Mercon (3 pcs),Woku,1,Rp20.000,Rp20.000,,ORD-0190|Sayap Mercon (3 pcs)|1,502,Ya,Woku,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0190,3,Chicken Wings Goreng (3 pcs),Sambal Matah,1,Rp18.000,Rp18.000,,ORD-0190|Chicken Wings Goreng (3 pcs)|2,503,Ya,Sambal Matah,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0191,1,Sayap Mercon (3 pcs),Mercon,2,Rp20.000,Rp40.000,,ORD-0191|Sayap Mercon (3 pcs)|1,504,Ya,Mercon,Ya,2,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0191,2,Chicken Pop (M),-,1,Rp12.000,Rp12.000,,ORD-0191|Chicken Pop (M)|1,505,Ya,-,Ya,1,Ya,Rp12.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0191,3,Teh Pucuk,-,1,Rp5.000,Rp5.000,,ORD-0191|Teh Pucuk|1,506,Ya,-,Ya,2,Tidak,Rp5.000,Ya,,Ya,Tidak,Ya,Web Auto-Print
+ORD-0192,1,Chicken Wings Goreng (3 pcs),Tanpa Sambal,1,Rp18.000,Rp18.000,,ORD-0192|Chicken Wings Goreng (3 pcs)|1,507,Ya,Tanpa Sambal,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0192,2,Ceker Tanpa Tulang Mercon,Woku,1,Rp18.000,Rp18.000,,ORD-0192|Ceker Tanpa Tulang Mercon|1,508,Ya,Woku,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0192,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0192|Nasi Daun Jeruk|1,509,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0192,4,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0192|Nutrisari|1,510,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0193,1,Ceker Mercon,Woku,1,Rp15.000,Rp15.000,,ORD-0193|Ceker Mercon|1,511,Ya,Woku,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0193,2,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0193|Nasi Daun Jeruk|1,512,Ya,-,Ya,2,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0193,3,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0193|Nutrisari|1,513,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0194,1,Ceker Mercon,Mercon,1,Rp15.000,Rp15.000,,ORD-0194|Ceker Mercon|1,514,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0194,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0194|Nasi Daun Jeruk|1,515,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0194,3,Good Day,-,1,Rp5.000,Rp5.000,,ORD-0194|Good Day|1,516,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0195,1,Chicken Pop (M),-,1,Rp12.000,Rp12.000,,ORD-0195|Chicken Pop (M)|1,517,Ya,-,Ya,1,Ya,Rp12.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0195,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0195|Nasi Daun Jeruk|1,518,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0196,1,Bakso Mercon,Woku,1,Rp15.000,Rp15.000,,ORD-0196|Bakso Mercon|1,519,Ya,Woku,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0196,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0196|Nasi Daun Jeruk|1,520,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0197,1,Sayap Mercon (3 pcs),Woku,2,Rp20.000,Rp40.000,pedesnya jangan kebangetan,ORD-0197|Sayap Mercon (3 pcs)|1,521,Ya,Woku,Ya,2,Ya,Rp20.000,Ya,pedesnya jangan kebangetan,Ya,Ya,Ya,Web Auto-Print
+ORD-0197,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0197|Nasi Daun Jeruk|1,522,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0198,1,Sayap Mercon (3 pcs),Biasa,1,Rp20.000,Rp20.000,,ORD-0198|Sayap Mercon (3 pcs)|1,523,Ya,Biasa,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0198,2,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0198|Nutrisari|1,524,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0199,1,Chicken Pop (M),-,1,Rp12.000,Rp12.000,bungkusnya dipisah per porsi,ORD-0199|Chicken Pop (M)|1,525,Ya,-,Ya,1,Ya,Rp12.000,Ya,bungkusnya dipisah per porsi,Ya,Ya,Ya,Web Auto-Print
+ORD-0199,2,Sayap Mercon (3 pcs),Mercon,2,Rp20.000,Rp40.000,,ORD-0199|Sayap Mercon (3 pcs)|1,526,Ya,Mercon,Ya,2,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0200,1,Ceker Mercon,Woku,1,Rp15.000,Rp15.000,bumbunya dibanyakin,ORD-0200|Ceker Mercon|1,527,Ya,Woku,Ya,1,Ya,Rp15.000,Ya,bumbunya dibanyakin,Ya,Ya,Ya,Web Auto-Print
+ORD-0200,2,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0200|Nasi Daun Jeruk|1,528,Ya,-,Ya,2,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0200,3,Air Mineral,-,1,Rp4.000,Rp4.000,,ORD-0200|Air Mineral|1,529,Ya,-,Ya,1,Ya,Rp4.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0201,1,Chicken Wings Goreng (3 pcs),Sambal Matah,1,Rp18.000,Rp18.000,nasinya dipisah ya,ORD-0201|Chicken Wings Goreng (3 pcs)|1,,Tidak,,,,,,,,,Tidak,Tidak,Web Auto-Print
+ORD-0201,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0201|Nasi Daun Jeruk|1,,Tidak,,,,,,,,,Tidak,Tidak,Web Auto-Print
+ORD-0201,3,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0201|Nutrisari|1,,Tidak,,,,,,,,,Tidak,Tidak,Web Auto-Print
+ORD-0202,1,Bakso Mercon,Mercon,1,Rp15.000,Rp15.000,,ORD-0202|Bakso Mercon|1,530,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0202,2,Sayap Mercon (3 pcs),Woku,1,Rp20.000,Rp20.000,,ORD-0202|Sayap Mercon (3 pcs)|1,531,Ya,Woku,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0202,3,Bakso Mercon,Woku,1,Rp15.000,Rp15.000,,ORD-0202|Bakso Mercon|2,532,Ya,Woku,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0202,4,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0202|Nasi Daun Jeruk|1,533,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0202,5,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0202|Nutrisari|1,534,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0203,1,Chicken Pop (M),-,1,Rp12.000,Rp12.000,extra pedes ya kak,ORD-0203|Chicken Pop (M)|1,535,Ya,-,Ya,1,Ya,Rp12.000,Ya,extra pedes ya kak,Ya,Ya,Ya,Web Auto-Print
+ORD-0203,2,Ceker Mercon,Biasa,2,Rp15.000,Rp30.000,,ORD-0203|Ceker Mercon|1,536,Ya,Biasa,Ya,2,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0203,3,Air Mineral,-,1,Rp4.000,Rp4.000,,ORD-0203|Air Mineral|1,537,Ya,-,Ya,1,Ya,Rp4.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0204,1,Ceker Tanpa Tulang Mercon,Mercon,3,Rp18.000,Rp54.000,nasinya dipisah ya,ORD-0204|Ceker Tanpa Tulang Mercon|1,538,Ya,Mercon,Ya,3,Ya,Rp18.000,Ya,nasinya dipisah ya,Ya,Ya,Ya,Web Auto-Print
+ORD-0204,2,Chicken Pop (M),-,2,Rp12.000,Rp24.000,,ORD-0204|Chicken Pop (M)|1,539,Ya,-,Ya,2,Ya,Rp12.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0204,3,Ceker Mercon,Woku,1,Rp15.000,Rp15.000,,ORD-0204|Ceker Mercon|1,540,Ya,Woku,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0205,1,Kulit Crispy,-,2,Rp10.000,Rp20.000,"ayamnya dipisah, tanpa daun jeruk",ORD-0205|Kulit Crispy|1,541,Ya,-,Ya,2,Ya,Rp10.000,Ya,"ayamnya dipisah, tanpa daun jeruk",Ya,Ya,Ya,Web Auto-Print
+ORD-0205,2,Teh Pucuk,-,1,Rp5.000,Rp5.000,,ORD-0205|Teh Pucuk|1,542,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0206,1,Ceker Mercon,Biasa,1,Rp15.000,Rp15.000,bungkusnya dipisah per porsi,ORD-0206|Ceker Mercon|1,543,Ya,Biasa,Ya,1,Ya,Rp15.000,Ya,bungkusnya dipisah per porsi,Ya,Ya,Ya,Web Auto-Print
+ORD-0206,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0206|Nasi Daun Jeruk|1,544,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0206,3,Teh Pucuk,-,1,Rp5.000,Rp5.000,,ORD-0206|Teh Pucuk|1,545,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0207,1,Bakso Mercon,Biasa,1,Rp15.000,Rp15.000,minumnya ga pake es,ORD-0207|Bakso Mercon|1,546,Ya,Biasa,Ya,1,Ya,Rp15.000,Ya,minumnya ga pake es,Ya,Ya,Ya,Web Auto-Print
+ORD-0207,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0207|Nasi Daun Jeruk|1,547,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0207,3,Air Mineral,-,1,Rp4.000,Rp4.000,,ORD-0207|Air Mineral|1,548,Ya,-,Ya,1,Ya,Rp4.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0208,1,Kulit Crispy,-,2,Rp10.000,Rp20.000,sendoknya 2 ya,ORD-0208|Kulit Crispy|1,549,Ya,-,Ya,2,Ya,Rp10.000,Ya,sendoknya 2 ya,Ya,Ya,Ya,Web Auto-Print
+ORD-0208,2,Bakso Mercon,Woku,1,Rp15.000,Rp15.000,,ORD-0208|Bakso Mercon|1,550,Ya,Biasa,Tidak,1,Ya,Rp15.000,Ya,,Ya,Tidak,Ya,Web Auto-Print
+ORD-0208,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0208|Nasi Daun Jeruk|1,551,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0208,4,Air Mineral,-,1,Rp4.000,Rp4.000,,ORD-0208|Air Mineral|1,552,Ya,-,Ya,1,Ya,Rp4.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0209,1,Ceker Tanpa Tulang Mercon,Woku,1,Rp18.000,Rp18.000,,ORD-0209|Ceker Tanpa Tulang Mercon|1,553,Ya,Woku,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0209,2,Chicken Pop (M),-,1,Rp12.000,Rp12.000,,ORD-0209|Chicken Pop (M)|1,554,Ya,-,Ya,1,Ya,Rp12.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0209,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0209|Nasi Daun Jeruk|1,555,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0209,4,Air Mineral,-,1,Rp4.000,Rp4.000,,ORD-0209|Air Mineral|1,556,Ya,-,Ya,1,Ya,Rp4.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0210,1,Sayap Mercon (3 pcs),Woku,1,Rp20.000,Rp20.000,,ORD-0210|Sayap Mercon (3 pcs)|1,557,Ya,Woku,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0210,2,Chicken Wings Goreng (3 pcs),Sambal Matah,2,Rp18.000,Rp36.000,,ORD-0210|Chicken Wings Goreng (3 pcs)|1,558,Ya,Sambal Matah,Ya,2,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0210,3,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0210|Nasi Daun Jeruk|1,559,Ya,-,Ya,2,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0210,4,Teh Pucuk,-,2,Rp5.000,Rp10.000,,ORD-0210|Teh Pucuk|1,560,Ya,-,Ya,2,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0211,1,Ceker Mercon,Mercon,2,Rp15.000,Rp30.000,,ORD-0211|Ceker Mercon|1,561,Ya,Mercon,Ya,2,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0211,2,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0211|Nutrisari|1,562,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0212,1,Bakso Mercon,Woku,1,Rp15.000,Rp15.000,,ORD-0212|Bakso Mercon|1,563,Ya,Woku,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0212,2,Good Day,-,2,Rp5.000,Rp10.000,,ORD-0212|Good Day|1,564,Ya,-,Ya,2,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0213,1,Ceker Mercon,Mercon,1,Rp15.000,Rp15.000,,ORD-0213|Ceker Mercon|1,565,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0213,2,Good Day,-,1,Rp5.000,Rp5.000,,ORD-0213|Good Day|1,566,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0214,1,Ceker Mercon,Mercon,1,Rp15.000,Rp15.000,,ORD-0214|Ceker Mercon|1,567,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0214,2,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0214|Nutrisari|1,568,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0215,1,Ceker Mercon,Mercon,1,Rp15.000,Rp15.000,,ORD-0215|Ceker Mercon|1,569,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0215,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0215|Nasi Daun Jeruk|1,570,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0216,1,Kulit Crispy,-,1,Rp10.000,Rp10.000,,ORD-0216|Kulit Crispy|1,571,Ya,-,Ya,1,Ya,Rp10.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0216,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0216|Nasi Daun Jeruk|1,572,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0216,3,Teh Pucuk,-,1,Rp5.000,Rp5.000,,ORD-0216|Teh Pucuk|1,573,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0217,1,Sayap Mercon (3 pcs),Mercon,1,Rp20.000,Rp20.000,,ORD-0217|Sayap Mercon (3 pcs)|1,574,Ya,Mercon,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0217,2,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0217|Nasi Daun Jeruk|1,575,Ya,-,Ya,2,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0218,1,Sayap Mercon (3 pcs),Woku,1,Rp20.000,Rp20.000,bungkusnya dipisah per porsi,ORD-0218|Sayap Mercon (3 pcs)|1,576,Ya,Woku,Ya,1,Ya,Rp20.000,Ya,bungkusnya dipisah per porsi,Ya,Ya,Ya,Web Auto-Print
+ORD-0218,2,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0218|Nutrisari|1,577,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0219,1,Chicken Pop (M),-,1,Rp12.000,Rp12.000,,ORD-0219|Chicken Pop (M)|1,578,Ya,-,Ya,1,Ya,Rp12.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0219,2,Bakso Mercon,Biasa,3,Rp15.000,Rp45.000,,ORD-0219|Bakso Mercon|1,579,Ya,Biasa,Ya,3,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0219,3,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0219|Nasi Daun Jeruk|1,580,Ya,-,Ya,2,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0220,1,Bakso Mercon,Biasa,1,Rp15.000,Rp15.000,,ORD-0220|Bakso Mercon|1,581,Ya,Biasa,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0220,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0220|Nasi Daun Jeruk|1,582,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0220,3,Teh Pucuk,-,1,Rp5.000,Rp5.000,,ORD-0220|Teh Pucuk|1,583,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0221,1,Chicken Wings Goreng (3 pcs),Tanpa Sambal,1,Rp18.000,Rp18.000,,ORD-0221|Chicken Wings Goreng (3 pcs)|1,584,Ya,Tanpa Sambal,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0221,2,Chicken Pop (M),-,1,Rp12.000,Rp12.000,,ORD-0221|Chicken Pop (M)|1,585,Ya,-,Ya,1,Ya,Rp12.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0221,3,Bakso Mercon,Mercon,1,Rp15.000,Rp15.000,,ORD-0221|Bakso Mercon|1,586,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0221,4,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0221|Nasi Daun Jeruk|1,587,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0222,1,Chicken Pop (M),-,1,Rp12.000,Rp12.000,,ORD-0222|Chicken Pop (M)|1,588,Ya,-,Ya,1,Ya,Rp12.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0222,2,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0222|Nutrisari|1,589,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0223,1,Kulit Crispy,-,1,Rp10.000,Rp10.000,sendoknya 2 ya,ORD-0223|Kulit Crispy|1,590,Ya,-,Ya,1,Ya,Rp10.000,Ya,sendoknya 2 ya,Ya,Ya,Ya,Web Auto-Print
+ORD-0223,2,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0223|Nasi Daun Jeruk|1,591,Ya,-,Ya,2,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0223,3,Good Day,-,1,Rp5.000,Rp5.000,,ORD-0223|Good Day|1,592,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0224,1,Ceker Tanpa Tulang Mercon,Mercon,1,Rp18.000,Rp18.000,,ORD-0224|Ceker Tanpa Tulang Mercon|1,593,Ya,Mercon,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0224,2,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0224|Nasi Daun Jeruk|1,594,Ya,-,Ya,2,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0224,3,Good Day,-,1,Rp5.000,Rp5.000,,ORD-0224|Good Day|1,595,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0225,1,Bakso Mercon,Mercon,1,Rp15.000,Rp15.000,sendoknya 2 ya,ORD-0225|Bakso Mercon|1,596,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,sendoknya 2 ya,Ya,Ya,Ya,Web Auto-Print
+ORD-0225,2,Ceker Mercon,Mercon,1,Rp15.000,Rp15.000,,ORD-0225|Ceker Mercon|1,597,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0225,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0225|Nasi Daun Jeruk|1,598,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0226,1,Ceker Mercon,Biasa,1,Rp15.000,Rp15.000,,ORD-0226|Ceker Mercon|1,599,Ya,Biasa,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0226,2,Air Mineral,-,2,Rp4.000,Rp8.000,,ORD-0226|Air Mineral|1,600,Ya,-,Ya,2,Ya,Rp4.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0227,1,Chicken Pop (M),-,3,Rp12.000,Rp36.000,,ORD-0227|Chicken Pop (M)|1,601,Ya,-,Ya,3,Ya,Rp12.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0227,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0227|Nasi Daun Jeruk|1,602,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0228,1,Ceker Mercon,Woku,1,Rp15.000,Rp15.000,,ORD-0228|Ceker Mercon|1,603,Ya,Woku,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0228,2,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0228|Nasi Daun Jeruk|1,604,Ya,-,Ya,3,Tidak,Rp6.000,Ya,,Ya,Tidak,Ya,Web Auto-Print
+ORD-0228,3,Teh Pucuk,-,1,Rp5.000,Rp5.000,,ORD-0228|Teh Pucuk|1,605,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0229,1,Sayap Mercon (3 pcs),Mercon,1,Rp20.000,Rp20.000,,ORD-0229|Sayap Mercon (3 pcs)|1,606,Ya,Mercon,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0229,2,Bakso Mercon,Mercon,1,Rp15.000,Rp15.000,,ORD-0229|Bakso Mercon|1,607,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0229,3,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0229|Nasi Daun Jeruk|1,608,Ya,-,Ya,2,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0230,1,Kulit Crispy,-,2,Rp10.000,Rp20.000,kuahnya dikit aja,ORD-0230|Kulit Crispy|1,609,Ya,-,Ya,2,Ya,Rp10.000,Ya,kuahnya dikit aja,Ya,Ya,Ya,Web Auto-Print
+ORD-0230,2,Sayap Mercon (3 pcs),Mercon,1,Rp20.000,Rp20.000,,ORD-0230|Sayap Mercon (3 pcs)|1,610,Ya,Mercon,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0230,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0230|Nasi Daun Jeruk|1,611,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0230,4,Good Day,-,2,Rp5.000,Rp10.000,,ORD-0230|Good Day|1,612,Ya,-,Ya,2,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0231,1,Sayap Mercon (3 pcs),Biasa,2,Rp20.000,Rp40.000,,ORD-0231|Sayap Mercon (3 pcs)|1,613,Ya,Biasa,Ya,2,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0231,2,Bakso Mercon,Mercon,1,Rp15.000,Rp15.000,,ORD-0231|Bakso Mercon|1,614,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0231,3,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0231|Nutrisari|1,615,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0232,1,Chicken Wings Goreng (3 pcs),Sambal Matah,1,Rp18.000,Rp18.000,,ORD-0232|Chicken Wings Goreng (3 pcs)|1,616,Ya,Sambal Matah,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0232,2,Sayap Mercon (3 pcs),Mercon,1,Rp20.000,Rp20.000,,ORD-0232|Sayap Mercon (3 pcs)|1,617,Ya,Mercon,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0232,3,Air Mineral,-,1,Rp4.000,Rp4.000,,ORD-0232|Air Mineral|1,618,Ya,-,Ya,1,Ya,Rp4.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0233,1,Chicken Pop (M),-,1,Rp12.000,Rp12.000,,ORD-0233|Chicken Pop (M)|1,619,Ya,-,Ya,1,Ya,Rp12.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0233,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0233|Nasi Daun Jeruk|1,620,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0234,1,Sayap Mercon (3 pcs),Mercon,1,Rp20.000,Rp20.000,,ORD-0234|Sayap Mercon (3 pcs)|1,621,Ya,Mercon,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0234,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0234|Nasi Daun Jeruk|1,622,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0234,3,Air Mineral,-,1,Rp4.000,Rp4.000,,ORD-0234|Air Mineral|1,623,Ya,-,Ya,1,Ya,Rp4.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0235,1,Ceker Mercon,Woku,1,Rp15.000,Rp15.000,kuahnya dikit aja,ORD-0235|Ceker Mercon|1,624,Ya,Woku,Ya,1,Ya,Rp15.000,Ya,kuahnya dikit aja,Ya,Ya,Ya,Web Auto-Print
+ORD-0235,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0235|Nasi Daun Jeruk|1,625,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0236,1,Ceker Mercon,Woku,1,Rp15.000,Rp15.000,,ORD-0236|Ceker Mercon|1,626,Ya,Woku,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0236,2,Sayap Mercon (3 pcs),Woku,1,Rp20.000,Rp20.000,,ORD-0236|Sayap Mercon (3 pcs)|1,627,Ya,Woku,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0236,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0236|Nasi Daun Jeruk|1,628,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0237,1,Chicken Wings Goreng (3 pcs),Sambal Matah,1,Rp18.000,Rp18.000,,ORD-0237|Chicken Wings Goreng (3 pcs)|1,629,Ya,Sambal Matah,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0238,1,Chicken Wings Goreng (3 pcs),Tanpa Sambal,1,Rp18.000,Rp18.000,sambal dipisah,ORD-0238|Chicken Wings Goreng (3 pcs)|1,630,Ya,Tanpa Sambal,Ya,1,Ya,Rp18.000,Ya,sambal dipisah,Ya,Ya,Ya,Web Auto-Print
+ORD-0238,2,Chicken Wings Goreng (3 pcs),Sambal Matah,1,Rp18.000,Rp18.000,,ORD-0238|Chicken Wings Goreng (3 pcs)|2,631,Ya,Sambal Matah,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0238,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0238|Nasi Daun Jeruk|1,632,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0239,1,Bakso Mercon,Woku,1,Rp15.000,Rp15.000,,ORD-0239|Bakso Mercon|1,633,Ya,Woku,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0239,2,Air Mineral,-,1,Rp4.000,Rp4.000,,ORD-0239|Air Mineral|1,634,Ya,-,Ya,1,Ya,Rp4.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0240,1,Chicken Wings Goreng (3 pcs),Sambal Matah,1,Rp18.000,Rp18.000,tolong cepet ya kak udah laper,ORD-0240|Chicken Wings Goreng (3 pcs)|1,635,Ya,Sambal Matah,Ya,1,Ya,Rp18.000,Ya,tolong cepet ya kak udah laper,Ya,Ya,Ya,Web Auto-Print
+ORD-0240,2,Sayap Mercon (3 pcs),Woku,2,Rp20.000,Rp40.000,,ORD-0240|Sayap Mercon (3 pcs)|1,636,Ya,Woku,Ya,2,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0240,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0240|Nasi Daun Jeruk|1,637,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0241,1,Chicken Wings Goreng (3 pcs),Tanpa Sambal,1,Rp18.000,Rp18.000,ok,ORD-0241|Chicken Wings Goreng (3 pcs)|1,638,Ya,Tanpa Sambal,Ya,1,Ya,Rp18.000,Ya,ok,Ya,Ya,Ya,Web Auto-Print
+ORD-0241,2,Sayap Mercon (3 pcs),Mercon,1,Rp20.000,Rp20.000,,ORD-0241|Sayap Mercon (3 pcs)|1,639,Ya,Mercon,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0241,3,Good Day,-,1,Rp5.000,Rp5.000,,ORD-0241|Good Day|1,640,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0242,1,Ceker Mercon,Mercon,1,Rp15.000,Rp15.000,,ORD-0242|Ceker Mercon|1,641,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0242,2,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0242|Nasi Daun Jeruk|1,642,Ya,-,Ya,2,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0243,1,Ceker Tanpa Tulang Mercon,Biasa,1,Rp18.000,Rp18.000,,ORD-0243|Ceker Tanpa Tulang Mercon|1,643,Ya,Biasa,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0243,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0243|Nasi Daun Jeruk|1,644,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0244,1,Ceker Mercon,Woku,1,Rp15.000,Rp15.000,,ORD-0244|Ceker Mercon|1,645,Ya,Woku,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0244,2,Kulit Crispy,-,1,Rp10.000,Rp10.000,,ORD-0244|Kulit Crispy|1,646,Ya,-,Ya,1,Ya,Rp10.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0244,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0244|Nasi Daun Jeruk|1,647,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0245,1,Bakso Mercon,Woku,1,Rp15.000,Rp15.000,,ORD-0245|Bakso Mercon|1,648,Ya,Woku,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0245,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0245|Nasi Daun Jeruk|1,649,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0245,3,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0245|Nutrisari|1,650,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0246,1,Sayap Mercon (3 pcs),Biasa,1,Rp20.000,Rp20.000,,ORD-0246|Sayap Mercon (3 pcs)|1,651,Ya,Biasa,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0246,2,Ceker Tanpa Tulang Mercon,Woku,2,Rp18.000,Rp36.000,,ORD-0246|Ceker Tanpa Tulang Mercon|1,652,Ya,Woku,Ya,2,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0246,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0246|Nasi Daun Jeruk|1,653,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0246,4,Air Mineral,-,1,Rp4.000,Rp4.000,,ORD-0246|Air Mineral|1,654,Ya,-,Ya,1,Ya,Rp4.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0247,1,Chicken Pop (M),-,1,Rp12.000,Rp12.000,tolong cepet ya kak udah laper,ORD-0247|Chicken Pop (M)|1,655,Ya,-,Ya,1,Ya,Rp12.000,Ya,tolong cepet ya kak udah laper,Ya,Ya,Ya,Web Auto-Print
+ORD-0247,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0247|Nasi Daun Jeruk|1,656,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0248,1,Kulit Crispy,-,1,Rp10.000,Rp10.000,bumbunya dibanyakin,ORD-0248|Kulit Crispy|1,657,Ya,-,Ya,1,Ya,Rp10.000,Ya,bumbunya dibanyakin,Ya,Ya,Ya,Web Auto-Print
+ORD-0248,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0248|Nasi Daun Jeruk|1,658,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0248,3,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0248|Nutrisari|1,659,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0249,1,Bakso Mercon,Biasa,2,Rp15.000,Rp30.000,,ORD-0249|Bakso Mercon|1,660,Ya,Biasa,Ya,2,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0249,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0249|Nasi Daun Jeruk|1,661,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0250,1,Chicken Wings Goreng (3 pcs),Sambal Matah,1,Rp18.000,Rp18.000,,ORD-0250|Chicken Wings Goreng (3 pcs)|1,662,Ya,Sambal Matah,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0250,2,Good Day,-,2,Rp5.000,Rp10.000,,ORD-0250|Good Day|1,663,Ya,-,Ya,2,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0251,1,Ceker Mercon,Woku,1,Rp15.000,Rp15.000,sambal dipisah,ORD-0251|Ceker Mercon|1,664,Ya,Woku,Ya,1,Ya,Rp15.000,Ya,sambal dipisah,Ya,Ya,Ya,Web Auto-Print
+ORD-0251,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0251|Nasi Daun Jeruk|1,665,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0251,3,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0251|Nutrisari|1,666,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0252,1,Chicken Wings Goreng (3 pcs),Tanpa Sambal,1,Rp18.000,Rp18.000,,ORD-0252|Chicken Wings Goreng (3 pcs)|1,667,Ya,Tanpa Sambal,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0252,2,Ceker Tanpa Tulang Mercon,Woku,1,Rp18.000,Rp18.000,,ORD-0252|Ceker Tanpa Tulang Mercon|1,668,Ya,Woku,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0252,3,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0252|Nasi Daun Jeruk|1,669,Ya,-,Ya,2,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0252,4,Air Mineral,-,1,Rp4.000,Rp4.000,,ORD-0252|Air Mineral|1,670,Ya,-,Ya,1,Ya,Rp4.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0253,1,Sayap Mercon (3 pcs),Biasa,1,Rp20.000,Rp20.000,,ORD-0253|Sayap Mercon (3 pcs)|1,671,Ya,Biasa,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0253,2,Teh Pucuk,-,1,Rp5.000,Rp5.000,,ORD-0253|Teh Pucuk|1,672,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0254,1,Chicken Wings Goreng (3 pcs),Tanpa Sambal,3,Rp18.000,Rp54.000,,ORD-0254|Chicken Wings Goreng (3 pcs)|1,673,Ya,Tanpa Sambal,Ya,3,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0254,2,Ceker Mercon,Biasa,1,Rp15.000,Rp15.000,,ORD-0254|Ceker Mercon|1,674,Ya,Biasa,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0254,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0254|Nasi Daun Jeruk|1,675,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0254,4,Good Day,-,1,Rp5.000,Rp5.000,,ORD-0254|Good Day|1,676,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0255,1,Chicken Pop (M),-,1,Rp12.000,Rp12.000,,ORD-0255|Chicken Pop (M)|1,677,Ya,-,Ya,1,Ya,Rp12.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0255,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0255|Nasi Daun Jeruk|1,678,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0256,1,Ceker Mercon,Biasa,1,Rp15.000,Rp15.000,,ORD-0256|Ceker Mercon|1,679,Ya,Biasa,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0256,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0256|Nasi Daun Jeruk|1,680,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0256,3,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0256|Nutrisari|1,681,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0257,1,Sayap Mercon (3 pcs),Woku,1,Rp20.000,Rp20.000,extra pedes ya kak,ORD-0257|Sayap Mercon (3 pcs)|1,682,Ya,Woku,Ya,1,Ya,Rp20.000,Ya,extra pedes ya kak,Ya,Ya,Ya,Web Auto-Print
+ORD-0257,2,Ceker Tanpa Tulang Mercon,Woku,1,Rp18.000,Rp18.000,,ORD-0257|Ceker Tanpa Tulang Mercon|1,683,Ya,Woku,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0257,3,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0257|Nasi Daun Jeruk|1,684,Ya,-,Ya,2,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0257,4,Teh Pucuk,-,1,Rp5.000,Rp5.000,,ORD-0257|Teh Pucuk|1,685,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0258,1,Chicken Wings Goreng (3 pcs),Sambal Matah,1,Rp18.000,Rp18.000,,ORD-0258|Chicken Wings Goreng (3 pcs)|1,686,Ya,Sambal Matah,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0258,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0258|Nasi Daun Jeruk|1,687,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0258,3,Good Day,-,1,Rp5.000,Rp5.000,,ORD-0258|Good Day|1,688,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0259,1,Chicken Wings Goreng (3 pcs),Tanpa Sambal,1,Rp18.000,Rp18.000,"ayamnya dipisah, tanpa daun jeruk",ORD-0259|Chicken Wings Goreng (3 pcs)|1,689,Ya,Tanpa Sambal,Ya,1,Ya,Rp18.000,Ya,"ayamnya dipisah, tanpa daun jeruk",Ya,Ya,Ya,Web Auto-Print
+ORD-0259,2,Chicken Pop (M),-,1,Rp12.000,Rp12.000,,ORD-0259|Chicken Pop (M)|1,690,Ya,-,Ya,1,Ya,Rp12.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0259,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0259|Nasi Daun Jeruk|1,691,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0259,4,Good Day,-,1,Rp5.000,Rp5.000,,ORD-0259|Good Day|1,692,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0260,1,Ceker Mercon,Biasa,2,Rp15.000,Rp30.000,???,ORD-0260|Ceker Mercon|1,693,Ya,Biasa,Ya,2,Ya,Rp15.000,Ya,???,Ya,Ya,Ya,Web Auto-Print
+ORD-0260,2,Ceker Mercon,Woku,1,Rp15.000,Rp15.000,,ORD-0260|Ceker Mercon|2,694,Ya,Woku,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0260,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0260|Nasi Daun Jeruk|1,695,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0260,4,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0260|Nutrisari|1,696,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0261,1,Sayap Mercon (3 pcs),Woku,1,Rp20.000,Rp20.000,,ORD-0261|Sayap Mercon (3 pcs)|1,697,Ya,Woku,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0261,2,Kulit Crispy,-,1,Rp10.000,Rp10.000,,ORD-0261|Kulit Crispy|1,698,Ya,-,Ya,1,Ya,Rp10.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0261,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0261|Nasi Daun Jeruk|1,699,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0262,1,Sayap Mercon (3 pcs),Woku,1,Rp20.000,Rp20.000,,ORD-0262|Sayap Mercon (3 pcs)|1,700,Ya,Woku,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0262,2,Chicken Pop (M),-,1,Rp12.000,Rp12.000,,ORD-0262|Chicken Pop (M)|1,701,Ya,-,Ya,1,Ya,Rp12.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0263,1,Ceker Mercon,Biasa,1,Rp15.000,Rp15.000,,ORD-0263|Ceker Mercon|1,702,Ya,Biasa,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0263,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0263|Nasi Daun Jeruk|1,703,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0263,3,Teh Pucuk,-,1,Rp5.000,Rp5.000,,ORD-0263|Teh Pucuk|1,704,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0264,1,Ceker Tanpa Tulang Mercon,Woku,1,Rp18.000,Rp18.000,,ORD-0264|Ceker Tanpa Tulang Mercon|1,705,Ya,Woku,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0264,2,Sayap Mercon (3 pcs),Mercon,1,Rp20.000,Rp20.000,,ORD-0264|Sayap Mercon (3 pcs)|1,706,Ya,Mercon,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0264,3,Good Day,-,2,Rp5.000,Rp10.000,,ORD-0264|Good Day|1,707,Ya,-,Ya,2,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0265,1,Chicken Pop (M),-,1,Rp12.000,Rp12.000,,ORD-0265|Chicken Pop (M)|1,708,Ya,-,Ya,1,Ya,Rp12.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0265,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0265|Nasi Daun Jeruk|1,709,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0266,1,Ceker Mercon,Mercon,1,Rp15.000,Rp15.000,tolong cepet ya kak udah laper,ORD-0266|Ceker Mercon|1,710,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,tolong cepet ya kak udah laper,Ya,Ya,Ya,Web Auto-Print
+ORD-0266,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0266|Nasi Daun Jeruk|1,711,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0266,3,Teh Pucuk,-,1,Rp5.000,Rp5.000,,ORD-0266|Teh Pucuk|1,712,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0267,1,Ceker Mercon,Biasa,1,Rp15.000,Rp15.000,,ORD-0267|Ceker Mercon|1,713,Ya,Biasa,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0267,2,Chicken Wings Goreng (3 pcs),Sambal Matah,1,Rp18.000,Rp18.000,,ORD-0267|Chicken Wings Goreng (3 pcs)|1,714,Ya,Sambal Matah,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0267,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0267|Nasi Daun Jeruk|1,715,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0268,1,Sayap Mercon (3 pcs),Mercon,1,Rp20.000,Rp20.000,,ORD-0268|Sayap Mercon (3 pcs)|1,716,Ya,Mercon,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0268,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0268|Nasi Daun Jeruk|1,717,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0268,3,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0268|Nutrisari|1,718,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0269,1,Bakso Mercon,Biasa,2,Rp15.000,Rp30.000,,ORD-0269|Bakso Mercon|1,719,Ya,Biasa,Ya,2,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0269,2,Teh Pucuk,-,1,Rp5.000,Rp5.000,,ORD-0269|Teh Pucuk|1,720,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0270,1,Chicken Wings Goreng (3 pcs),Tanpa Sambal,1,Rp18.000,Rp18.000,,ORD-0270|Chicken Wings Goreng (3 pcs)|1,721,Ya,Tanpa Sambal,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0270,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0270|Nasi Daun Jeruk|1,722,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0270,3,Good Day,-,1,Rp5.000,Rp5.000,,ORD-0270|Good Day|1,723,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0271,1,Bakso Mercon,Biasa,1,Rp15.000,Rp15.000,pedesnya jangan kebangetan,ORD-0271|Bakso Mercon|1,724,Ya,Biasa,Ya,1,Ya,Rp15.000,Ya,pedesnya jangan kebangetan,Ya,Ya,Ya,Web Auto-Print
+ORD-0271,2,Sayap Mercon (3 pcs),Mercon,1,Rp20.000,Rp20.000,,ORD-0271|Sayap Mercon (3 pcs)|1,725,Ya,Mercon,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0271,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0271|Nasi Daun Jeruk|1,726,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0271,4,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0271|Nutrisari|1,727,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0272,1,Chicken Pop (M),-,1,Rp12.000,Rp12.000,,ORD-0272|Chicken Pop (M)|1,728,Ya,-,Ya,1,Ya,Rp12.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0273,1,Chicken Wings Goreng (3 pcs),Tanpa Sambal,1,Rp18.000,Rp18.000,,ORD-0273|Chicken Wings Goreng (3 pcs)|1,729,Ya,Tanpa Sambal,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0273,2,Kulit Crispy,-,1,Rp10.000,Rp10.000,,ORD-0273|Kulit Crispy|1,730,Ya,-,Ya,1,Ya,Rp10.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0273,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0273|Nasi Daun Jeruk|1,731,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0273,4,Air Mineral,-,1,Rp4.000,Rp4.000,,ORD-0273|Air Mineral|1,732,Ya,-,Ya,1,Ya,Rp4.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0274,1,Sayap Mercon (3 pcs),Mercon,1,Rp20.000,Rp20.000,,ORD-0274|Sayap Mercon (3 pcs)|1,733,Ya,Mercon,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0274,2,Sayap Mercon (3 pcs),Biasa,2,Rp20.000,Rp40.000,,ORD-0274|Sayap Mercon (3 pcs)|2,734,Ya,Biasa,Ya,2,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0274,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0274|Nasi Daun Jeruk|1,735,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0275,1,Chicken Wings Goreng (3 pcs),Tanpa Sambal,2,Rp18.000,Rp36.000,,ORD-0275|Chicken Wings Goreng (3 pcs)|1,736,Ya,Tanpa Sambal,Ya,2,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0275,2,Sayap Mercon (3 pcs),Mercon,1,Rp20.000,Rp20.000,,ORD-0275|Sayap Mercon (3 pcs)|1,737,Ya,Mercon,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0275,3,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0275|Nutrisari|1,738,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0276,1,Sayap Mercon (3 pcs),Biasa,1,Rp20.000,Rp20.000,,ORD-0276|Sayap Mercon (3 pcs)|1,739,Ya,Biasa,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0276,2,Ceker Mercon,Biasa,2,Rp15.000,Rp30.000,,ORD-0276|Ceker Mercon|1,740,Ya,Biasa,Ya,2,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0276,3,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0276|Nasi Daun Jeruk|1,741,Ya,-,Ya,2,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0276,4,Air Mineral,-,2,Rp4.000,Rp8.000,,ORD-0276|Air Mineral|1,742,Ya,-,Ya,2,Ya,Rp4.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0277,1,Chicken Wings Goreng (3 pcs),Tanpa Sambal,2,Rp18.000,Rp36.000,,ORD-0277|Chicken Wings Goreng (3 pcs)|1,743,Ya,Tanpa Sambal,Ya,2,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0277,2,Ceker Mercon,Biasa,1,Rp15.000,Rp15.000,,ORD-0277|Ceker Mercon|1,744,Ya,Biasa,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0277,3,Chicken Pop (M),-,1,Rp12.000,Rp12.000,,ORD-0277|Chicken Pop (M)|1,745,Ya,-,Ya,2,Tidak,Rp12.000,Ya,,Ya,Tidak,Ya,Web Auto-Print
+ORD-0277,4,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0277|Nasi Daun Jeruk|1,746,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0278,1,Chicken Wings Goreng (3 pcs),Tanpa Sambal,3,Rp18.000,Rp54.000,pedesnya jangan kebangetan,ORD-0278|Chicken Wings Goreng (3 pcs)|1,747,Ya,Tanpa Sambal,Ya,3,Ya,Rp18.000,Ya,pedesnya jangan kebangetan,Ya,Ya,Ya,Web Auto-Print
+ORD-0278,2,Ceker Mercon,Mercon,1,Rp15.000,Rp15.000,,ORD-0278|Ceker Mercon|1,748,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0278,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0278|Nasi Daun Jeruk|1,749,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0278,4,Teh Pucuk,-,1,Rp5.000,Rp5.000,,ORD-0278|Teh Pucuk|1,750,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0279,1,Bakso Mercon,Biasa,1,Rp15.000,Rp15.000,,ORD-0279|Bakso Mercon|1,751,Ya,Biasa,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0279,2,Ceker Mercon,Mercon,3,Rp15.000,Rp45.000,,ORD-0279|Ceker Mercon|1,752,Ya,Mercon,Ya,3,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0279,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0279|Nasi Daun Jeruk|1,753,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0279,4,Good Day,-,1,Rp5.000,Rp5.000,,ORD-0279|Good Day|1,754,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0280,1,Ceker Mercon,Woku,2,Rp15.000,Rp30.000,,ORD-0280|Ceker Mercon|1,755,Ya,Woku,Ya,2,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0281,1,Ceker Mercon,Woku,2,Rp15.000,Rp30.000,,ORD-0281|Ceker Mercon|1,,Tidak,,,,,,,,,Tidak,Tidak,Web Auto-Print
+ORD-0281,2,Sayap Mercon (3 pcs),Mercon,1,Rp20.000,Rp20.000,,ORD-0281|Sayap Mercon (3 pcs)|1,,Tidak,,,,,,,,,Tidak,Tidak,Web Auto-Print
+ORD-0281,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0281|Nasi Daun Jeruk|1,,Tidak,,,,,,,,,Tidak,Tidak,Web Auto-Print
+ORD-0282,1,Sayap Mercon (3 pcs),Woku,1,Rp20.000,Rp20.000,pedesnya jangan kebangetan,ORD-0282|Sayap Mercon (3 pcs)|1,756,Ya,Woku,Ya,1,Ya,Rp20.000,Ya,pedesnya jangan kebangetan,Ya,Ya,Ya,Web Auto-Print
+ORD-0282,2,Air Mineral,-,1,Rp4.000,Rp4.000,,ORD-0282|Air Mineral|1,757,Ya,-,Ya,1,Ya,Rp4.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0283,1,Ceker Mercon,Biasa,1,Rp15.000,Rp15.000,sambal dipisah,ORD-0283|Ceker Mercon|1,758,Ya,Biasa,Ya,1,Ya,Rp15.000,Ya,sambal dipisah,Ya,Ya,Ya,Web Auto-Print
+ORD-0283,2,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0283|Nasi Daun Jeruk|1,759,Ya,-,Ya,2,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0283,3,Teh Pucuk,-,1,Rp5.000,Rp5.000,,ORD-0283|Teh Pucuk|1,760,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0284,1,Sayap Mercon (3 pcs),Woku,1,Rp20.000,Rp20.000,,ORD-0284|Sayap Mercon (3 pcs)|1,761,Ya,Woku,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0285,1,Chicken Wings Goreng (3 pcs),Sambal Matah,1,Rp18.000,Rp18.000,,ORD-0285|Chicken Wings Goreng (3 pcs)|1,762,Ya,Sambal Matah,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0285,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0285|Nasi Daun Jeruk|1,763,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0285,3,Teh Pucuk,-,1,Rp5.000,Rp5.000,,ORD-0285|Teh Pucuk|1,764,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0286,1,Chicken Pop (M),-,1,Rp12.000,Rp12.000,,ORD-0286|Chicken Pop (M)|1,765,Ya,-,Ya,1,Ya,Rp12.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0286,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0286|Nasi Daun Jeruk|1,766,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0286,3,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0286|Nutrisari|1,767,Ya,-,Ya,2,Tidak,Rp5.000,Ya,,Ya,Tidak,Ya,Web Auto-Print
+ORD-0287,1,Bakso Mercon,Mercon,1,Rp15.000,Rp15.000,ga pake bawang goreng,ORD-0287|Bakso Mercon|1,768,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,ga pake bawang goreng,Ya,Ya,Ya,Web Auto-Print
+ORD-0288,1,Ceker Mercon,Mercon,1,Rp15.000,Rp15.000,???,ORD-0288|Ceker Mercon|1,769,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,???,Ya,Ya,Ya,Web Auto-Print
+ORD-0288,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0288|Nasi Daun Jeruk|1,770,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0288,3,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0288|Nutrisari|1,771,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0289,1,Bakso Mercon,Biasa,1,Rp15.000,Rp15.000,,ORD-0289|Bakso Mercon|1,772,Ya,Biasa,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0289,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0289|Nasi Daun Jeruk|1,773,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0289,3,Good Day,-,1,Rp5.000,Rp5.000,,ORD-0289|Good Day|1,774,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0290,1,Ceker Mercon,Mercon,1,Rp15.000,Rp15.000,ok,ORD-0290|Ceker Mercon|1,775,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,ok,Ya,Ya,Ya,Web Auto-Print
+ORD-0290,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0290|Nasi Daun Jeruk|1,776,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0290,3,Air Mineral,-,1,Rp4.000,Rp4.000,,ORD-0290|Air Mineral|1,777,Ya,-,Ya,1,Ya,Rp4.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0291,1,Ceker Tanpa Tulang Mercon,Woku,1,Rp18.000,Rp18.000,,ORD-0291|Ceker Tanpa Tulang Mercon|1,778,Ya,Woku,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0291,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0291|Nasi Daun Jeruk|1,779,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0292,1,Ceker Mercon,Mercon,1,Rp15.000,Rp15.000,,ORD-0292|Ceker Mercon|1,780,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0292,2,Chicken Pop (M),-,1,Rp12.000,Rp12.000,,ORD-0292|Chicken Pop (M)|1,781,Ya,-,Ya,1,Ya,Rp12.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0292,3,Good Day,-,1,Rp5.000,Rp5.000,,ORD-0292|Good Day|1,782,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0293,1,Kulit Crispy,-,1,Rp10.000,Rp10.000,"ayamnya dipisah, tanpa daun jeruk",ORD-0293|Kulit Crispy|1,783,Ya,-,Ya,1,Ya,Rp10.000,Ya,"ayamnya dipisah, tanpa daun jeruk",Ya,Ya,Ya,Web Auto-Print
+ORD-0294,1,Ceker Tanpa Tulang Mercon,Mercon,1,Rp18.000,Rp18.000,,ORD-0294|Ceker Tanpa Tulang Mercon|1,784,Ya,Mercon,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0294,2,Ceker Mercon,Woku,1,Rp15.000,Rp15.000,,ORD-0294|Ceker Mercon|1,785,Ya,Woku,Ya,2,Tidak,Rp15.000,Ya,,Ya,Tidak,Ya,Web Auto-Print
+ORD-0295,1,Sayap Mercon (3 pcs),Mercon,1,Rp20.000,Rp20.000,,ORD-0295|Sayap Mercon (3 pcs)|1,786,Ya,Mercon,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0296,1,Bakso Mercon,Biasa,1,Rp15.000,Rp15.000,,ORD-0296|Bakso Mercon|1,787,Ya,Biasa,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0296,2,Sayap Mercon (3 pcs),Mercon,1,Rp20.000,Rp20.000,,ORD-0296|Sayap Mercon (3 pcs)|1,788,Ya,Mercon,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0297,1,Chicken Pop (M),-,1,Rp12.000,Rp12.000,,ORD-0297|Chicken Pop (M)|1,789,Ya,-,Ya,1,Ya,Rp12.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0297,2,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0297|Nasi Daun Jeruk|1,790,Ya,-,Ya,2,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0297,3,Teh Pucuk,-,2,Rp5.000,Rp10.000,,ORD-0297|Teh Pucuk|1,791,Ya,-,Ya,2,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0298,1,Chicken Wings Goreng (3 pcs),Tanpa Sambal,1,Rp18.000,Rp18.000,kuahnya dikit aja,ORD-0298|Chicken Wings Goreng (3 pcs)|1,792,Ya,Tanpa Sambal,Ya,1,Ya,Rp18.000,Ya,kuahnya dikit aja,Ya,Ya,Ya,Web Auto-Print
+ORD-0298,2,Air Mineral,-,1,Rp4.000,Rp4.000,,ORD-0298|Air Mineral|1,793,Ya,-,Ya,1,Ya,Rp4.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0299,1,Sayap Mercon (3 pcs),Woku,2,Rp20.000,Rp40.000,kuahnya dikit aja,ORD-0299|Sayap Mercon (3 pcs)|1,794,Ya,Woku,Ya,2,Ya,Rp20.000,Ya,kuahnya dikit aja,Ya,Ya,Ya,Web Auto-Print
+ORD-0300,1,Chicken Wings Goreng (3 pcs),Tanpa Sambal,1,Rp18.000,Rp18.000,,ORD-0300|Chicken Wings Goreng (3 pcs)|1,795,Ya,Tanpa Sambal,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0300,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0300|Nasi Daun Jeruk|1,796,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0300,3,Teh Pucuk,-,1,Rp5.000,Rp5.000,,ORD-0300|Teh Pucuk|1,797,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0301,1,Ceker Tanpa Tulang Mercon,Woku,3,Rp18.000,Rp54.000,,ORD-0301|Ceker Tanpa Tulang Mercon|1,798,Ya,Woku,Ya,3,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0302,1,Ceker Mercon,Woku,2,Rp15.000,Rp30.000,,ORD-0302|Ceker Mercon|1,799,Ya,Woku,Ya,2,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0302,2,Kulit Crispy,-,1,Rp10.000,Rp10.000,,ORD-0302|Kulit Crispy|1,800,Ya,-,Ya,1,Ya,Rp10.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0302,3,Ceker Mercon,Mercon,1,Rp15.000,Rp15.000,,ORD-0302|Ceker Mercon|2,801,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0303,1,Kulit Crispy,-,1,Rp10.000,Rp10.000,,ORD-0303|Kulit Crispy|1,802,Ya,-,Ya,1,Ya,Rp10.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0303,2,Ceker Mercon,Woku,1,Rp15.000,Rp15.000,,ORD-0303|Ceker Mercon|1,803,Ya,Woku,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0303,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0303|Nasi Daun Jeruk|1,804,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0303,4,Good Day,-,2,Rp5.000,Rp10.000,,ORD-0303|Good Day|1,805,Ya,-,Ya,2,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0304,1,Sayap Mercon (3 pcs),Mercon,1,Rp20.000,Rp20.000,,ORD-0304|Sayap Mercon (3 pcs)|1,806,Ya,Mercon,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0304,2,Ceker Tanpa Tulang Mercon,Woku,2,Rp18.000,Rp36.000,,ORD-0304|Ceker Tanpa Tulang Mercon|1,807,Ya,Woku,Ya,2,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0304,3,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0304|Nutrisari|1,808,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0305,1,Sayap Mercon (3 pcs),Woku,3,Rp20.000,Rp60.000,sambal dipisah,ORD-0305|Sayap Mercon (3 pcs)|1,809,Ya,Woku,Ya,3,Ya,Rp20.000,Ya,sambal dipisah,Ya,Ya,Ya,Web Auto-Print
+ORD-0305,2,Ceker Tanpa Tulang Mercon,Woku,1,Rp18.000,Rp18.000,,ORD-0305|Ceker Tanpa Tulang Mercon|1,810,Ya,Woku,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0305,3,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0305|Nasi Daun Jeruk|1,811,Ya,-,Ya,2,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0306,1,Sayap Mercon (3 pcs),Woku,1,Rp20.000,Rp20.000,,ORD-0306|Sayap Mercon (3 pcs)|1,812,Ya,Woku,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0306,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0306|Nasi Daun Jeruk|1,813,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0307,1,Sayap Mercon (3 pcs),Biasa,1,Rp20.000,Rp20.000,,ORD-0307|Sayap Mercon (3 pcs)|1,814,Ya,Biasa,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0307,2,Teh Pucuk,-,1,Rp5.000,Rp5.000,,ORD-0307|Teh Pucuk|1,815,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0308,1,Kulit Crispy,-,1,Rp10.000,Rp10.000,,ORD-0308|Kulit Crispy|1,816,Ya,-,Ya,1,Ya,Rp10.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0308,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0308|Nasi Daun Jeruk|1,817,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0309,1,Chicken Wings Goreng (3 pcs),Tanpa Sambal,3,Rp18.000,Rp54.000,,ORD-0309|Chicken Wings Goreng (3 pcs)|1,818,Ya,Tanpa Sambal,Ya,3,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0309,2,Air Mineral,-,1,Rp4.000,Rp4.000,,ORD-0309|Air Mineral|1,819,Ya,-,Ya,1,Ya,Rp4.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0310,1,Sayap Mercon (3 pcs),Woku,1,Rp20.000,Rp20.000,,ORD-0310|Sayap Mercon (3 pcs)|1,820,Ya,Woku,Ya,2,Tidak,Rp20.000,Ya,,Ya,Tidak,Ya,Web Auto-Print
+ORD-0310,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0310|Nasi Daun Jeruk|1,821,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0311,1,Chicken Wings Goreng (3 pcs),Tanpa Sambal,1,Rp18.000,Rp18.000,,ORD-0311|Chicken Wings Goreng (3 pcs)|1,822,Ya,Tanpa Sambal,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0311,2,Sayap Mercon (3 pcs),Biasa,1,Rp20.000,Rp20.000,,ORD-0311|Sayap Mercon (3 pcs)|1,823,Ya,Biasa,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0311,3,Air Mineral,-,1,Rp4.000,Rp4.000,,ORD-0311|Air Mineral|1,824,Ya,-,Ya,1,Ya,Rp4.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0312,1,Ceker Mercon,Woku,1,Rp15.000,Rp15.000,ok,ORD-0312|Ceker Mercon|1,825,Ya,Woku,Ya,1,Ya,Rp15.000,Ya,ok,Ya,Ya,Ya,Web Auto-Print
+ORD-0312,2,Ceker Mercon,Mercon,1,Rp15.000,Rp15.000,,ORD-0312|Ceker Mercon|2,826,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0312,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0312|Nasi Daun Jeruk|1,827,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0313,1,Sayap Mercon (3 pcs),Mercon,2,Rp20.000,Rp40.000,,ORD-0313|Sayap Mercon (3 pcs)|1,828,Ya,Mercon,Ya,2,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0313,2,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0313|Nasi Daun Jeruk|1,829,Ya,-,Ya,2,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0313,3,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0313|Nutrisari|1,830,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0314,1,Bakso Mercon,Biasa,2,Rp15.000,Rp30.000,pedesnya jangan kebangetan,ORD-0314|Bakso Mercon|1,831,Ya,Biasa,Ya,2,Ya,Rp15.000,Ya,pedesnya jangan kebangetan,Ya,Ya,Ya,Web Auto-Print
+ORD-0314,2,Air Mineral,-,1,Rp4.000,Rp4.000,,ORD-0314|Air Mineral|1,832,Ya,-,Ya,1,Ya,Rp4.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0315,1,Ceker Tanpa Tulang Mercon,Mercon,1,Rp18.000,Rp18.000,nasinya dipisah ya,ORD-0315|Ceker Tanpa Tulang Mercon|1,833,Ya,Mercon,Ya,1,Ya,Rp18.000,Ya,nasinya dipisah ya,Ya,Ya,Ya,Web Auto-Print
+ORD-0316,1,Chicken Pop (M),-,1,Rp12.000,Rp12.000,,ORD-0316|Chicken Pop (M)|1,834,Ya,-,Ya,1,Ya,Rp12.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0316,2,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0316|Nasi Daun Jeruk|1,835,Ya,-,Ya,2,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0317,1,Ceker Mercon,Biasa,1,Rp15.000,Rp15.000,,ORD-0317|Ceker Mercon|1,836,Ya,Biasa,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0317,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0317|Nasi Daun Jeruk|1,837,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0317,3,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0317|Nutrisari|1,838,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0318,1,Sayap Mercon (3 pcs),Mercon,2,Rp20.000,Rp40.000,,ORD-0318|Sayap Mercon (3 pcs)|1,839,Ya,Mercon,Ya,2,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0318,2,Ceker Tanpa Tulang Mercon,Biasa,2,Rp18.000,Rp36.000,,ORD-0318|Ceker Tanpa Tulang Mercon|1,840,Ya,Biasa,Ya,2,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0318,3,Bakso Mercon,Mercon,1,Rp15.000,Rp15.000,,ORD-0318|Bakso Mercon|1,841,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0318,4,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0318|Nasi Daun Jeruk|1,842,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0318,5,Teh Pucuk,-,1,Rp5.000,Rp5.000,,ORD-0318|Teh Pucuk|1,843,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0319,1,Bakso Mercon,Mercon,1,Rp15.000,Rp15.000,,ORD-0319|Bakso Mercon|1,844,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0319,2,Ceker Mercon,Woku,1,Rp15.000,Rp15.000,,ORD-0319|Ceker Mercon|1,845,Ya,Woku,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0320,1,Sayap Mercon (3 pcs),Mercon,1,Rp20.000,Rp20.000,bumbunya dibanyakin,ORD-0320|Sayap Mercon (3 pcs)|1,846,Ya,Mercon,Ya,1,Ya,Rp20.000,Ya,bumbunya dibanyakin,Ya,Ya,Ya,Web Auto-Print
+ORD-0320,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0320|Nasi Daun Jeruk|1,847,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0321,1,Bakso Mercon,Mercon,1,Rp15.000,Rp15.000,,ORD-0321|Bakso Mercon|1,848,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0321,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0321|Nasi Daun Jeruk|1,849,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0321,3,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0321|Nutrisari|1,850,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0322,1,Ceker Mercon,Biasa,1,Rp15.000,Rp15.000,,ORD-0322|Ceker Mercon|1,851,Ya,Biasa,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0322,2,Ceker Mercon,Mercon,3,Rp15.000,Rp45.000,,ORD-0322|Ceker Mercon|2,852,Ya,Mercon,Ya,3,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0322,3,Chicken Pop (M),-,1,Rp12.000,Rp12.000,,ORD-0322|Chicken Pop (M)|1,853,Ya,-,Ya,1,Ya,Rp12.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0322,4,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0322|Nasi Daun Jeruk|1,854,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0323,1,Sayap Mercon (3 pcs),Mercon,1,Rp20.000,Rp20.000,ok,ORD-0323|Sayap Mercon (3 pcs)|1,855,Ya,Mercon,Ya,1,Ya,Rp20.000,Ya,ok,Ya,Ya,Ya,Web Auto-Print
+ORD-0323,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0323|Nasi Daun Jeruk|1,856,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0323,3,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0323|Nutrisari|1,857,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0324,1,Bakso Mercon,Woku,1,Rp15.000,Rp15.000,,ORD-0324|Bakso Mercon|1,858,Ya,Woku,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0324,2,Sayap Mercon (3 pcs),Woku,1,Rp20.000,Rp20.000,,ORD-0324|Sayap Mercon (3 pcs)|1,859,Ya,Woku,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0324,3,Ceker Mercon,Woku,2,Rp15.000,Rp30.000,,ORD-0324|Ceker Mercon|1,860,Ya,Woku,Ya,2,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0324,4,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0324|Nasi Daun Jeruk|1,861,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0324,5,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0324|Nutrisari|1,862,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0325,1,Sayap Mercon (3 pcs),Mercon,1,Rp20.000,Rp20.000,,ORD-0325|Sayap Mercon (3 pcs)|1,863,Ya,Mercon,Ya,2,Tidak,Rp20.000,Ya,,Ya,Tidak,Ya,Web Auto-Print
+ORD-0325,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0325|Nasi Daun Jeruk|1,864,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0326,1,Sayap Mercon (3 pcs),Biasa,1,Rp20.000,Rp20.000,,ORD-0326|Sayap Mercon (3 pcs)|1,865,Ya,Biasa,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0326,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0326|Nasi Daun Jeruk|1,866,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0326,3,Good Day,-,1,Rp5.000,Rp5.000,,ORD-0326|Good Day|1,867,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0327,1,Ceker Mercon,Mercon,1,Rp15.000,Rp15.000,ok,ORD-0327|Ceker Mercon|1,868,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,,Tidak,Tidak,Ya,Web Auto-Print
+ORD-0328,1,Bakso Mercon,Woku,1,Rp15.000,Rp15.000,bumbunya dibanyakin,ORD-0328|Bakso Mercon|1,869,Ya,Woku,Ya,1,Ya,Rp15.000,Ya,bumbunya dibanyakin,Ya,Ya,Ya,Web Auto-Print
+ORD-0328,2,Good Day,-,2,Rp5.000,Rp10.000,,ORD-0328|Good Day|1,870,Ya,-,Ya,2,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0329,1,Kulit Crispy,-,1,Rp10.000,Rp10.000,,ORD-0329|Kulit Crispy|1,871,Ya,-,Ya,1,Ya,Rp10.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0329,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0329|Nasi Daun Jeruk|1,872,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0329,3,Air Mineral,-,1,Rp4.000,Rp4.000,,ORD-0329|Air Mineral|1,873,Ya,-,Ya,1,Ya,Rp4.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0330,1,Sayap Mercon (3 pcs),Mercon,2,Rp20.000,Rp40.000,bumbunya dibanyakin,ORD-0330|Sayap Mercon (3 pcs)|1,874,Ya,Mercon,Ya,2,Ya,Rp20.000,Ya,bumbunya dibanyakin,Ya,Ya,Ya,Web Auto-Print
+ORD-0330,2,Nutrisari,-,2,Rp5.000,Rp10.000,,ORD-0330|Nutrisari|1,875,Ya,-,Ya,2,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0331,1,Chicken Wings Goreng (3 pcs),Tanpa Sambal,1,Rp18.000,Rp18.000,,ORD-0331|Chicken Wings Goreng (3 pcs)|1,876,Ya,Tanpa Sambal,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0331,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0331|Nasi Daun Jeruk|1,877,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0331,3,Good Day,-,1,Rp5.000,Rp5.000,,ORD-0331|Good Day|1,878,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0332,1,Sayap Mercon (3 pcs),Biasa,1,Rp20.000,Rp20.000,,ORD-0332|Sayap Mercon (3 pcs)|1,879,Ya,Biasa,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0332,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0332|Nasi Daun Jeruk|1,880,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0332,3,Good Day,-,2,Rp5.000,Rp10.000,,ORD-0332|Good Day|1,881,Ya,-,Ya,2,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0333,1,Sayap Mercon (3 pcs),Mercon,1,Rp20.000,Rp20.000,,ORD-0333|Sayap Mercon (3 pcs)|1,882,Ya,Mercon,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0333,2,Chicken Wings Goreng (3 pcs),Tanpa Sambal,1,Rp18.000,Rp18.000,,ORD-0333|Chicken Wings Goreng (3 pcs)|1,883,Ya,Tanpa Sambal,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0333,3,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0333|Nasi Daun Jeruk|1,884,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0333,4,Good Day,-,2,Rp5.000,Rp10.000,,ORD-0333|Good Day|1,885,Ya,-,Ya,2,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0334,1,Bakso Mercon,Mercon,1,Rp15.000,Rp15.000,bungkusnya dipisah per porsi,ORD-0334|Bakso Mercon|1,886,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,bungkusnya dipisah per porsi,Ya,Ya,Ya,Web Auto-Print
+ORD-0334,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0334|Nasi Daun Jeruk|1,887,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0335,1,Chicken Pop (M),-,1,Rp12.000,Rp12.000,kuahnya dikit aja,ORD-0335|Chicken Pop (M)|1,888,Ya,-,Ya,1,Ya,Rp12.000,Ya,kuahnya dikit aja,Ya,Ya,Ya,Web Auto-Print
+ORD-0335,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0335|Nasi Daun Jeruk|1,889,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0335,3,Nutrisari,-,2,Rp5.000,Rp10.000,,ORD-0335|Nutrisari|1,890,Ya,-,Ya,2,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0336,1,Bakso Mercon,Woku,1,Rp15.000,Rp15.000,extra pedes ya kak,ORD-0336|Bakso Mercon|1,891,Ya,Woku,Ya,1,Ya,Rp15.000,Ya,extra pedes ya kak,Ya,Ya,Ya,Web Auto-Print
+ORD-0336,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0336|Nasi Daun Jeruk|1,892,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0337,1,Ceker Mercon,Mercon,1,Rp15.000,Rp15.000,nasinya dipisah ya,ORD-0337|Ceker Mercon|1,893,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,nasinya dipisah ya,Ya,Ya,Ya,Web Auto-Print
+ORD-0337,2,Chicken Pop (M),-,1,Rp12.000,Rp12.000,,ORD-0337|Chicken Pop (M)|1,894,Ya,-,Ya,1,Ya,Rp12.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0337,3,Chicken Wings Goreng (3 pcs),Sambal Matah,1,Rp18.000,Rp18.000,,ORD-0337|Chicken Wings Goreng (3 pcs)|1,895,Ya,Sambal Matah,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0337,4,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0337|Nasi Daun Jeruk|1,896,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0337,5,Nutrisari,-,1,Rp5.000,Rp5.000,,ORD-0337|Nutrisari|1,897,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0338,1,Ceker Tanpa Tulang Mercon,Woku,2,Rp18.000,Rp36.000,,ORD-0338|Ceker Tanpa Tulang Mercon|1,898,Ya,Woku,Ya,2,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0338,2,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0338|Nasi Daun Jeruk|1,899,Ya,-,Ya,2,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0338,3,Teh Pucuk,-,1,Rp5.000,Rp5.000,,ORD-0338|Teh Pucuk|1,900,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0339,1,Chicken Pop (M),-,1,Rp12.000,Rp12.000,sendoknya 2 ya,ORD-0339|Chicken Pop (M)|1,901,Ya,-,Ya,1,Ya,Rp12.000,Ya,sendoknya 2 ya,Ya,Ya,Ya,Web Auto-Print
+ORD-0339,2,Bakso Mercon,Mercon,1,Rp15.000,Rp15.000,,ORD-0339|Bakso Mercon|1,902,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0339,3,Teh Pucuk,-,1,Rp5.000,Rp5.000,,ORD-0339|Teh Pucuk|1,903,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0340,1,Bakso Mercon,Mercon,1,Rp15.000,Rp15.000,,ORD-0340|Bakso Mercon|1,904,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0340,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0340|Nasi Daun Jeruk|1,905,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0341,1,Ceker Tanpa Tulang Mercon,Woku,1,Rp18.000,Rp18.000,,ORD-0341|Ceker Tanpa Tulang Mercon|1,906,Ya,Woku,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0341,2,Bakso Mercon,Woku,1,Rp15.000,Rp15.000,,ORD-0341|Bakso Mercon|1,907,Ya,Woku,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0341,3,Good Day,-,1,Rp5.000,Rp5.000,,ORD-0341|Good Day|1,908,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0342,1,Sayap Mercon (3 pcs),Biasa,1,Rp20.000,Rp20.000,,ORD-0342|Sayap Mercon (3 pcs)|1,909,Ya,Biasa,Ya,1,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0342,2,Ceker Mercon,Woku,3,Rp15.000,Rp45.000,,ORD-0342|Ceker Mercon|1,910,Ya,Woku,Ya,3,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0342,3,Chicken Wings Goreng (3 pcs),Tanpa Sambal,1,Rp18.000,Rp18.000,,ORD-0342|Chicken Wings Goreng (3 pcs)|1,911,Ya,Tanpa Sambal,Ya,1,Ya,Rp18.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0342,4,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0342|Nasi Daun Jeruk|1,912,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0343,1,Ceker Mercon,Mercon,2,Rp15.000,Rp30.000,,ORD-0343|Ceker Mercon|1,913,Ya,Mercon,Ya,2,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0343,2,Sayap Mercon (3 pcs),Mercon,2,Rp20.000,Rp40.000,,ORD-0343|Sayap Mercon (3 pcs)|1,914,Ya,Mercon,Ya,2,Ya,Rp20.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0343,3,Bakso Mercon,Mercon,1,Rp15.000,Rp15.000,,ORD-0343|Bakso Mercon|1,915,Ya,Mercon,Ya,1,Ya,Rp15.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0344,1,Chicken Wings Goreng (3 pcs),Sambal Matah,2,Rp18.000,Rp36.000,sendoknya 2 ya,ORD-0344|Chicken Wings Goreng (3 pcs)|1,916,Ya,Sambal Matah,Ya,2,Ya,Rp18.000,Ya,sendoknya 2 ya,Ya,Ya,Ya,Web Auto-Print
+ORD-0344,2,Nasi Daun Jeruk,-,2,Rp6.000,Rp12.000,,ORD-0344|Nasi Daun Jeruk|1,917,Ya,-,Ya,2,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0344,3,Good Day,-,1,Rp5.000,Rp5.000,,ORD-0344|Good Day|1,918,Ya,-,Ya,1,Ya,Rp5.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0345,1,Chicken Wings Goreng (3 pcs),Sambal Matah,2,Rp18.000,Rp36.000,nasinya dipisah ya,ORD-0345|Chicken Wings Goreng (3 pcs)|1,919,Ya,Sambal Matah,Ya,2,Ya,Rp18.000,Ya,,Tidak,Tidak,Ya,Web Auto-Print
+ORD-0345,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0345|Nasi Daun Jeruk|1,920,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
+ORD-0346,1,Ceker Tanpa Tulang Mercon,Woku,1,Rp18.000,Rp18.000,bungkusnya dipisah per porsi,ORD-0346|Ceker Tanpa Tulang Mercon|1,921,Ya,Woku,Ya,1,Ya,Rp18.000,Ya,bungkusnya dipisah per porsi,Ya,Ya,Ya,Web Auto-Print
+ORD-0346,2,Nasi Daun Jeruk,-,1,Rp6.000,Rp6.000,,ORD-0346|Nasi Daun Jeruk|1,922,Ya,-,Ya,1,Ya,Rp6.000,Ya,,Ya,Ya,Ya,Web Auto-Print
