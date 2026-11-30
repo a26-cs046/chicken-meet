@@ -1,0 +1,273 @@
+import { Link } from 'react-router-dom';
+import { ClipboardList, Flame, Search, ShieldCheck, ShoppingCart } from 'lucide-react';
+import { categoryOptions } from '../../utils/menuCatalog';
+import { formatRupiah } from '../../utils/formatUtils';
+
+export default function CatalogScreen({
+  searchQuery,
+  onSearchChange,
+  selectedCategory,
+  onSelectCategory,
+  onClearFilter,
+  filteredItems,
+  totalQty,
+  activeOrderCount = 0,
+  onOpenCart,
+  onSelectMenu
+}) {
+  const trimmedQuery = searchQuery.trim();
+  const hasFuzzyMatch = filteredItems.some((item) => item.fuzzyMatched);
+
+  return (
+    <div className="pb-28 animateFade">
+      {/* Brand Hero Header (Responsif Mobile -> Desktop) */}
+      <header className="bg-gradient-to-br from-mercon via-flame to-ambercrispy text-white relative overflow-hidden">
+        <div className="absolute -right-10 -bottom-10 w-56 h-56 rounded-full bg-white/15 blur-2xl pointer-events-none" />
+        <div className="absolute left-1/3 -top-12 w-48 h-48 rounded-full bg-amber-300/15 blur-2xl pointer-events-none" />
+
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-6 sm:py-8 relative z-10">
+          {/* Baris Atas: Brand & Aksi (Admin + Keranjang) */}
+          <div className="flex items-start justify-between gap-4">
+            <div className="flex items-start gap-3">
+              <div className="hidden sm:flex w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-sm border border-white/25 items-center justify-center shrink-0 mt-0.5">
+                <Flame className="w-6 h-6 text-white" strokeWidth={2.4} />
+              </div>
+              <div>
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/25 backdrop-blur-sm text-[10px] sm:text-[11px] font-bold mb-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  <span>Buka • Pesan Tanpa Login (Guest)</span>
+                </div>
+                <h1 className="text-lg sm:text-2xl lg:text-3xl font-extrabold leading-tight tracking-tight">
+                  Warung Mercon &amp; Chicken Meet
+                </h1>
+                <p className="text-xs sm:text-sm text-white/90 mt-1">
+                  Pedas nampol, pesan langsung dari meja atau bungkus — struk otomatis masuk dapur!
+                </p>
+              </div>
+            </div>
+
+            {/* Tombol Pesanan Saya, Admin & Keranjang */}
+            <div className="flex items-center gap-2 shrink-0">
+              <Link
+                to="/orders"
+                aria-label="Pesanan Saya"
+                className="relative inline-flex items-center gap-1.5 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl bg-black/20 hover:bg-black/30 backdrop-blur-sm border border-white/20 text-white text-[11px] sm:text-xs font-extrabold transition"
+              >
+                <ClipboardList className="w-4 h-4 shrink-0" />
+                <span className="hidden sm:inline">Pesanan Saya</span>
+                {activeOrderCount > 0 && (
+                  <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-ambercrispy text-charcoal font-mono text-[10px] font-extrabold flex items-center justify-center">
+                    {activeOrderCount}
+                  </span>
+                )}
+              </Link>
+
+              <Link
+                to="/admin"
+                aria-label="Portal Admin"
+                className="inline-flex items-center gap-1.5 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl bg-black/20 hover:bg-black/30 backdrop-blur-sm border border-white/20 text-white text-[11px] sm:text-xs font-extrabold transition"
+              >
+                <ShieldCheck className="w-4 h-4 shrink-0" />
+                <span className="hidden md:inline">Admin</span>
+              </Link>
+
+              <button
+                type="button"
+                onClick={onOpenCart}
+                aria-label="Buka Keranjang"
+                className="relative h-10 px-3 sm:h-11 sm:px-4 rounded-xl bg-white/20 backdrop-blur-sm border border-white/25 flex items-center justify-center gap-2 hover:bg-white/30 transition cursor-pointer"
+              >
+                <ShoppingCart className="w-5 h-5 text-white" strokeWidth={2.2} />
+                <span className="hidden md:inline text-xs font-extrabold text-white">
+                  Keranjang
+                </span>
+                <span className="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-charcoal text-ambercrispy font-mono text-[10px] font-extrabold flex items-center justify-center border border-white/20">
+                  {totalQty}
+                </span>
+              </button>
+            </div>
+          </div>
+
+          {/* Smart Search Bar */}
+          <div className="mt-5 max-w-2xl">
+            <div className="relative flex items-center">
+              <Search
+                className="w-4 h-4 sm:w-5 sm:h-5 text-stone-400 absolute left-3.5 sm:left-4 pointer-events-none"
+                strokeWidth={2.3}
+              />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(event) => onSearchChange(event.target.value)}
+                placeholder="Cari menu (coba: syp, cekr, wngs)..."
+                className="w-full pl-10 sm:pl-12 pr-28 sm:pr-32 py-2.5 sm:py-3 rounded-xl bg-white text-charcoal text-xs sm:text-sm font-semibold placeholder:text-stone-400 shadow-md focus:outline-none focus:ring-2 focus:ring-ambercrispy"
+              />
+              <span className="absolute right-2 px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-[9px] sm:text-[10px] font-extrabold tracking-tight pointer-events-none">
+                ✨ Smart Search
+              </span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Sticky Category Filter Bar */}
+      <div className="bg-cream/95 backdrop-blur-md sticky top-0 z-10 border-b border-stone-200/80">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-2 overflow-x-auto noScrollbar">
+            {categoryOptions.map((category) => {
+              const isActive = selectedCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => onSelectCategory(category)}
+                  className={`shrink-0 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                    isActive
+                      ? 'bg-charcoal text-white shadow-sm'
+                      : 'bg-white text-stone-600 border border-stone-200 hover:border-mercon/40 hover:text-charcoal'
+                  }`}
+                >
+                  {category}
+                </button>
+              );
+            })}
+          </div>
+
+          <span className="hidden md:inline-block text-xs font-semibold text-stone-500 shrink-0">
+            Menampilkan <strong className="text-charcoal">{filteredItems.length}</strong> menu
+          </span>
+        </div>
+      </div>
+
+      {/* Konten Katalog Menu (Grid 1 Kolom Mobile, 2 Kolom Tablet, 3 Kolom Desktop) */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 space-y-4">
+        {trimmedQuery && hasFuzzyMatch && (
+          <div className="px-4 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-semibold flex items-center justify-between gap-2">
+            <span>
+              ✨ Smart Search mencocokkan kata <strong>&ldquo;{trimmedQuery}&rdquo;</strong>
+            </span>
+            <button
+              type="button"
+              onClick={onClearFilter}
+              className="underline font-bold text-amber-800 shrink-0 cursor-pointer"
+            >
+              Hapus
+            </button>
+          </div>
+        )}
+
+        {filteredItems.length === 0 ? (
+          <div className="max-w-md mx-auto bg-white rounded-2xl border border-stone-200 p-8 text-center my-8 shadow-card">
+            <div className="text-4xl mb-2">🔍</div>
+            <div className="text-base font-extrabold text-charcoal">
+              Menu &ldquo;{trimmedQuery}&rdquo; tidak ditemukan
+            </div>
+            <p className="text-xs sm:text-sm text-stone-500 mt-1">
+              Coba kata kunci lain seperti &ldquo;sayap&rdquo;, &ldquo;ceker&rdquo;, atau
+              &ldquo;wings&rdquo;.
+            </p>
+            <button
+              type="button"
+              onClick={onClearFilter}
+              className="mt-4 px-5 py-2.5 rounded-xl bg-mercon text-white text-xs font-bold hover:bg-red-700 transition cursor-pointer"
+            >
+              Reset Pencarian
+            </button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5 sm:gap-4">
+            {filteredItems.map((item) => (
+              <div
+                key={item.id}
+                role="button"
+                tabIndex={0}
+                onClick={() => onSelectMenu(item)}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    onSelectMenu(item);
+                  }
+                }}
+                className="bg-white rounded-2xl p-3.5 sm:p-4 border border-stone-200/80 shadow-card hover:border-mercon/45 hover:shadow-md transition cursor-pointer flex items-center gap-3.5 active:scale-[0.99]"
+              >
+                {/* Thumbnail Visual Menu */}
+                <div
+                  className={`w-20 h-20 sm:w-24 sm:h-24 rounded-xl bg-gradient-to-br ${item.gradient} flex flex-col items-center justify-center text-white shrink-0 relative overflow-hidden shadow-inner`}
+                >
+                  <span className="text-3xl sm:text-4xl drop-shadow">{item.emoji}</span>
+                  <span className="text-[8px] sm:text-[9px] font-bold uppercase tracking-wider bg-black/25 px-1.5 py-0.5 rounded mt-1">
+                    {item.category.split(' ')[0]}
+                  </span>
+                </div>
+
+                {/* Informasi Menu */}
+                <div className="flex-1 min-w-0 flex flex-col justify-between self-stretch">
+                  <div>
+                    <div className="flex items-center gap-1 flex-wrap mb-1">
+                      {item.badges.map((badge) => {
+                        if (badge === 'Best Seller') {
+                          return (
+                            <span
+                              key={badge}
+                              className="px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[9px] font-extrabold"
+                            >
+                              ★ Best Seller
+                            </span>
+                          );
+                        }
+                        if (badge === 'Pedas') {
+                          return (
+                            <span
+                              key={badge}
+                              className="px-1.5 py-0.5 rounded-md bg-red-100 text-mercon text-[9px] font-extrabold"
+                            >
+                              🔥 Pedas
+                            </span>
+                          );
+                        }
+                        return (
+                          <span
+                            key={badge}
+                            className="px-1.5 py-0.5 rounded-md bg-orange-100 text-flame text-[9px] font-extrabold"
+                          >
+                            ♥ {badge}
+                          </span>
+                        );
+                      })}
+                      {item.hasSauce && (
+                        <span className="px-1.5 py-0.5 rounded-md bg-stone-100 text-stone-700 text-[9px] font-bold">
+                          {item.variants.length} Varian Saus
+                        </span>
+                      )}
+                      {item.fuzzyMatched && (
+                        <span className="px-1.5 py-0.5 rounded-md bg-purple-100 text-purple-800 text-[9px] font-bold">
+                          Fuzzy Match
+                        </span>
+                      )}
+                    </div>
+
+                    <h3 className="text-sm sm:text-base font-extrabold text-charcoal truncate">
+                      {item.name}
+                    </h3>
+                    <p className="text-[11px] sm:text-xs text-stone-500 line-clamp-2 leading-snug mt-0.5">
+                      {item.desc}
+                    </p>
+                  </div>
+
+                  <div className="flex items-center justify-between mt-3">
+                    <span className="font-mono text-sm sm:text-base font-extrabold text-mercon">
+                      {formatRupiah(item.price)}
+                    </span>
+                    <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-red-50 text-mercon text-[11px] sm:text-xs font-extrabold border border-red-200/70">
+                      + Pilih
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+    </div>
+  );
+}
