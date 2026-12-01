@@ -7,9 +7,22 @@ import {
   normalizeQueueCode,
   saveCustomerOrderId
 } from '../services/orderTrackingService';
+import { detectTimestampAnomaly } from '../utils/orderValidation';
 
 const ordersStorageKey = 'chickenMeetOrdersState';
 const customerOrderIdsStorageKey = 'chickenMeetCustomerOrderIds';
+const unavailableMenusStorageKey = 'chickenMeetUnavailableMenus';
+
+function loadUnavailableMenuIds() {
+  try {
+    const raw = localStorage.getItem(unavailableMenusStorageKey);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
 
 function loadStoredOrders() {
   try {
@@ -28,6 +41,7 @@ export function OrderProvider({ children }) {
   const [cart, setCart] = useState([]);
   const [orders, setOrders] = useState(() => loadStoredOrders());
   const [customerOrderIds, setCustomerOrderIds] = useState(() => getSavedCustomerOrderIds());
+  const [unavailableMenuIds, setUnavailableMenuIds] = useState(() => loadUnavailableMenuIds());
   const [printerHardware, setPrinterHardware] = useState('NORMAL');
   const [latestOrderId, setLatestOrderId] = useState(() => loadStoredOrders()[0]?.id || 'A004');
   const [selectedReceiptId, setSelectedReceiptId] = useState(
@@ -58,6 +72,14 @@ export function OrderProvider({ children }) {
   }, [orders]);
 
   useEffect(() => {
+    try {
+      localStorage.setItem(unavailableMenusStorageKey, JSON.stringify(unavailableMenuIds));
+    } catch {
+      // Abaikan jika storage tidak tersedia
+    }
+  }, [unavailableMenuIds]);
+
+  useEffect(() => {
     const handleStorageSync = (event) => {
       if (event.key === ordersStorageKey && event.newValue) {
         try {
@@ -74,6 +96,16 @@ export function OrderProvider({ children }) {
           const syncedIds = JSON.parse(event.newValue);
           if (Array.isArray(syncedIds)) {
             setCustomerOrderIds(syncedIds);
+          }
+        } catch {
+          // Abaikan payload rusak
+        }
+      }
+      if (event.key === unavailableMenusStorageKey && event.newValue) {
+        try {
+          const syncedUnavailable = JSON.parse(event.newValue);
+          if (Array.isArray(syncedUnavailable)) {
+            setUnavailableMenuIds(syncedUnavailable);
           }
         } catch {
           // Abaikan payload rusak
@@ -245,6 +277,10 @@ export function OrderProvider({ children }) {
 
   const addCartItem = useCallback(
     (menuItem, { sauce = null, addRice = false, qty = 1 }) => {
+      if (menuItem.isAvailable === false) {
+        showToast(`${menuItem.name} sedang habis, silakan pilih menu lain.`, 'warning');
+        return;
+      }
       const uid = `${menuItem.id}|${sauce || ''}|${addRice ? 'rice' : 'norice'}`;
       setCart((prev) => {
         const existingIndex = prev.findIndex((item) => item.uid === uid);
@@ -497,10 +533,48 @@ export function OrderProvider({ children }) {
     return { totalQty, totalPrice, hasSpicyOrChicken };
   }, [cart]);
 
+  const catalogMenus = useMemo(() => {
+    const unavailableSet = new Set(unavailableMenuIds);
+    return menuItems.map((item) => ({
+      ...item,
+      isAvailable: !unavailableSet.has(item.id)
+    }));
+  }, [unavailableMenuIds]);
+
+  const toggleMenuAvailability = useCallback(
+    (menuId) => {
+      const targetMenu = menuItems.find((item) => item.id === menuId);
+      if (!targetMenu) return;
+
+      setUnavailableMenuIds((prev) => {
+        const currentlyUnavailable = prev.includes(menuId);
+        const nextList = currentlyUnavailable
+          ? prev.filter((id) => id !== menuId)
+          : [...prev, menuId];
+
+        showToast(
+          `${targetMenu.name} ditandai ${currentlyUnavailable ? 'Tersedia' : 'Habis'}.`,
+          currentlyUnavailable ? 'success' : 'warning'
+        );
+        return nextList;
+      });
+    },
+    [showToast]
+  );
+
+  const normalizedOrders = useMemo(
+    () =>
+      orders.map((order) => ({
+        ...order,
+        isTimestampAnomaly: detectTimestampAnomaly(order)
+      })),
+    [orders]
+  );
+
   const customerOrders = useMemo(() => {
     const idSet = new Set(customerOrderIds.map((id) => normalizeQueueCode(id)));
-    return orders.filter((order) => idSet.has(normalizeQueueCode(order.id)));
-  }, [orders, customerOrderIds]);
+    return normalizedOrders.filter((order) => idSet.has(normalizeQueueCode(order.id)));
+  }, [normalizedOrders, customerOrderIds]);
 
   const activeCustomerOrderCount = useMemo(
     () => customerOrders.filter((order) => order.orderStatus !== 'COMPLETED').length,
@@ -512,14 +586,14 @@ export function OrderProvider({ children }) {
       const normalized = normalizeQueueCode(code);
       if (!normalized) return null;
       return (
-        orders.find(
+        normalizedOrders.find(
           (order) =>
             normalizeQueueCode(order.id) === normalized ||
             normalizeQueueCode(order.queueNumber) === normalized
         ) || null
       );
     },
-    [orders]
+    [normalizedOrders]
   );
 
   const rememberCustomerOrder = useCallback((orderId) => {
@@ -530,7 +604,8 @@ export function OrderProvider({ children }) {
     () => ({
       cart,
       cartStats,
-      orders,
+      catalogMenus,
+      orders: normalizedOrders,
       customerOrders,
       activeCustomerOrderCount,
       printerHardware,
@@ -552,6 +627,7 @@ export function OrderProvider({ children }) {
       createQuickPrinterTestOrder,
       adminReprintOrder,
       toggleOrderComplete,
+      toggleMenuAvailability,
       triggerReceiptFeedAnimation,
       findOrderByCode,
       rememberCustomerOrder,
@@ -561,7 +637,8 @@ export function OrderProvider({ children }) {
     [
       cart,
       cartStats,
-      orders,
+      catalogMenus,
+      normalizedOrders,
       customerOrders,
       activeCustomerOrderCount,
       printerHardware,
@@ -582,6 +659,7 @@ export function OrderProvider({ children }) {
       createQuickPrinterTestOrder,
       adminReprintOrder,
       toggleOrderComplete,
+      toggleMenuAvailability,
       triggerReceiptFeedAnimation,
       findOrderByCode,
       rememberCustomerOrder,

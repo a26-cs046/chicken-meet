@@ -10,6 +10,7 @@ export default function CatalogScreen({
   onSelectCategory,
   onClearFilter,
   filteredItems,
+  isLoading = false,
   totalQty,
   activeOrderCount = 0,
   onOpenCart,
@@ -156,7 +157,27 @@ export default function CatalogScreen({
           </div>
         )}
 
-        {filteredItems.length === 0 ? (
+        {isLoading ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5 sm:gap-4">
+            {Array.from({ length: 6 }).map((_, idx) => (
+              <div
+                key={idx}
+                className="bg-white rounded-2xl p-4 border border-stone-200/80 shadow-card flex items-center gap-3.5 animate-pulse"
+              >
+                <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl bg-stone-200 shrink-0" />
+                <div className="flex-1 space-y-2.5">
+                  <div className="h-3 w-16 bg-stone-200 rounded" />
+                  <div className="h-4 w-3/4 bg-stone-200 rounded" />
+                  <div className="h-3 w-full bg-stone-100 rounded" />
+                  <div className="flex items-center justify-between pt-1">
+                    <div className="h-4 w-20 bg-stone-200 rounded" />
+                    <div className="h-7 w-16 bg-stone-200 rounded-lg" />
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : filteredItems.length === 0 ? (
           <div className="max-w-md mx-auto bg-white rounded-2xl border border-stone-200 p-8 text-center my-8 shadow-card">
             <div className="text-4xl mb-2">🔍</div>
             <div className="text-base font-extrabold text-charcoal">
@@ -176,95 +197,123 @@ export default function CatalogScreen({
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5 sm:gap-4">
-            {filteredItems.map((item) => (
-              <div
-                key={item.id}
-                role="button"
-                tabIndex={0}
-                onClick={() => onSelectMenu(item)}
-                onKeyDown={(event) => {
-                  if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault();
-                    onSelectMenu(item);
-                  }
-                }}
-                className="bg-white rounded-2xl p-3.5 sm:p-4 border border-stone-200/80 shadow-card hover:border-mercon/45 hover:shadow-md transition cursor-pointer flex items-center gap-3.5 active:scale-[0.99]"
-              >
-                {/* Thumbnail Visual Menu */}
+            {filteredItems.map((item) => {
+              const isSoldOut = item.isAvailable === false;
+              return (
                 <div
-                  className={`w-20 h-20 sm:w-24 sm:h-24 rounded-xl bg-gradient-to-br ${item.gradient} flex flex-col items-center justify-center text-white shrink-0 relative overflow-hidden shadow-inner`}
+                  key={item.id}
+                  role="button"
+                  tabIndex={isSoldOut ? -1 : 0}
+                  aria-disabled={isSoldOut}
+                  onClick={() => {
+                    if (!isSoldOut) onSelectMenu(item);
+                  }}
+                  onKeyDown={(event) => {
+                    if (!isSoldOut && (event.key === 'Enter' || event.key === ' ')) {
+                      event.preventDefault();
+                      onSelectMenu(item);
+                    }
+                  }}
+                  className={`bg-white rounded-2xl p-3.5 sm:p-4 border border-stone-200/80 shadow-card transition flex items-center gap-3.5 ${
+                    isSoldOut
+                      ? 'opacity-60 grayscale-[35%] cursor-not-allowed'
+                      : 'hover:border-mercon/45 hover:shadow-md cursor-pointer active:scale-[0.99]'
+                  }`}
                 >
-                  <span className="text-3xl sm:text-4xl drop-shadow">{item.emoji}</span>
-                  <span className="text-[8px] sm:text-[9px] font-bold uppercase tracking-wider bg-black/25 px-1.5 py-0.5 rounded mt-1">
-                    {item.category.split(' ')[0]}
-                  </span>
-                </div>
-
-                {/* Informasi Menu */}
-                <div className="flex-1 min-w-0 flex flex-col justify-between self-stretch">
-                  <div>
-                    <div className="flex items-center gap-1 flex-wrap mb-1">
-                      {item.badges.map((badge) => {
-                        if (badge === 'Best Seller') {
-                          return (
-                            <span
-                              key={badge}
-                              className="px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[9px] font-extrabold"
-                            >
-                              ★ Best Seller
-                            </span>
-                          );
-                        }
-                        if (badge === 'Pedas') {
-                          return (
-                            <span
-                              key={badge}
-                              className="px-1.5 py-0.5 rounded-md bg-red-100 text-mercon text-[9px] font-extrabold"
-                            >
-                              🔥 Pedas
-                            </span>
-                          );
-                        }
-                        return (
-                          <span
-                            key={badge}
-                            className="px-1.5 py-0.5 rounded-md bg-orange-100 text-flame text-[9px] font-extrabold"
-                          >
-                            ♥ {badge}
-                          </span>
-                        );
-                      })}
-                      {item.hasSauce && (
-                        <span className="px-1.5 py-0.5 rounded-md bg-stone-100 text-stone-700 text-[9px] font-bold">
-                          {item.variants.length} Varian Saus
+                  {/* Thumbnail Visual Menu */}
+                  <div
+                    className={`w-20 h-20 sm:w-24 sm:h-24 rounded-xl bg-gradient-to-br ${item.gradient} flex flex-col items-center justify-center text-white shrink-0 relative overflow-hidden shadow-inner`}
+                  >
+                    <span className="text-3xl sm:text-4xl drop-shadow">{item.emoji}</span>
+                    <span className="text-[8px] sm:text-[9px] font-bold uppercase tracking-wider bg-black/25 px-1.5 py-0.5 rounded mt-1">
+                      {item.category.split(' ')[0]}
+                    </span>
+                    {isSoldOut && (
+                      <div className="absolute inset-0 bg-charcoal/70 flex items-center justify-center">
+                        <span className="px-2 py-0.5 rounded bg-mercon text-white text-[10px] font-extrabold uppercase tracking-wider">
+                          Habis
                         </span>
-                      )}
-                      {item.fuzzyMatched && (
-                        <span className="px-1.5 py-0.5 rounded-md bg-purple-100 text-purple-800 text-[9px] font-bold">
-                          Fuzzy Match
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Informasi Menu */}
+                  <div className="flex-1 min-w-0 flex flex-col justify-between self-stretch">
+                    <div>
+                      <div className="flex items-center gap-1 flex-wrap mb-1">
+                        {isSoldOut && (
+                          <span className="px-1.5 py-0.5 rounded-md bg-stone-200 text-stone-700 text-[9px] font-extrabold">
+                            Stok Habis
+                          </span>
+                        )}
+                        {item.badges.map((badge) => {
+                          if (badge === 'Best Seller') {
+                            return (
+                              <span
+                                key={badge}
+                                className="px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[9px] font-extrabold"
+                              >
+                                ★ Best Seller
+                              </span>
+                            );
+                          }
+                          if (badge === 'Pedas') {
+                            return (
+                              <span
+                                key={badge}
+                                className="px-1.5 py-0.5 rounded-md bg-red-100 text-mercon text-[9px] font-extrabold"
+                              >
+                                🔥 Pedas
+                              </span>
+                            );
+                          }
+                          return (
+                            <span
+                              key={badge}
+                              className="px-1.5 py-0.5 rounded-md bg-orange-100 text-flame text-[9px] font-extrabold"
+                            >
+                              ♥ {badge}
+                            </span>
+                          );
+                        })}
+                        {item.hasSauce && (
+                          <span className="px-1.5 py-0.5 rounded-md bg-stone-100 text-stone-700 text-[9px] font-bold">
+                            {item.variants.length} Varian Saus
+                          </span>
+                        )}
+                        {item.fuzzyMatched && (
+                          <span className="px-1.5 py-0.5 rounded-md bg-purple-100 text-purple-800 text-[9px] font-bold">
+                            Fuzzy Match
+                          </span>
+                        )}
+                      </div>
+
+                      <h3 className="text-sm sm:text-base font-extrabold text-charcoal truncate">
+                        {item.name}
+                      </h3>
+                      <p className="text-[11px] sm:text-xs text-stone-500 line-clamp-2 leading-snug mt-0.5">
+                        {item.desc}
+                      </p>
+                    </div>
+
+                    <div className="flex items-center justify-between mt-3">
+                      <span className="font-mono text-sm sm:text-base font-extrabold text-mercon">
+                        {formatRupiah(item.price)}
+                      </span>
+                      {isSoldOut ? (
+                        <span className="inline-flex items-center px-3 py-1.5 rounded-lg bg-stone-100 text-stone-400 text-[11px] sm:text-xs font-extrabold border border-stone-200">
+                          Habis
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-red-50 text-mercon text-[11px] sm:text-xs font-extrabold border border-red-200/70">
+                          + Pilih
                         </span>
                       )}
                     </div>
-
-                    <h3 className="text-sm sm:text-base font-extrabold text-charcoal truncate">
-                      {item.name}
-                    </h3>
-                    <p className="text-[11px] sm:text-xs text-stone-500 line-clamp-2 leading-snug mt-0.5">
-                      {item.desc}
-                    </p>
-                  </div>
-
-                  <div className="flex items-center justify-between mt-3">
-                    <span className="font-mono text-sm sm:text-base font-extrabold text-mercon">
-                      {formatRupiah(item.price)}
-                    </span>
-                    <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-red-50 text-mercon text-[11px] sm:text-xs font-extrabold border border-red-200/70">
-                      + Pilih
-                    </span>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </section>

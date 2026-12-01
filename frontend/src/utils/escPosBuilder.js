@@ -1,4 +1,4 @@
-import { formatDurationLabel, formatRupiah } from './formatUtils';
+import { formatDurationLabel, formatRupiah } from './formatUtils.js';
 
 const lineWidth = 32;
 

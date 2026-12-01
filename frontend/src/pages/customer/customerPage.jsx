@@ -2,23 +2,20 @@ import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ShieldCheck } from 'lucide-react';
 import { useOrderContext } from '../../context/orderContext';
-import { menuItems } from '../../utils/menuCatalog';
 import { filterMenuItems } from '../../utils/fuzzySearch';
 import { formatRupiah } from '../../utils/formatUtils';
 import VariantBottomSheet from '../../components/variantBottomSheet';
 import CatalogScreen from './catalogScreen';
 import CartScreen from './cartScreen';
 import CheckoutScreen from './checkoutScreen';
-import ConfirmationScreen from './confirmationScreen';
 
 export default function CustomerPage() {
   const navigate = useNavigate();
   const {
     cart,
     cartStats,
-    orders,
+    catalogMenus,
     activeCustomerOrderCount,
-    latestOrderId,
     addCartItem,
     quickAddRecommendation,
     updateCartQty,
@@ -33,13 +30,8 @@ export default function CustomerPage() {
   const [activeVariantItem, setActiveVariantItem] = useState(null);
 
   const filteredItems = useMemo(
-    () => filterMenuItems(menuItems, searchQuery, selectedCategory),
-    [searchQuery, selectedCategory]
-  );
-
-  const latestOrder = useMemo(
-    () => orders.find((order) => order.id === latestOrderId) || orders[0],
-    [orders, latestOrderId]
+    () => filterMenuItems(catalogMenus, searchQuery, selectedCategory),
+    [catalogMenus, searchQuery, selectedCategory]
   );
 
   const navigateScreen = (screenName) => {
@@ -64,7 +56,7 @@ export default function CustomerPage() {
 
   return (
     <div className="min-h-screen bg-cream flex flex-col">
-      {/* Konten Utama Responsif (Full Width di Mobile, Container Lebar di Desktop) */}
+      {/* Konten Utama Responsif */}
       <main className="flex-1 w-full">
         {activeScreen === 'catalog' && (
           <CatalogScreen
@@ -85,6 +77,7 @@ export default function CustomerPage() {
           <CartScreen
             cart={cart}
             cartStats={cartStats}
+            catalogMenus={catalogMenus}
             onBackToCatalog={() => navigateScreen('catalog')}
             onProceedToCheckout={() => navigateScreen('checkout')}
             onUpdateQty={updateCartQty}
@@ -101,13 +94,6 @@ export default function CustomerPage() {
             onBackToCatalog={() => navigateScreen('catalog')}
             onSubmitSuccess={handleCheckoutSubmit}
             onShowToast={showToast}
-          />
-        )}
-
-        {activeScreen === 'confirmation' && (
-          <ConfirmationScreen
-            order={latestOrder}
-            onNewOrder={() => navigateScreen('catalog')}
           />
         )}
       </main>
@@ -129,7 +115,7 @@ export default function CustomerPage() {
         </div>
       </footer>
 
-      {/* Floating Bottom Cart Bar (Responsif di Mobile & Desktop) */}
+      {/* Floating Bottom Cart Bar */}
       {activeScreen === 'catalog' && cartStats.totalQty > 0 && (
         <div className="fixed bottom-4 left-0 right-0 z-20 px-4 pointer-events-none">
           <div className="max-w-lg mx-auto pointer-events-auto">
@@ -160,7 +146,7 @@ export default function CustomerPage() {
         </div>
       )}
 
-      {/* Modal Pilihan Varian (Bottom Sheet di Mobile, Dialog di Desktop) */}
+      {/* Modal Pilihan Varian */}
       <VariantBottomSheet
         item={activeVariantItem}
         onClose={() => setActiveVariantItem(null)}

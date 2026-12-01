@@ -1,0 +1,237 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  detectTimestampAnomaly,
+  validateCheckoutForm,
+  validateQrisProofFile
+} from '../src/utils/orderValidation.js';
+import { filterMenuItems } from '../src/utils/fuzzySearch.js';
+import { extractNlpNote } from '../src/utils/nlpExtractor.js';
+import { menuItems } from '../src/utils/menuCatalog.js';
+import {
+  mapMenuFromApi,
+  mapOrderFromApi,
+  mapOrderToCreatePayload
+} from '../src/services/apiMapper.js';
+import { buildEscPosReceiptText } from '../src/utils/escPosBuilder.js';
+
+const sampleCart = [
+  {
+    uid: 'M06||rice',
+    menuId: 'M06',
+    name: 'Sayap Mercon (3 Sayap)',
+    category: 'Sayap Mercon',
+    basePrice: 24000,
+    sauce: null,
+    addRice: true,
+    qty: 1
+  }
+];
+
+test('AC-04: menolak checkout saat keranjang kosong', () => {
+  const result = validateCheckoutForm(
+    {
+      name: 'Raka',
+      orderType: 'TAKE_AWAY',
+      whatsapp: '081234567890',
+      paymentMethod: 'QRIS',
+      qrisProofName: 'bukti.jpg'
+    },
+    []
+  );
+  assert.equal(result.isValid, false);
+  assert.match(result.errors.cart, /Keranjang masih kosong/i);
+});
+
+test('AC-02 & AC-03: Take Away wajib WhatsApp, terkunci QRIS, dan wajib bukti bayar', () => {
+  const missingWa = validateCheckoutForm(
+    {
+      name: 'Raka',
+      orderType: 'TAKE_AWAY',
+      whatsapp: '',
+      paymentMethod: 'QRIS',
+      qrisProofName: 'bukti.jpg'
+    },
+    sampleCart
+  );
+  assert.equal(missingWa.isValid, false);
+  assert.ok(missingWa.errors.whatsapp);
+
+  const cashAttempt = validateCheckoutForm(
+    {
+      name: 'Raka',
+      orderType: 'TAKE_AWAY',
+      whatsapp: '081234567890',
+      paymentMethod: 'CASH',
+      qrisProofName: ''
+    },
+    sampleCart
+  );
+  assert.equal(cashAttempt.isValid, false);
+  assert.ok(cashAttempt.errors.paymentMethod);
+  assert.ok(cashAttempt.errors.qris);
+
+  const validTakeAway = validateCheckoutForm(
+    {
+      name: 'Raka',
+      orderType: 'TAKE_AWAY',
+      whatsapp: '081234567890',
+      paymentMethod: 'QRIS',
+      qrisProofName: 'bukti_qris.png'
+    },
+    sampleCart
+  );
+  assert.equal(validTakeAway.isValid, true);
+});
+
+test('FR-05: Dine-In Bayar di Kasir wajib Nomor Meja', () => {
+  const missingTable = validateCheckoutForm(
+    {
+      name: 'Sari',
+      orderType: 'DINE_IN',
+      paymentMethod: 'CASH',
+      tableNumber: ''
+    },
+    sampleCart
+  );
+  assert.equal(missingTable.isValid, false);
+  assert.ok(missingTable.errors.tableNumber);
+
+  const validDineInCash = validateCheckoutForm(
+    {
+      name: 'Sari',
+      orderType: 'DINE_IN',
+      paymentMethod: 'CASH',
+      tableNumber: 'Meja 04'
+    },
+    sampleCart
+  );
+  assert.equal(validDineInCash.isValid, true);
+});
+
+test('Validasi file bukti bayar QRIS (format gambar dan batas 5 MB)', () => {
+  const invalidType = validateQrisProofFile({ type: 'application/pdf', size: 100000 });
+  assert.equal(invalidType.valid, false);
+
+  const oversized = validateQrisProofFile({ type: 'image/jpeg', size: 6 * 1024 * 1024 });
+  assert.equal(oversized.valid, false);
+
+  const validFile = validateQrisProofFile({ type: 'image/png', size: 350 * 1024 });
+  assert.equal(validFile.valid, true);
+});
+
+test('FR-02: Smart Search toleran typo untuk syp, cekr, dan wngs', () => {
+  const sayapMatches = filterMenuItems(menuItems, 'syp', 'Semua');
+  assert.ok(sayapMatches.some((item) => item.name.includes('Sayap Mercon')));
+
+  const cekerMatches = filterMenuItems(menuItems, 'cekr', 'Semua');
+  assert.ok(cekerMatches.some((item) => item.name.includes('Ceker Mercon')));
+
+  const wingsMatches = filterMenuItems(menuItems, 'wngs', 'Semua');
+  assert.ok(wingsMatches.some((item) => item.name.includes('Chicken Wings')));
+});
+
+test('AC-07: Ekstraksi NLP catatan informal, simbol acak, dan batas 100 karakter', () => {
+  const extracted = extractNlpNote('ayamnya dipisah, tanpa daun jeruk');
+  assert.deepEqual(extracted, [
+    { label: 'Ayam', value: 'Dipisah' },
+    { label: 'Tanpa', value: 'Daun Jeruk' }
+  ]);
+
+  assert.deepEqual(extractNlpNote('???!!!'), []);
+  assert.deepEqual(extractNlpNote('   '), []);
+
+  const longNote = 'minta sambal ekstra pedas '.repeat(30);
+  const longTags = extractNlpNote(longNote);
+  assert.ok(Array.isArray(longTags) && longTags.length > 0);
+});
+
+test('AC-10: Deteksi anomali urutan timestamp', () => {
+  const normalOrder = {
+    createdAt: '19:15:40',
+    printedAt: '19:15:42',
+    completedAt: '19:25:00'
+  };
+  assert.equal(detectTimestampAnomaly(normalOrder), false);
+
+  const anomalyCompleted = {
+    createdAt: '19:30:00',
+    printedAt: '19:30:03',
+    completedAt: '19:20:00'
+  };
+  assert.equal(detectTimestampAnomaly(anomalyCompleted), true);
+
+  const anomalyPrinted = {
+    createdAt: '19:30:00',
+    queuedAt: '19:30:02',
+    printedAt: '19:29:50'
+  };
+  assert.equal(detectTimestampAnomaly(anomalyPrinted), true);
+});
+
+test('API Mapper mengonversi kontrak snake_case backend ke camelCase frontend dengan benar', () => {
+  const mappedMenu = mapMenuFromApi({
+    id: 'M12',
+    name: 'Spicy Chicken Wings (4 pcs)',
+    category: 'Spicy Chicken Wings',
+    price: 14000,
+    is_available: false,
+    variants_json: { sauces: ['Saus', 'Bumbu Woku'], can_add_rice: true }
+  });
+  assert.equal(mappedMenu.isAvailable, false);
+  assert.equal(mappedMenu.hasSauce, true);
+  assert.equal(mappedMenu.canAddRice, true);
+
+  const createPayload = mapOrderToCreatePayload(
+    {
+      name: 'Dewi',
+      orderType: 'TAKE_AWAY',
+      whatsapp: '081299884411',
+      paymentMethod: 'QRIS',
+      qrisProofName: 'qris.jpg',
+      note: 'saus dipisah'
+    },
+    sampleCart
+  );
+  assert.equal(createPayload.customer_name, 'Dewi');
+  assert.equal(createPayload.order_type, 'TAKE_AWAY');
+  assert.equal(createPayload.items[0].menu_id, 'M06');
+
+  const mappedOrder = mapOrderFromApi({
+    id: 'A010',
+    queue_number: 'A010',
+    customer_name: 'Dewi',
+    order_type: 'TAKE_AWAY',
+    payment_method: 'QRIS',
+    total_price: 29000,
+    status: 'COMPLETED',
+    created_at: '19:50:00',
+    completed_at: '19:40:00',
+    print_job: { status: 'PRINTED', printed_at: '19:50:02' },
+    order_items: [{ menu_name_snapshot: 'Sayap Mercon (3 Sayap)', quantity: 1, subtotal: 24000 }]
+  });
+  assert.equal(mappedOrder.queueNumber, '#A010');
+  assert.equal(mappedOrder.isTimestampAnomaly, true);
+});
+
+test('ESC/POS 58mm menyertakan antrean, item, catatan NLP, dan total', () => {
+  const text = buildEscPosReceiptText({
+    queueNumber: '#A005',
+    orderType: 'TAKE_AWAY',
+    customerName: 'Raka',
+    whatsapp: '081234567890',
+    createdAt: '19:55:00',
+    items: [{ name: 'Sayap Mercon (3 Sayap)', qty: 1, sauce: null, addRice: true, subtotal: 29000 }],
+    nlpTags: [{ label: 'Ayam', value: 'Dipisah' }],
+    rawNote: 'ayamnya dipisah',
+    totalPrice: 29000,
+    paymentMethod: 'QRIS',
+    printStatus: 'PRINTED',
+    printDuration: 2.3
+  });
+  assert.match(text, /#A005/);
+  assert.match(text, /Sayap Mercon \(3 Sayap\)/);
+  assert.match(text, /\+ NASI/);
+  assert.match(text, /AYAM: DIPISAH/);
+  assert.match(text, /Rp29\.000/);
+});
