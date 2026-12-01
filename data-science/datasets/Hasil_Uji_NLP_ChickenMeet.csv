@@ -1,0 +1,15 @@
+Order_ID,Menu,Input_Notes,Normalized,Output_Cleaned_Note,Extracted_Tags,Is_Fallback,Engine,Latency_ms
+ORD-0003,Spicy Chicken Wings (4 pcs),sendoknya 2 ya,sendoknya 2 ya,TAMBAHAN: 2 SENDOK,TAMBAHAN:SENDOK_2,False,gemini-3.5-flash-lite,814.78
+ORD-0008,Spicy Chicken Wings (4 pcs),pedesnya jangan kebangetan,pedesnya jangan kebangetan,PEDAS: SEDANG,PEDAS:SEDANG,False,gemini-3.5-flash-lite,613.52
+ORD-0011,Bakso Mercon,ok,ok,TIDAK ADA CATATAN,,False,gemini-3.5-flash-lite,764.27
+ORD-0013,Dakbal Mercon,kuahnya dikit aja,kuahnya sedikit saja,KUSTOM:KUAH SEDIKIT,KUSTOM:KUAH_SEDIKIT,False,gemini-3.5-flash-lite,523.36
+ORD-0023,Ceker Mercon,nasinya dipisah ya,nasinya dipisah ya,KUSTOM:NASI DIPISAH,KUSTOM:NASI_DIPISAH,False,gemini-3.5-flash-lite,740.6
+ORD-0028,Sayap Mercon (3 Sayap),extra pedes ya kak,extra pedas ya kak,PEDAS:EXTRA,PEDAS:EXTRA,False,gemini-3.5-flash-lite,650.54
+ORD-0042,Ceker Mercon,ga pake bawang goreng,tidak pakai bawang goreng,KUSTOM:TANPA_BAWANG_GORENG,KUSTOM:TANPA_BAWANG_GORENG,False,gemini-3.5-flash-lite,685.5
+ORD-0043,Dakbal Mercon,bumbunya dibanyakin,bumbunya dibanyakin,KUSTOM:BUMBU DIPERBANYAK,KUSTOM:BUMBU_DIPERBANYAK,False,gemini-3.5-flash-lite,582.48
+ORD-0060,Chicken Pop (Size M),minumnya ga pake es,minumnya tidak pakai es,KUSTOM:TANPA ES,KUSTOM:TANPA_ES,False,gemini-3.5-flash-lite,638.54
+ORD-0064,Sayap Mercon (3 Sayap),bungkusnya dipisah per porsi,bungkusnya dipisah per porsi,KEMASAN:DIPISAH PER PORSI,KEMASAN:DIPISAH_PER_PORSI,False,gemini-3.5-flash-lite,833.48
+ORD-0066,Ceker Mercon,"ayamnya dipisah, tanpa daun jeruk","ayamnya dipisah, tanpa daun jeruk",KUSTOM:AYAM DIPISAH | KUSTOM:TANPA DAUN JERUK,"KUSTOM:AYAM_DIPISAH, KUSTOM:TANPA_DAUN_JERUK",False,gemini-3.5-flash-lite,671.48
+ORD-0068,Kulit Crispy (Size M),???,,TIDAK ADA CATATAN,,False,skip-empty,0.05
+ORD-0070,Sayap Mercon (3 Sayap),sambal dipisah,sambal dipisah,SAMBAL: DIPISAH,SAMBAL:DIPISAH,False,gemini-3.5-flash-lite,600.27
+ORD-0088,Bakso Mercon,tolong cepet ya kak udah laper,tolong cepet ya kak udah laper,TIDAK ADA CATATAN,,False,gemini-3.5-flash-lite,683.63
