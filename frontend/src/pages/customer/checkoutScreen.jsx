@@ -1,7 +1,12 @@
-import { useMemo, useRef, useState } from 'react';
-import { Upload } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Trash2, Upload } from 'lucide-react';
 import { formatRupiah, generateIdempotencyKey } from '../../utils/formatUtils';
 import { extractNlpNote } from '../../utils/nlpExtractor';
+import {
+  maxNoteLength,
+  validateCheckoutForm,
+  validateQrisProofFile
+} from '../../utils/orderValidation';
 
 const initialFormState = {
   name: '',
@@ -10,7 +15,8 @@ const initialFormState = {
   paymentMethod: 'QRIS',
   tableNumber: '',
   note: '',
-  qrisProofName: ''
+  qrisProofName: '',
+  qrisProofSizeKb: 0
 };
 
 export default function CheckoutScreen({
@@ -22,10 +28,19 @@ export default function CheckoutScreen({
   onShowToast
 }) {
   const [formState, setFormState] = useState(initialFormState);
+  const [proofPreviewUrl, setProofPreviewUrl] = useState('');
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const submittingLockRef = useRef(false);
   const fileInputRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (proofPreviewUrl) {
+        URL.revokeObjectURL(proofPreviewUrl);
+      }
+    };
+  }, [proofPreviewUrl]);
 
   const nlpPreviewTags = useMemo(() => extractNlpNote(formState.note), [formState.note]);
 
@@ -93,9 +108,12 @@ export default function CheckoutScreen({
 
   const handleNoteChange = (rawValue) => {
     let nextValue = rawValue;
-    if (nextValue.length > 100) {
-      nextValue = nextValue.slice(0, 100);
-      onShowToast('Catatan dipotong otomatis maks. 100 karakter agar struk ringkas.', 'warning');
+    if (nextValue.length > maxNoteLength) {
+      nextValue = nextValue.slice(0, maxNoteLength);
+      onShowToast(
+        `Catatan dipotong otomatis maks. ${maxNoteLength} karakter agar struk ringkas.`,
+        'warning'
+      );
     }
     setFormState((prev) => ({ ...prev, note: nextValue }));
   };
@@ -104,13 +122,42 @@ export default function CheckoutScreen({
     const selectedFile = event.target.files?.[0];
     if (!selectedFile) return;
 
-    setFormState((prev) => ({ ...prev, qrisProofName: selectedFile.name }));
+    const validation = validateQrisProofFile(selectedFile);
+    if (!validation.valid) {
+      setErrors((prev) => ({ ...prev, qris: validation.message }));
+      onShowToast(validation.message, 'error');
+      event.target.value = '';
+      return;
+    }
+
+    if (proofPreviewUrl) {
+      URL.revokeObjectURL(proofPreviewUrl);
+    }
+    const nextPreviewUrl = URL.createObjectURL(selectedFile);
+    setProofPreviewUrl(nextPreviewUrl);
+
+    setFormState((prev) => ({
+      ...prev,
+      qrisProofName: selectedFile.name,
+      qrisProofSizeKb: Math.max(1, Math.round(selectedFile.size / 1024))
+    }));
     setErrors((prev) => {
       const next = { ...prev };
       delete next.qris;
       return next;
     });
     onShowToast(`Bukti pembayaran "${selectedFile.name}" berhasil dipilih.`, 'success');
+  };
+
+  const handleClearProof = () => {
+    if (proofPreviewUrl) {
+      URL.revokeObjectURL(proofPreviewUrl);
+      setProofPreviewUrl('');
+    }
+    if (fileInputRef.current) {
+      fileInputRef.current.value = '';
+    }
+    setFormState((prev) => ({ ...prev, qrisProofName: '', qrisProofSizeKb: 0 }));
   };
 
   const handleSubmitOrder = () => {
@@ -122,29 +169,8 @@ export default function CheckoutScreen({
       return;
     }
 
-    const validationErrors = {};
-    if (!formState.name.trim()) {
-      validationErrors.name = 'Nama pemesan wajib diisi.';
-    }
-
-    if (isTakeAway) {
-      if (!formState.whatsapp.trim() || formState.whatsapp.replace(/\D/g, '').length < 9) {
-        validationErrors.whatsapp =
-          'Nomor WhatsApp wajib diisi untuk pesanan Take Away (min. 9 digit).';
-      }
-      if (!hasQrisProof) {
-        validationErrors.qris = 'Silakan unggah bukti pembayaran QRIS terlebih dahulu.';
-      }
-    } else {
-      if (formState.paymentMethod === 'CASH' && !formState.tableNumber.trim()) {
-        validationErrors.tableNumber = 'Nomor Meja wajib diisi untuk Dine-In Bayar di Kasir.';
-      }
-      if (formState.paymentMethod === 'QRIS' && !hasQrisProof) {
-        validationErrors.qris = 'Silakan unggah bukti pembayaran QRIS terlebih dahulu.';
-      }
-    }
-
-    if (Object.keys(validationErrors).length > 0) {
+    const { isValid, errors: validationErrors } = validateCheckoutForm(formState, cart);
+    if (!isValid) {
       setErrors(validationErrors);
       onShowToast('Mohon lengkapi data wajib yang ditandai merah.', 'error');
       return;
@@ -158,6 +184,7 @@ export default function CheckoutScreen({
       onSubmitSuccess({ ...formState, idempotencyKey });
       submittingLockRef.current = false;
       setIsSubmitting(false);
+      handleClearProof();
       setFormState(initialFormState);
       setErrors({});
     }, 750);
@@ -486,29 +513,56 @@ export default function CheckoutScreen({
                 <input
                   ref={fileInputRef}
                   type="file"
-                  accept="image/*"
+                  accept="image/jpeg,image/png,image/webp"
                   onChange={handleProofFileChange}
                   className="hidden"
                 />
 
-                <button
-                  type="button"
-                  onClick={() => fileInputRef.current?.click()}
-                  className={`w-full py-2.5 px-3 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-2 cursor-pointer ${
-                    hasQrisProof
-                      ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
-                      : 'bg-white text-charcoal border border-dashed border-stone-400 hover:border-mercon hover:text-mercon'
-                  }`}
-                >
-                  {hasQrisProof ? (
-                    <span className="truncate">✓ {formState.qrisProofName}</span>
-                  ) : (
-                    <>
-                      <Upload className="w-4 h-4 shrink-0" />
-                      <span>Upload Bukti Bayar QRIS</span>
-                    </>
-                  )}
-                </button>
+                {hasQrisProof ? (
+                  <div className="bg-emerald-50 border border-emerald-300 rounded-xl p-2.5 text-left space-y-2">
+                    <div className="flex items-center gap-2.5">
+                      {proofPreviewUrl && (
+                        <img
+                          src={proofPreviewUrl}
+                          alt="Preview bukti bayar QRIS"
+                          className="w-12 h-12 rounded-lg object-cover border border-emerald-200 shrink-0 bg-white"
+                        />
+                      )}
+                      <div className="min-w-0 flex-1">
+                        <div className="text-xs font-extrabold text-emerald-900 truncate">
+                          ✓ {formState.qrisProofName}
+                        </div>
+                        <div className="text-[10px] font-mono text-emerald-700">
+                          {formState.qrisProofSizeKb} KB • Siap dikirim
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={handleClearProof}
+                        aria-label="Hapus bukti bayar"
+                        className="p-1.5 rounded-lg text-emerald-800 hover:bg-red-100 hover:text-mercon transition cursor-pointer shrink-0"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => fileInputRef.current?.click()}
+                      className="w-full py-1.5 rounded-lg bg-white border border-emerald-300 text-emerald-800 text-[11px] font-bold hover:bg-emerald-100 transition cursor-pointer"
+                    >
+                      Ganti Gambar Bukti Bayar
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    className="w-full py-2.5 px-3 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-2 cursor-pointer bg-white text-charcoal border border-dashed border-stone-400 hover:border-mercon hover:text-mercon"
+                  >
+                    <Upload className="w-4 h-4 shrink-0" />
+                    <span>Upload Bukti Bayar QRIS (JPG/PNG, maks 5 MB)</span>
+                  </button>
+                )}
                 {errors.qris && <div className="text-xs font-bold text-mercon">{errors.qris}</div>}
               </div>
             )}

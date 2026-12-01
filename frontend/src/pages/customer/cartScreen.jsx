@@ -1,9 +1,10 @@
-import { menuItems, riceAddonPrice } from '../../utils/menuCatalog';
+import { riceAddonPrice } from '../../utils/menuCatalog';
 import { formatRupiah } from '../../utils/formatUtils';
 
 export default function CartScreen({
   cart,
   cartStats,
+  catalogMenus = [],
   onBackToCatalog,
   onProceedToCheckout,
   onUpdateQty,
@@ -61,11 +62,9 @@ export default function CartScreen({
     );
   }
 
-  const recommendationDrinks = [
-    menuItems.find((item) => item.id === 'M34'),
-    menuItems.find((item) => item.id === 'M30'),
-    menuItems.find((item) => item.id === 'M35')
-  ].filter(Boolean);
+  const recommendationDrinks = ['M34', 'M30', 'M35']
+    .map((id) => catalogMenus.find((item) => item.id === id && item.isAvailable !== false))
+    .filter(Boolean);
 
   return (
     <div className="min-h-[calc(100vh-4rem)] flex flex-col pb-24 lg:pb-10 animateFade">
@@ -169,7 +168,7 @@ export default function CartScreen({
 
         {/* Kanan: Rekomendasi Gen AI & Ringkasan Pembayaran (Sticky di Desktop) */}
         <div className="lg:col-span-5 lg:sticky lg:top-20 space-y-4">
-          {hasSpicyOrChicken && (
+          {hasSpicyOrChicken && recommendationDrinks.length > 0 && (
             <div className="rounded-2xl bg-gradient-to-br from-amber-50 via-orange-50/70 to-red-50/50 border border-amber-300/80 p-4 space-y-3 shadow-card">
               <div>
                 <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-purple-600 text-white text-[10px] font-extrabold uppercase tracking-wide">
