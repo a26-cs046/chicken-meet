@@ -1,0 +1,101 @@
+datasource db {
+  provider  = "postgresql"
+  url  	    = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id            String   @id @default(uuid())
+  email         String   @unique
+  passwordHash  String   @map("password_hash")
+  role          String
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  authentications Authentication[]
+
+  @@map("users")
+}
+
+model Authentication {
+  id           String    @id @default(uuid())
+  userId       String    @map("user_id")
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken  String    @unique @map("access_token")
+  refreshToken String    @unique @map("refresh_token")
+  revokedAt    DateTime? @map("revoked_at")
+  createdAt    DateTime  @default(now()) @map("created_at")
+
+  @@map("authentications")
+}
+
+model Menu {
+  id           String   @id @default(uuid())
+  name         String
+  category     String
+  price        Int
+  variantsJson Json?    @map("variants_json")
+  isAvailable  Boolean  @default(true) @map("is_available")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  orderItems OrderItem[]
+
+  @@map("menus")
+}
+
+model Order {
+  id                 String    @id @default(uuid())
+  idempotencyKey     String    @unique @map("idempotency_key")
+  queueNumber        String    @map("queue_number")
+  queueDate          DateTime  @map("queue_date") @db.Date
+  customerName       String    @map("customer_name")
+  whatsappNumber     String    @map("whatsapp_number")
+  orderType          String    @map("order_type")
+  tableNumber        String?   @map("table_number")
+  paymentMethod      String    @map("payment_method")
+  paymentProofName    String?   @map("payment_proof_name")
+  rawNote            String?   @map("raw_note")
+  extractedNoteJson  Json?     @map("extracted_note_json")
+  totalPrice         Int       @map("total_price")
+  status             String
+  isTimestampAnomaly Boolean   @default(false) @map("is_timestamp_anomaly")
+  createdAt          DateTime  @default(now()) @map("created_at")
+  completedAt        DateTime? @map("completed_at")
+
+  orderItems OrderItem[]
+  printJob   PrintJob?
+
+  @@map("orders")
+}
+
+model OrderItem {
+  id                  String  @id @default(uuid())
+  orderId             String  @map("order_id")
+  order               Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  menuId              String  @map("menu_id")
+  menu                Menu    @relation(fields: [menuId], references: [id])
+  menuNameSnapshot    String  @map("menu_name_snapshot")
+  quantity            Int
+  selectedVariantJson Json?   @map("selected_variant_json")
+  unitPrice           Int     @map("unit_price")
+  subtotal            Int
+
+  @@map("order_items")
+}
+
+model PrintJob {
+  id           String    @id @default(uuid())
+  orderId      String    @unique @map("order_id")
+  order        Order     @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  status       String
+  retryCount   Int       @default(0) @map("retry_count")
+  errorMessage String?   @map("error_message")
+  queuedAt     DateTime  @default(now()) @map("queued_at")
+  printedAt    DateTime? @map("printed_at")
+
+  @@map("print_jobs")
+}
