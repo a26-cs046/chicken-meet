@@ -1,10 +1,10 @@
 import express from 'express';
 import getHealth from './health.routes.js';
-import * as menuController from '../controllers/menu.controller.js'
+import * as menuController from '../controllers/menu.controller.js';
 import validateQuery from '../middleware/validate-query.js';
 import { searchQuerySchema } from '../validators/menu.validation.js';
 
-const router = express.Router()
+const router = express.Router();
 
 router.get('/', (_, res) => {
   res.json({ message: 'Mercon API is now listening...' });

@@ -1,4 +1,4 @@
-export default function validateQuery(schema) {
+export default function validateQuery (schema) {
   return (req, res, next) => {
     const { error, value } = schema.validate(req.query, {
       abortEarly: false,

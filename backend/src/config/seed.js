@@ -49,14 +49,14 @@ const menuRows = [
   ['M36', 'Sanqua', 'Minuman', 3000, false, false]
 ];
 
-function hashPassword(password) {
+function hashPassword (password) {
   const salt = randomBytes(16).toString('hex');
   return scrypt(password, salt, 64).then((derivedKey) =>
     `scrypt$${salt}$${derivedKey.toString('hex')}`
   );
 }
 
-async function seed() {
+async function seed () {
   const email = 'admin@gmail.com';
   const password = 'admin#123';
 

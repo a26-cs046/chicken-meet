@@ -1,5 +1,5 @@
 class ForbiddenError extends Error {
-  constructor(message, statusCode = 403) {
+  constructor (message, statusCode = 403) {
     super(message);
     this.name = 'ForbiddenError';
     this.statusCode = statusCode;
