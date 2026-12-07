@@ -1,0 +1,590 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Trash2, Upload } from 'lucide-react';
+import { formatRupiah, generateIdempotencyKey } from '../../utils/formatUtils';
+import { extractNlpNote } from '../../utils/nlpExtractor';
+import {
+  maxNoteLength,
+  validateCheckoutForm,
+  validateQrisProofFile
+} from '../../utils/orderValidation';
+
+const initialFormState = {
+  name: '',
+  orderType: 'TAKE_AWAY',
+  whatsapp: '',
+  paymentMethod: 'QRIS',
+  tableNumber: '',
+  note: '',
+  qrisProofName: '',
+  qrisProofSizeKb: 0
+};
+
+export default function CheckoutScreen({
+  cart,
+  totalPrice,
+  onBackToCart,
+  onBackToCatalog,
+  onSubmitSuccess,
+  onShowToast
+}) {
+  const [formState, setFormState] = useState(initialFormState);
+  const [proofPreviewUrl, setProofPreviewUrl] = useState('');
+  const [errors, setErrors] = useState({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const submittingLockRef = useRef(false);
+  const fileInputRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (proofPreviewUrl) {
+        URL.revokeObjectURL(proofPreviewUrl);
+      }
+    };
+  }, [proofPreviewUrl]);
+
+  const nlpPreviewTags = useMemo(() => extractNlpNote(formState.note), [formState.note]);
+
+  if (cart.length === 0) {
+    return (
+      <div className="min-h-[calc(100vh-4rem)] flex flex-col animateFade">
+        <div className="bg-white border-b border-stone-200">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex items-center gap-3">
+            <button
+              type="button"
+              onClick={onBackToCatalog}
+              className="w-9 h-9 rounded-xl bg-stone-100 flex items-center justify-center font-bold cursor-pointer"
+            >
+              ←
+            </button>
+            <h2 className="text-base sm:text-lg font-extrabold text-charcoal">Checkout Pesanan</h2>
+          </div>
+        </div>
+        <div className="flex-1 flex flex-col items-center justify-center p-6 text-center">
+          <div className="p-4 rounded-2xl bg-red-50 border border-red-200 text-mercon text-xs sm:text-sm font-bold">
+            ⚠ Keranjang masih kosong, silakan pilih menu terlebih dahulu
+          </div>
+          <button
+            type="button"
+            onClick={onBackToCatalog}
+            className="mt-4 px-5 py-2.5 rounded-xl bg-charcoal text-white text-xs font-extrabold hover:bg-stone-800 transition cursor-pointer"
+          >
+            ← Kembali ke Daftar Menu
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  const isTakeAway = formState.orderType === 'TAKE_AWAY';
+  const showQrisBox = isTakeAway || formState.paymentMethod === 'QRIS';
+  const showTableInput = !isTakeAway && formState.paymentMethod === 'CASH';
+  const hasQrisProof = Boolean(formState.qrisProofName);
+
+  const handleOrderTypeChange = (nextType) => {
+    setFormState((prev) => ({
+      ...prev,
+      orderType: nextType,
+      paymentMethod: nextType === 'TAKE_AWAY' ? 'QRIS' : prev.paymentMethod
+    }));
+    setErrors({});
+  };
+
+  const handlePaymentMethodChange = (nextMethod) => {
+    if (formState.orderType === 'TAKE_AWAY' && nextMethod !== 'QRIS') return;
+    setFormState((prev) => ({ ...prev, paymentMethod: nextMethod }));
+    setErrors({});
+  };
+
+  const handleFieldChange = (field, value) => {
+    setFormState((prev) => ({ ...prev, [field]: value }));
+    if (errors[field]) {
+      setErrors((prev) => {
+        const next = { ...prev };
+        delete next[field];
+        return next;
+      });
+    }
+  };
+
+  const handleNoteChange = (rawValue) => {
+    let nextValue = rawValue;
+    if (nextValue.length > maxNoteLength) {
+      nextValue = nextValue.slice(0, maxNoteLength);
+      onShowToast(
+        `Catatan dipotong otomatis maks. ${maxNoteLength} karakter agar struk ringkas.`,
+        'warning'
+      );
+    }
+    setFormState((prev) => ({ ...prev, note: nextValue }));
+  };
+
+  const handleProofFileChange = (event) => {
+    const selectedFile = event.target.files?.[0];
+    if (!selectedFile) return;
+
+    const validation = validateQrisProofFile(selectedFile);
+    if (!validation.valid) {
+      setErrors((prev) => ({ ...prev, qris: validation.message }));
+      onShowToast(validation.message, 'error');
+      event.target.value = '';
+      return;
+    }
+
+    if (proofPreviewUrl) {
+      URL.revokeObjectURL(proofPreviewUrl);
+    }
+    const nextPreviewUrl = URL.createObjectURL(selectedFile);
+    setProofPreviewUrl(nextPreviewUrl);
+
+    setFormState((prev) => ({
+      ...prev,
+      qrisProofName: selectedFile.name,
+      qrisProofSizeKb: Math.max(1, Math.round(selectedFile.size / 1024))
+    }));
+    setErrors((prev) => {
+      const next = { ...prev };
+      delete next.qris;
+      return next;
+    });
+    onShowToast(`Bukti pembayaran "${selectedFile.name}" berhasil dipilih.`, 'success');
+  };
+
+  const handleClearProof = () => {
+    if (proofPreviewUrl) {
+      URL.revokeObjectURL(proofPreviewUrl);
+      setProofPreviewUrl('');
+    }
+    if (fileInputRef.current) {
+      fileInputRef.current.value = '';
+    }
+    setFormState((prev) => ({ ...prev, qrisProofName: '', qrisProofSizeKb: 0 }));
+  };
+
+  const handleSubmitOrder = () => {
+    if (submittingLockRef.current || isSubmitting) {
+      onShowToast(
+        'Pesanan sedang diproses, mohon tunggu sebentar agar tidak terjadi duplikasi.',
+        'warning'
+      );
+      return;
+    }
+
+    const { isValid, errors: validationErrors } = validateCheckoutForm(formState, cart);
+    if (!isValid) {
+      setErrors(validationErrors);
+      onShowToast('Mohon lengkapi data wajib yang ditandai merah.', 'error');
+      return;
+    }
+
+    submittingLockRef.current = true;
+    setIsSubmitting(true);
+    const idempotencyKey = generateIdempotencyKey();
+
+    window.setTimeout(() => {
+      onSubmitSuccess({ ...formState, idempotencyKey });
+      submittingLockRef.current = false;
+      setIsSubmitting(false);
+      handleClearProof();
+      setFormState(initialFormState);
+      setErrors({});
+    }, 750);
+  };
+
+  return (
+    <div className="min-h-[calc(100vh-4rem)] pb-10 animateFade">
+      {/* Top Bar */}
+      <div className="bg-white border-b border-stone-200/80 sticky top-0 z-10">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex items-center gap-3">
+          <button
+            type="button"
+            onClick={onBackToCart}
+            className="w-9 h-9 rounded-xl bg-stone-100 flex items-center justify-center text-charcoal font-bold hover:bg-stone-200 cursor-pointer"
+          >
+            ←
+          </button>
+          <div>
+            <h2 className="text-base sm:text-lg font-extrabold text-charcoal leading-tight">
+              Checkout Pesanan
+            </h2>
+            <p className="text-xs text-stone-500">Tanpa login • Struk langsung cetak ke dapur</p>
+          </div>
+        </div>
+      </div>
+
+      {/* Layout 1 Kolom Mobile -> 2 Kolom Desktop */}
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* Kiri: Tipe Pesanan, Identitas Pemesan, dan Catatan Khusus */}
+        <div className="lg:col-span-7 space-y-4">
+          {/* 1. Tipe Pesanan */}
+          <div className="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200/80 shadow-card">
+            <label className="block text-xs sm:text-sm font-extrabold text-charcoal mb-2.5">
+              Tipe Pesanan
+            </label>
+            <div className="grid grid-cols-2 gap-2 p-1 bg-stone-100 rounded-xl">
+              <button
+                type="button"
+                onClick={() => handleOrderTypeChange('TAKE_AWAY')}
+                className={`py-2.5 sm:py-3 rounded-lg text-xs sm:text-sm font-extrabold transition cursor-pointer ${
+                  isTakeAway
+                    ? 'bg-mercon text-white shadow-sm'
+                    : 'text-stone-600 hover:text-charcoal'
+                }`}
+              >
+                🛍️ Take Away
+              </button>
+              <button
+                type="button"
+                onClick={() => handleOrderTypeChange('DINE_IN')}
+                className={`py-2.5 sm:py-3 rounded-lg text-xs sm:text-sm font-extrabold transition cursor-pointer ${
+                  !isTakeAway
+                    ? 'bg-charcoal text-white shadow-sm'
+                    : 'text-stone-600 hover:text-charcoal'
+                }`}
+              >
+                🍽️ Dine-In
+              </button>
+            </div>
+          </div>
+
+          {/* 2. Identitas Pemesan */}
+          <div className="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200/80 shadow-card space-y-3.5">
+            <div>
+              <label className="block text-xs sm:text-sm font-extrabold text-charcoal mb-1.5">
+                Nama Pemesan <span className="text-mercon">*</span>
+              </label>
+              <input
+                type="text"
+                value={formState.name}
+                onChange={(event) => handleFieldChange('name', event.target.value)}
+                placeholder="Contoh: Raka Pratama"
+                className={`w-full px-3.5 py-2.5 sm:py-3 rounded-xl border text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-mercon/30 focus:border-mercon ${
+                  errors.name ? 'border-mercon bg-red-50/40' : 'border-stone-200'
+                }`}
+              />
+              {errors.name && (
+                <div className="text-xs font-bold text-mercon mt-1">{errors.name}</div>
+              )}
+            </div>
+
+            {isTakeAway && (
+              <div>
+                <label className="block text-xs sm:text-sm font-extrabold text-charcoal mb-1.5">
+                  Nomor WhatsApp <span className="text-mercon">* (Wajib untuk Take Away)</span>
+                </label>
+                <input
+                  type="tel"
+                  value={formState.whatsapp}
+                  onChange={(event) => handleFieldChange('whatsapp', event.target.value)}
+                  placeholder="08xxxxxxxxxx"
+                  className={`w-full px-3.5 py-2.5 sm:py-3 rounded-xl border font-mono text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-mercon/30 focus:border-mercon ${
+                    errors.whatsapp ? 'border-mercon bg-red-50/40' : 'border-stone-200'
+                  }`}
+                />
+                {errors.whatsapp && (
+                  <div className="text-xs font-bold text-mercon mt-1">{errors.whatsapp}</div>
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* 3. Catatan Pesanan (Maks 100 Karakter) */}
+          <div className="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200/80 shadow-card space-y-3">
+            <div className="flex items-center justify-between">
+              <label className="text-xs sm:text-sm font-extrabold text-charcoal">
+                Catatan Pesanan (Opsional)
+              </label>
+              <span
+                className={`font-mono text-xs font-bold ${
+                  formState.note.length >= 90 ? 'text-mercon' : 'text-stone-400'
+                }`}
+              >
+                {formState.note.length}/100
+              </span>
+            </div>
+
+            <textarea
+              rows={2}
+              value={formState.note}
+              onChange={(event) => handleNoteChange(event.target.value)}
+              placeholder="Contoh: ayamnya dipisah, tanpa daun jeruk..."
+              className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-mercon/30 focus:border-mercon resize-none"
+            />
+
+            <div className="space-y-1.5">
+              <div className="text-[11px] font-bold text-stone-400">Saran catatan cepat:</div>
+              <div className="flex flex-wrap gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => handleNoteChange('ayamnya dipisah, tanpa daun jeruk')}
+                  className="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-red-50 hover:text-mercon text-[11px] font-bold text-stone-700 border border-stone-200 transition cursor-pointer"
+                >
+                  &ldquo;ayamnya dipisah, tanpa daun jeruk&rdquo;
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleNoteChange('saus dipisah ya, jangan terlalu pedas')}
+                  className="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-red-50 hover:text-mercon text-[11px] font-bold text-stone-700 border border-stone-200 transition cursor-pointer"
+                >
+                  &ldquo;saus dipisah ya, jangan terlalu pedas&rdquo;
+                </button>
+              </div>
+            </div>
+
+            {formState.note.trim() && (
+              <div className="pt-2.5 border-t border-stone-100">
+                {nlpPreviewTags.length === 0 ? (
+                  <div className="text-[11px] text-stone-400 italic">
+                    Catatan tidak bermakna akan diabaikan otomatis.
+                  </div>
+                ) : (
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="text-[11px] font-extrabold text-sky-700">
+                      Ringkasan Dapur:
+                    </span>
+                    {nlpPreviewTags.map((tag, idx) => (
+                      <span
+                        key={`${tag.label}-${idx}`}
+                        className="px-2 py-0.5 rounded bg-charcoal text-ambercrispy font-mono text-[11px] font-bold"
+                      >
+                        [{tag.label}: {tag.value}]
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Kanan: Pembayaran, QRIS, & Tombol Kirim Pesanan (Sticky di Desktop) */}
+        <div className="lg:col-span-5 lg:sticky lg:top-20 space-y-4">
+          <div className="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200/80 shadow-card space-y-3.5">
+            <div className="flex items-center justify-between">
+              <label className="text-xs sm:text-sm font-extrabold text-charcoal">
+                Metode Pembayaran
+              </label>
+              <span className="font-mono text-sm font-extrabold text-mercon">
+                {formatRupiah(totalPrice)}
+              </span>
+            </div>
+
+            {isTakeAway ? (
+              <>
+                <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-semibold leading-snug">
+                  🔒 <strong>Aturan Take Away:</strong> Pembayaran hanya dapat dilakukan melalui{' '}
+                  <strong>QRIS</strong> berapapun nominalnya. Opsi <em>Tunai di Kasir</em> tidak
+                  tersedia.
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <div className="p-3 rounded-xl border-2 border-mercon bg-red-50/70 text-mercon flex flex-col items-center justify-center text-center">
+                    <span className="text-xs font-extrabold">QRIS (Wajib)</span>
+                    <span className="text-[10px] font-semibold opacity-80">
+                      Aktif • Semua Nominal
+                    </span>
+                  </div>
+                  <div className="p-3 rounded-xl border border-stone-200 bg-stone-100 text-stone-400 flex flex-col items-center justify-center text-center opacity-70 cursor-not-allowed">
+                    <span className="text-xs font-bold line-through">Tunai di Kasir</span>
+                    <span className="text-[10px]">Tidak Tersedia</span>
+                  </div>
+                </div>
+              </>
+            ) : (
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => handlePaymentMethodChange('QRIS')}
+                  className={`p-3 rounded-xl border-2 text-center transition cursor-pointer ${
+                    formState.paymentMethod === 'QRIS'
+                      ? 'border-mercon bg-red-50/70 text-mercon'
+                      : 'border-stone-200 bg-white text-charcoal hover:border-stone-300'
+                  }`}
+                >
+                  <div className="text-xs font-extrabold">QRIS</div>
+                  <div className="text-[10px] opacity-75">Scan &amp; Upload Bukti</div>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handlePaymentMethodChange('CASH')}
+                  className={`p-3 rounded-xl border-2 text-center transition cursor-pointer ${
+                    formState.paymentMethod === 'CASH'
+                      ? 'border-charcoal bg-stone-100 text-charcoal'
+                      : 'border-stone-200 bg-white text-charcoal hover:border-stone-300'
+                  }`}
+                >
+                  <div className="text-xs font-extrabold">Bayar di Kasir</div>
+                  <div className="text-[10px] opacity-75">Wajib Nomor Meja</div>
+                </button>
+              </div>
+            )}
+
+            {/* Nomor Meja */}
+            {showTableInput && (
+              <div className="pt-1">
+                <label className="block text-xs font-extrabold text-charcoal mb-1.5">
+                  Nomor Meja <span className="text-mercon">* (Wajib untuk Bayar di Kasir)</span>
+                </label>
+                <input
+                  type="text"
+                  value={formState.tableNumber}
+                  onChange={(event) => handleFieldChange('tableNumber', event.target.value)}
+                  placeholder="Contoh: Meja 04"
+                  className={`w-full px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-charcoal/20 ${
+                    errors.tableNumber ? 'border-mercon bg-red-50/40' : 'border-stone-200'
+                  }`}
+                />
+                {errors.tableNumber && (
+                  <div className="text-xs font-bold text-mercon mt-1">{errors.tableNumber}</div>
+                )}
+              </div>
+            )}
+
+            {/* Box QRIS Statis & Unggah Bukti Bayar */}
+            {showQrisBox && (
+              <div className="rounded-xl border border-stone-200 bg-cream p-4 text-center space-y-2.5">
+                <div className="flex items-center justify-between text-[10px] font-extrabold">
+                  <span className="px-2 py-0.5 rounded bg-charcoal text-white font-mono">
+                    QRIS STATIS
+                  </span>
+                  <span className="text-stone-500">Warung Mercon &amp; Chicken Meet</span>
+                </div>
+
+                <div className="w-36 h-36 mx-auto bg-white p-2 rounded-xl border border-stone-200 shadow-sm flex items-center justify-center">
+                  <svg
+                    viewBox="0 0 100 100"
+                    className="w-full h-full text-charcoal"
+                    fill="currentColor"
+                  >
+                    <rect
+                      x="4"
+                      y="4"
+                      width="26"
+                      height="26"
+                      rx="3"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="6"
+                    />
+                    <rect x="11" y="11" width="12" height="12" rx="1" />
+                    <rect
+                      x="70"
+                      y="4"
+                      width="26"
+                      height="26"
+                      rx="3"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="6"
+                    />
+                    <rect x="77" y="11" width="12" height="12" rx="1" />
+                    <rect
+                      x="4"
+                      y="70"
+                      width="26"
+                      height="26"
+                      rx="3"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="6"
+                    />
+                    <rect x="11" y="77" width="12" height="12" rx="1" />
+                    <rect x="38" y="8" width="8" height="8" />
+                    <rect x="52" y="8" width="8" height="8" />
+                    <rect x="44" y="20" width="10" height="8" />
+                    <rect x="38" y="34" width="12" height="12" fill="#DC2626" />
+                    <rect x="54" y="36" width="8" height="8" />
+                    <rect x="10" y="42" width="10" height="8" />
+                    <rect x="24" y="48" width="10" height="10" />
+                    <rect x="44" y="52" width="12" height="10" />
+                    <rect x="64" y="46" width="10" height="14" />
+                    <rect x="80" y="42" width="12" height="10" />
+                    <rect x="40" y="70" width="8" height="12" />
+                    <rect x="54" y="68" width="12" height="8" />
+                    <rect x="72" y="68" width="10" height="10" />
+                    <rect x="86" y="64" width="8" height="14" />
+                    <rect x="54" y="82" width="10" height="10" />
+                    <rect x="70" y="84" width="22" height="8" />
+                  </svg>
+                </div>
+
+                <div className="font-mono text-xs sm:text-sm font-extrabold text-charcoal">
+                  Nominal: {formatRupiah(totalPrice)}
+                </div>
+
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  onChange={handleProofFileChange}
+                  className="hidden"
+                />
+
+                {hasQrisProof ? (
+                  <div className="bg-emerald-50 border border-emerald-300 rounded-xl p-2.5 text-left space-y-2">
+                    <div className="flex items-center gap-2.5">
+                      {proofPreviewUrl && (
+                        <img
+                          src={proofPreviewUrl}
+                          alt="Preview bukti bayar QRIS"
+                          className="w-12 h-12 rounded-lg object-cover border border-emerald-200 shrink-0 bg-white"
+                        />
+                      )}
+                      <div className="min-w-0 flex-1">
+                        <div className="text-xs font-extrabold text-emerald-900 truncate">
+                          ✓ {formState.qrisProofName}
+                        </div>
+                        <div className="text-[10px] font-mono text-emerald-700">
+                          {formState.qrisProofSizeKb} KB • Siap dikirim
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={handleClearProof}
+                        aria-label="Hapus bukti bayar"
+                        className="p-1.5 rounded-lg text-emerald-800 hover:bg-red-100 hover:text-mercon transition cursor-pointer shrink-0"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => fileInputRef.current?.click()}
+                      className="w-full py-1.5 rounded-lg bg-white border border-emerald-300 text-emerald-800 text-[11px] font-bold hover:bg-emerald-100 transition cursor-pointer"
+                    >
+                      Ganti Gambar Bukti Bayar
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    className="w-full py-2.5 px-3 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-2 cursor-pointer bg-white text-charcoal border border-dashed border-stone-400 hover:border-mercon hover:text-mercon"
+                  >
+                    <Upload className="w-4 h-4 shrink-0" />
+                    <span>Upload Bukti Bayar QRIS (JPG/PNG, maks 5 MB)</span>
+                  </button>
+                )}
+                {errors.qris && <div className="text-xs font-bold text-mercon">{errors.qris}</div>}
+              </div>
+            )}
+
+            {/* Tombol Kirim Pesanan */}
+            <button
+              type="button"
+              onClick={handleSubmitOrder}
+              className="w-full py-3.5 px-4 rounded-xl bg-mercon text-white text-xs sm:text-sm font-extrabold shadow-lg shadow-mercon/30 hover:bg-red-700 transition flex items-center justify-center gap-2 cursor-pointer"
+            >
+              {isSubmitting ? (
+                <>
+                  <span className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" />
+                  <span>Memproses Pesanan...</span>
+                </>
+              ) : (
+                <span>Kirim Pesanan • {formatRupiah(totalPrice)}</span>
+              )}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
