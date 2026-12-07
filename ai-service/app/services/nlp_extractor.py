@@ -1,3 +1,4 @@
+from app.schemas.nlp_schema import OrderNoteExtraction
 from app.preprocessing import preprocess_order_note
 
 def process_order_note(raw_note: str):
