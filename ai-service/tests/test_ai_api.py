@@ -9,13 +9,13 @@ def test_health_and_catalog():
     res_health = client.get("/health")
     assert res_health.status_code == 200
 
-    res_cat = client.get("/api/ai2/catalog")
+    res_cat = client.get("/api/ai/catalog")
     assert res_cat.status_code == 200
     assert res_cat.json()["total_menu"] == 12
 
 
 def test_recommend_empty_cart_fallback():
-    res = client.post("/api/ai2/recommend", json={"items": [], "top_k": 3})
+    res = client.post("/api/ai/recommend", json={"items": [], "top_k": 3})
     assert res.status_code == 200
     recs = res.json()["recommendations"]
     assert len(recs) == 3
@@ -34,7 +34,7 @@ def test_analyze_valid_with_missing_rice_warning():
         ],
         "top_k": 3,
     }
-    res = client.post("/api/ai2/analyze", json=payload)
+    res = client.post("/api/ai/analyze", json=payload)
     assert res.status_code == 200
     data = res.json()
     assert data["can_auto_print"] is True
@@ -54,7 +54,7 @@ def test_analyze_ambiguous_note_blocks_autoprint():
         ],
         "top_k": 3,
     }
-    res = client.post("/api/ai2/analyze", json=payload)
+    res = client.post("/api/ai/analyze", json=payload)
     assert res.status_code == 200
     data = res.json()
     assert data["can_auto_print"] is False
@@ -72,7 +72,7 @@ def test_analyze_invalid_variant_blocks_autoprint():
             }
         ]
     }
-    res = client.post("/api/ai2/analyze", json=payload)
+    res = client.post("/api/ai/analyze", json=payload)
     assert res.status_code == 200
     data = res.json()
     assert data["can_auto_print"] is False

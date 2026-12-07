@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.routes.recommendation_route import router as ai2_router
+from app.routes.recommendation_route import router as recommendation_router
 
 app = FastAPI(
     title="Chicken Meet AI Service",
@@ -17,7 +17,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.include_router(ai2_router)
+app.include_router(recommendation_router)
 
 
 @app.get("/health")

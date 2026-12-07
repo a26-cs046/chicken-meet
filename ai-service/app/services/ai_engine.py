@@ -11,7 +11,7 @@ DEFAULT_CSV_PATH = (
 )
 
 
-class ChickenMeetAI2:
+class ChickenMeetAI:
     def __init__(self, trx_csv_path: str | Path = DEFAULT_CSV_PATH):
         self.csv_path = Path(trx_csv_path)
         if not self.csv_path.exists():
@@ -303,4 +303,4 @@ class ChickenMeetAI2:
 
 
 # Singleton instance agar dataset hanya dibaca sekali saat server FastAPI menyala
-ai2_engine = ChickenMeetAI2()
+ai_engine = ChickenMeetAI()
