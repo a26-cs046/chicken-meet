@@ -9,6 +9,7 @@ import { filterMenuItems } from '../src/utils/fuzzySearch.js';
 import { extractNlpNote } from '../src/utils/nlpExtractor.js';
 import { menuItems } from '../src/utils/menuCatalog.js';
 import {
+  extractMenuListFromResponse,
   mapMenuFromApi,
   mapOrderFromApi,
   mapOrderToCreatePayload
@@ -167,6 +168,40 @@ test('AC-10: Deteksi anomali urutan timestamp', () => {
     printedAt: '19:29:50'
   };
   assert.equal(detectTimestampAnomaly(anomalyPrinted), true);
+});
+
+test('API Mapper mendukung envelope respons backend aktual (data.listMenu & Prisma camelCase)', () => {
+  const backendResponse = {
+    status: 'success',
+    success: true,
+    message: 'Get menu successed',
+    data: {
+      listMenu: [
+        {
+          id: 'M13',
+          name: 'Spicy Chicken Wings (5 pcs)',
+          category: 'Spicy Chicken Wings',
+          price: 17000,
+          variantsJson: {
+            sauces: ['Saus', 'Sambal Mercon', 'Sambal Matah', 'Bumbu Woku'],
+            can_add_rice: true
+          },
+          isAvailable: true
+        }
+      ]
+    }
+  };
+
+  const extracted = extractMenuListFromResponse(backendResponse);
+  assert.equal(extracted.length, 1);
+
+  const mapped = mapMenuFromApi(extracted[0]);
+  assert.equal(mapped.id, 'M13');
+  assert.equal(mapped.hasSauce, true);
+  assert.equal(mapped.variants.length, 4);
+  assert.equal(mapped.canAddRice, true);
+  assert.equal(mapped.isAvailable, true);
+  assert.ok(mapped.emoji);
 });
 
 test('API Mapper mengonversi kontrak snake_case backend ke camelCase frontend dengan benar', () => {

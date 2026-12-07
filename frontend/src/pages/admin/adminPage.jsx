@@ -25,14 +25,25 @@ export default function AdminPage() {
   const { adminSession, logoutAdmin } = useAuthContext();
   const {
     orders,
+    ordersSource,
     catalogMenus,
+    catalogSource,
     printerHardware,
+    refreshAdminOrders,
     adminReprintOrder,
     toggleOrderComplete,
     toggleMenuAvailability,
     showToast
   } = useOrderContext();
   const { playOrderChime } = useOrderAlertSound();
+
+  useEffect(() => {
+    refreshAdminOrders();
+    const pollInterval = window.setInterval(() => {
+      refreshAdminOrders();
+    }, 5000);
+    return () => window.clearInterval(pollInterval);
+  }, [refreshAdminOrders]);
 
   const [activeSection, setActiveSection] = useState('orders'); // 'orders' | 'menus'
   const [activeFilter, setActiveFilter] = useState('ALL');
@@ -251,9 +262,29 @@ export default function AdminPage() {
         {/* Banner Judul + Switcher Bagian */}
         <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200/80 shadow-card flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2 mb-1">
+            <div className="flex items-center gap-2 flex-wrap mb-1">
               <span className="text-xs font-bold text-mercon">
                 Akses Pemilik &amp; Karyawan Warung
+              </span>
+              <span
+                className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
+                  catalogSource === 'api'
+                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                    : 'bg-amber-50 text-amber-800 border border-amber-200'
+                }`}
+              >
+                {catalogSource === 'api' ? 'Menu: Database Live' : 'Menu: Fallback'}
+              </span>
+              <span
+                className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
+                  ordersSource === 'api'
+                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                    : 'bg-amber-50 text-amber-800 border border-amber-200'
+                }`}
+              >
+                {ordersSource === 'api'
+                  ? 'Order: Database Live'
+                  : 'Order: Menunggu Endpoint /admin/orders'}
               </span>
             </div>
             <h2 className="text-xl sm:text-2xl font-extrabold text-charcoal">

@@ -1,7 +1,8 @@
 import { fetchOrderById } from './apiClient';
+import { extractOrderFromResponse, mapOrderFromApi } from './apiMapper';
 
 const customerOrderIdsStorageKey = 'chickenMeetCustomerOrderIds';
-const useBackendApi = import.meta.env.VITE_USE_BACKEND_API === 'true';
+const useBackendApi = import.meta.env.VITE_USE_BACKEND_API !== 'false';
 
 export function normalizeQueueCode(rawCode) {
   return String(rawCode || '')
@@ -37,30 +38,32 @@ export function saveCustomerOrderId(orderId) {
 }
 
 /**
- * Placeholder pelacakan status pesanan:
- * - Saat VITE_USE_BACKEND_API="true", memanggil GET /api/v1/orders/:id.
- * - Selama backend belum aktif, otomatis fallback ke state lokal / localStorage.
+ * Mengambil status pesanan terbaru dari Backend GET /api/v1/orders/:id (API-first).
+ * Jika endpoint belum tersedia / backend offline, fallback ke state pesanan in-memory.
  */
-export async function trackOrderStatus(orderCode, localOrders = []) {
+export async function trackOrderStatus(orderCode, fallbackOrders = []) {
+  const cleanCode = String(orderCode || '').trim().replace(/^#/, '');
   const normalized = normalizeQueueCode(orderCode);
-  if (!normalized) return { order: null, source: 'local' };
+  if (!normalized) return { order: null, source: 'fallback' };
 
   if (useBackendApi) {
     try {
-      const apiOrder = await fetchOrderById(normalized);
-      if (apiOrder) {
-        return { order: apiOrder, source: 'api' };
+      const response = await fetchOrderById(cleanCode);
+      const rawOrder = extractOrderFromResponse(response);
+      const mapped = mapOrderFromApi(rawOrder);
+      if (mapped) {
+        return { order: mapped, source: 'api' };
       }
     } catch {
-      // Fallback ke data lokal bila backend belum siap
+      // Fallback ke data in-memory saat endpoint GET /orders/:id belum tersedia
     }
   }
 
-  const matched = localOrders.find(
+  const matched = fallbackOrders.find(
     (item) =>
       normalizeQueueCode(item.id) === normalized ||
       normalizeQueueCode(item.queueNumber) === normalized
   );
 
-  return { order: matched || null, source: 'local-placeholder' };
+  return { order: matched || null, source: 'fallback' };
 }

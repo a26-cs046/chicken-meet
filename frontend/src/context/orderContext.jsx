@@ -1,120 +1,50 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { initialOrders, menuItems, riceAddonPrice } from '../utils/menuCatalog';
+import { initialOrders, menuItems as fallbackMenuItems, riceAddonPrice } from '../utils/menuCatalog';
 import { formatDurationLabel, formatTimeNow } from '../utils/formatUtils';
 import { extractNlpNote } from '../utils/nlpExtractor';
+import { loadCatalogMenus } from '../services/menuService';
+import {
+  createOrderWithAdapter,
+  fetchAdminOrdersWithAdapter,
+  triggerReprintWithAdapter,
+  updateMenuAvailabilityWithAdapter,
+  updateOrderStatusWithAdapter
+} from '../services/orderService';
 import {
   getSavedCustomerOrderIds,
   normalizeQueueCode,
-  saveCustomerOrderId
+  saveCustomerOrderId,
+  trackOrderStatus
 } from '../services/orderTrackingService';
 import { detectTimestampAnomaly } from '../utils/orderValidation';
-
-const ordersStorageKey = 'chickenMeetOrdersState';
-const customerOrderIdsStorageKey = 'chickenMeetCustomerOrderIds';
-const unavailableMenusStorageKey = 'chickenMeetUnavailableMenus';
-
-function loadUnavailableMenuIds() {
-  try {
-    const raw = localStorage.getItem(unavailableMenusStorageKey);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-}
-
-function loadStoredOrders() {
-  try {
-    const raw = localStorage.getItem(ordersStorageKey);
-    if (!raw) return initialOrders;
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) && parsed.length > 0 ? parsed : initialOrders;
-  } catch {
-    return initialOrders;
-  }
-}
 
 const OrderContext = createContext(null);
 
 export function OrderProvider({ children }) {
   const [cart, setCart] = useState([]);
-  const [orders, setOrders] = useState(() => loadStoredOrders());
+  const [catalogMenus, setCatalogMenus] = useState([]);
+  const [isCatalogLoading, setIsCatalogLoading] = useState(true);
+  const [catalogSource, setCatalogSource] = useState('loading'); // 'loading' | 'api' | 'fallback'
+  const [catalogError, setCatalogError] = useState(null);
+
+  const [orders, setOrders] = useState(initialOrders);
+  const [ordersSource, setOrdersSource] = useState('fallback'); // 'api' | 'fallback'
   const [customerOrderIds, setCustomerOrderIds] = useState(() => getSavedCustomerOrderIds());
-  const [unavailableMenuIds, setUnavailableMenuIds] = useState(() => loadUnavailableMenuIds());
   const [printerHardware, setPrinterHardware] = useState('NORMAL');
-  const [latestOrderId, setLatestOrderId] = useState(() => loadStoredOrders()[0]?.id || 'A004');
-  const [selectedReceiptId, setSelectedReceiptId] = useState(
-    () => loadStoredOrders()[0]?.id || 'A004'
-  );
+  const [latestOrderId, setLatestOrderId] = useState(initialOrders[0]?.id || 'A004');
+  const [selectedReceiptId, setSelectedReceiptId] = useState(initialOrders[0]?.id || 'A004');
   const [printAnimationTick, setPrintAnimationTick] = useState(0);
   const [toasts, setToasts] = useState([]);
 
-  const nextQueueNumRef = useRef(
-    Math.max(
-      5,
-      ...loadStoredOrders().map((order) => Number(String(order.id).replace(/\D/g, '')) + 1 || 5)
-    )
-  );
+  const nextQueueNumRef = useRef(5);
   const printerHardwareRef = useRef('NORMAL');
   const ordersRef = useRef(orders);
+  const catalogMenusRef = useRef(catalogMenus);
   const toastCounterRef = useRef(1);
 
   ordersRef.current = orders;
+  catalogMenusRef.current = catalogMenus;
   printerHardwareRef.current = printerHardware;
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(ordersStorageKey, JSON.stringify(orders));
-    } catch {
-      // Abaikan jika storage penuh / mode privasi
-    }
-  }, [orders]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(unavailableMenusStorageKey, JSON.stringify(unavailableMenuIds));
-    } catch {
-      // Abaikan jika storage tidak tersedia
-    }
-  }, [unavailableMenuIds]);
-
-  useEffect(() => {
-    const handleStorageSync = (event) => {
-      if (event.key === ordersStorageKey && event.newValue) {
-        try {
-          const syncedOrders = JSON.parse(event.newValue);
-          if (Array.isArray(syncedOrders)) {
-            setOrders(syncedOrders);
-          }
-        } catch {
-          // Abaikan payload rusak
-        }
-      }
-      if (event.key === customerOrderIdsStorageKey && event.newValue) {
-        try {
-          const syncedIds = JSON.parse(event.newValue);
-          if (Array.isArray(syncedIds)) {
-            setCustomerOrderIds(syncedIds);
-          }
-        } catch {
-          // Abaikan payload rusak
-        }
-      }
-      if (event.key === unavailableMenusStorageKey && event.newValue) {
-        try {
-          const syncedUnavailable = JSON.parse(event.newValue);
-          if (Array.isArray(syncedUnavailable)) {
-            setUnavailableMenuIds(syncedUnavailable);
-          }
-        } catch {
-          // Abaikan payload rusak
-        }
-      }
-    };
-    window.addEventListener('storage', handleStorageSync);
-    return () => window.removeEventListener('storage', handleStorageSync);
-  }, []);
 
   const dismissToast = useCallback((toastId) => {
     setToasts((prev) => prev.filter((toast) => toast.id !== toastId));
@@ -126,6 +56,57 @@ export function OrderProvider({ children }) {
     window.setTimeout(() => {
       setToasts((prev) => prev.filter((toast) => toast.id !== id));
     }, 3800);
+  }, []);
+
+  const refreshCatalogMenus = useCallback(async () => {
+    setIsCatalogLoading(true);
+    const result = await loadCatalogMenus(fallbackMenuItems);
+    setCatalogMenus(result.items);
+    setCatalogSource(result.source);
+    setCatalogError(result.error);
+    setIsCatalogLoading(false);
+    return result;
+  }, []);
+
+  useEffect(() => {
+    refreshCatalogMenus();
+  }, [refreshCatalogMenus]);
+
+  const refreshAdminOrders = useCallback(async () => {
+    const result = await fetchAdminOrdersWithAdapter();
+    if (result.source === 'api' && Array.isArray(result.orders)) {
+      setOrders(result.orders);
+      setOrdersSource('api');
+      if (result.orders[0]) {
+        setSelectedReceiptId((prev) => prev || result.orders[0].id);
+      }
+      return result;
+    }
+    setOrdersSource('fallback');
+    return result;
+  }, []);
+
+  const refreshCustomerOrders = useCallback(async () => {
+    const savedIds = getSavedCustomerOrderIds();
+    if (savedIds.length === 0) return;
+
+    const fetched = await Promise.all(
+      savedIds.map((id) => trackOrderStatus(id, ordersRef.current))
+    );
+    const apiOrders = fetched
+      .filter((entry) => entry.source === 'api' && entry.order)
+      .map((entry) => entry.order);
+
+    if (apiOrders.length > 0) {
+      setOrders((prev) => {
+        const merged = new Map(prev.map((order) => [normalizeQueueCode(order.id), order]));
+        apiOrders.forEach((order) => {
+          merged.set(normalizeQueueCode(order.id), order);
+        });
+        return Array.from(merged.values());
+      });
+      setOrdersSource('api');
+    }
   }, []);
 
   const triggerReceiptFeedAnimation = useCallback(
@@ -310,8 +291,8 @@ export function OrderProvider({ children }) {
 
   const quickAddRecommendation = useCallback(
     (menuId) => {
-      const drink = menuItems.find((item) => item.id === menuId);
-      if (!drink) return;
+      const drink = catalogMenusRef.current.find((item) => item.id === menuId);
+      if (!drink || drink.isAvailable === false) return;
       const uid = `${drink.id}||norice`;
       setCart((prev) => {
         const existingIndex = prev.findIndex((item) => item.uid === uid);
@@ -355,31 +336,27 @@ export function OrderProvider({ children }) {
     setCart([]);
   }, []);
 
-  const fillDemoCart = useCallback(() => {
-    const sayap = menuItems.find((item) => item.id === 'M06');
-    if (!sayap) return;
-    const uid = `${sayap.id}||rice`;
-    setCart((prev) => {
-      if (prev.some((item) => item.uid === uid)) return prev;
-      return [
-        ...prev,
-        {
-          uid,
-          menuId: sayap.id,
-          name: sayap.name,
-          category: sayap.category,
-          basePrice: sayap.price,
-          sauce: null,
-          addRice: true,
-          qty: 1
-        }
-      ];
-    });
-    showToast(`${sayap.name} + Nasi dimasukkan ke keranjang!`, 'success');
-  }, [showToast]);
-
   const submitCustomerOrder = useCallback(
-    (checkoutPayload) => {
+    async (checkoutPayload) => {
+      const apiResult = await createOrderWithAdapter(
+        checkoutPayload,
+        cart,
+        checkoutPayload.idempotencyKey
+      );
+
+      if (apiResult.source === 'api' && apiResult.order) {
+        const dbOrder = apiResult.order;
+        setOrders((prev) => [dbOrder, ...prev.filter((item) => item.id !== dbOrder.id)]);
+        setOrdersSource('api');
+        setCustomerOrderIds(saveCustomerOrderId(dbOrder.id));
+        setLatestOrderId(dbOrder.id);
+        setSelectedReceiptId(dbOrder.id);
+        setCart([]);
+        showToast(`Pesanan ${dbOrder.queueNumber} berhasil tersimpan ke database!`, 'success');
+        return dbOrder;
+      }
+
+      // Fallback in-memory hanya jika endpoint POST /api/v1/orders belum tersedia di backend
       const queueCode = `A${String(nextQueueNumRef.current).padStart(3, '0')}`;
       nextQueueNumRef.current += 1;
 
@@ -397,7 +374,7 @@ export function OrderProvider({ children }) {
 
       const totalPrice = orderItems.reduce((sum, item) => sum + item.subtotal, 0);
 
-      const newOrder = {
+      const fallbackOrder = {
         id: queueCode,
         queueNumber: `#${queueCode}`,
         customerName: checkoutPayload.name.trim(),
@@ -423,16 +400,24 @@ export function OrderProvider({ children }) {
         isNew: true
       };
 
-      setOrders((prev) => [newOrder, ...prev]);
-      setCustomerOrderIds(saveCustomerOrderId(newOrder.id));
-      setLatestOrderId(newOrder.id);
-      setSelectedReceiptId(newOrder.id);
+      setOrders((prev) => [fallbackOrder, ...prev]);
+      setOrdersSource('fallback');
+      setCustomerOrderIds(saveCustomerOrderId(fallbackOrder.id));
+      setLatestOrderId(fallbackOrder.id);
+      setSelectedReceiptId(fallbackOrder.id);
       setCart([]);
 
-      dispatchPrintJob(newOrder.id, false);
-      return newOrder;
+      if (apiResult.endpointMissing) {
+        showToast(
+          'Endpoint POST /api/v1/orders belum aktif di backend; pesanan disimpan sementara di sesi aktif.',
+          'warning'
+        );
+      }
+
+      dispatchPrintJob(fallbackOrder.id, false);
+      return fallbackOrder;
     },
-    [cart, dispatchPrintJob]
+    [cart, dispatchPrintJob, showToast]
   );
 
   const createQuickPrinterTestOrder = useCallback(() => {
@@ -471,6 +456,7 @@ export function OrderProvider({ children }) {
       printDuration: null,
       createdAt: formatTimeNow(),
       printedAt: null,
+      completedAt: null,
       errorMessage: null,
       retryCount: 0,
       isNew: true
@@ -483,34 +469,77 @@ export function OrderProvider({ children }) {
   }, [dispatchPrintJob]);
 
   const adminReprintOrder = useCallback(
-    (orderId) => {
-      showToast(`Memicu cetak ulang (Fallback) untuk #${orderId}...`, 'info');
+    async (orderId) => {
+      showToast(`Memicu cetak ulang untuk #${orderId}...`, 'info');
+      const apiResult = await triggerReprintWithAdapter(orderId);
+      if (apiResult.source === 'api' && apiResult.ok) {
+        await refreshAdminOrders();
+        showToast(`Permintaan cetak ulang #${orderId} terkirim ke antrean database.`, 'success');
+        return;
+      }
       dispatchPrintJob(orderId, true);
     },
-    [dispatchPrintJob, showToast]
+    [dispatchPrintJob, refreshAdminOrders, showToast]
   );
 
   const toggleOrderComplete = useCallback(
-    (orderId) => {
+    async (orderId) => {
       const targetOrder = ordersRef.current.find((order) => order.id === orderId);
       if (!targetOrder) return;
       const nextStatus = targetOrder.orderStatus === 'COMPLETED' ? 'PREPARING' : 'COMPLETED';
 
-      setOrders((prev) =>
-        prev.map((order) =>
-          order.id === orderId
-            ? {
-                ...order,
-                orderStatus: nextStatus,
-                completedAt: nextStatus === 'COMPLETED' ? formatTimeNow() : null,
-                isNew: false
-              }
-            : order
-        )
-      );
+      const apiResult = await updateOrderStatusWithAdapter(orderId, nextStatus);
+      if (apiResult.source === 'api' && apiResult.ok) {
+        setOrders((prev) =>
+          prev.map((order) =>
+            order.id === orderId
+              ? apiResult.order || {
+                  ...order,
+                  orderStatus: nextStatus,
+                  completedAt: nextStatus === 'COMPLETED' ? formatTimeNow() : null,
+                  isNew: false
+                }
+              : order
+          )
+        );
+      } else {
+        setOrders((prev) =>
+          prev.map((order) =>
+            order.id === orderId
+              ? {
+                  ...order,
+                  orderStatus: nextStatus,
+                  completedAt: nextStatus === 'COMPLETED' ? formatTimeNow() : null,
+                  isNew: false
+                }
+              : order
+          )
+        );
+      }
+
       showToast(
         `${targetOrder.queueNumber} ditandai ${nextStatus === 'COMPLETED' ? 'Selesai' : 'Sedang Disiapkan'}.`,
         'success'
+      );
+    },
+    [showToast]
+  );
+
+  const toggleMenuAvailability = useCallback(
+    async (menuId) => {
+      const targetMenu = catalogMenusRef.current.find((item) => item.id === menuId);
+      if (!targetMenu) return;
+
+      const nextAvailable = targetMenu.isAvailable === false;
+      await updateMenuAvailabilityWithAdapter(menuId, nextAvailable);
+
+      setCatalogMenus((prev) =>
+        prev.map((item) => (item.id === menuId ? { ...item, isAvailable: nextAvailable } : item))
+      );
+
+      showToast(
+        `${targetMenu.name} ditandai ${nextAvailable ? 'Tersedia' : 'Habis'}.`,
+        nextAvailable ? 'success' : 'warning'
       );
     },
     [showToast]
@@ -532,35 +561,6 @@ export function OrderProvider({ children }) {
 
     return { totalQty, totalPrice, hasSpicyOrChicken };
   }, [cart]);
-
-  const catalogMenus = useMemo(() => {
-    const unavailableSet = new Set(unavailableMenuIds);
-    return menuItems.map((item) => ({
-      ...item,
-      isAvailable: !unavailableSet.has(item.id)
-    }));
-  }, [unavailableMenuIds]);
-
-  const toggleMenuAvailability = useCallback(
-    (menuId) => {
-      const targetMenu = menuItems.find((item) => item.id === menuId);
-      if (!targetMenu) return;
-
-      setUnavailableMenuIds((prev) => {
-        const currentlyUnavailable = prev.includes(menuId);
-        const nextList = currentlyUnavailable
-          ? prev.filter((id) => id !== menuId)
-          : [...prev, menuId];
-
-        showToast(
-          `${targetMenu.name} ditandai ${currentlyUnavailable ? 'Tersedia' : 'Habis'}.`,
-          currentlyUnavailable ? 'success' : 'warning'
-        );
-        return nextList;
-      });
-    },
-    [showToast]
-  );
 
   const normalizedOrders = useMemo(
     () =>
@@ -605,7 +605,11 @@ export function OrderProvider({ children }) {
       cart,
       cartStats,
       catalogMenus,
+      isCatalogLoading,
+      catalogSource,
+      catalogError,
       orders: normalizedOrders,
+      ordersSource,
       customerOrders,
       activeCustomerOrderCount,
       printerHardware,
@@ -614,12 +618,14 @@ export function OrderProvider({ children }) {
       printAnimationTick,
       toasts,
       setSelectedReceiptId,
+      refreshCatalogMenus,
+      refreshAdminOrders,
+      refreshCustomerOrders,
       addCartItem,
       quickAddRecommendation,
       updateCartQty,
       removeCartItem,
       clearCart,
-      fillDemoCart,
       submitCustomerOrder,
       dispatchPrintJob,
       setPrinterHardwareState,
@@ -638,7 +644,11 @@ export function OrderProvider({ children }) {
       cart,
       cartStats,
       catalogMenus,
+      isCatalogLoading,
+      catalogSource,
+      catalogError,
       normalizedOrders,
+      ordersSource,
       customerOrders,
       activeCustomerOrderCount,
       printerHardware,
@@ -646,12 +656,14 @@ export function OrderProvider({ children }) {
       selectedReceiptId,
       printAnimationTick,
       toasts,
+      refreshCatalogMenus,
+      refreshAdminOrders,
+      refreshCustomerOrders,
       addCartItem,
       quickAddRecommendation,
       updateCartQty,
       removeCartItem,
       clearCart,
-      fillDemoCart,
       submitCustomerOrder,
       dispatchPrintJob,
       setPrinterHardwareState,

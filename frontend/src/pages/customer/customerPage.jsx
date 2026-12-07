@@ -1,7 +1,8 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ShieldCheck } from 'lucide-react';
 import { useOrderContext } from '../../context/orderContext';
+import { searchCatalogMenus } from '../../services/menuService';
 import { filterMenuItems } from '../../utils/fuzzySearch';
 import { formatRupiah } from '../../utils/formatUtils';
 import VariantBottomSheet from '../../components/variantBottomSheet';
@@ -15,6 +16,7 @@ export default function CustomerPage() {
     cart,
     cartStats,
     catalogMenus,
+    isCatalogLoading,
     activeCustomerOrderCount,
     addCartItem,
     quickAddRecommendation,
@@ -27,12 +29,34 @@ export default function CustomerPage() {
   const [activeScreen, setActiveScreen] = useState('catalog');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('Semua');
+  const [filteredItems, setFilteredItems] = useState([]);
+  const [isSearching, setIsSearching] = useState(false);
   const [activeVariantItem, setActiveVariantItem] = useState(null);
 
-  const filteredItems = useMemo(
-    () => filterMenuItems(catalogMenus, searchQuery, selectedCategory),
-    [catalogMenus, searchQuery, selectedCategory]
-  );
+  useEffect(() => {
+    const cleanQuery = searchQuery.trim();
+    if (!cleanQuery) {
+      setFilteredItems(filterMenuItems(catalogMenus, '', selectedCategory));
+      setIsSearching(false);
+      return undefined;
+    }
+
+    let isCancelled = false;
+    setIsSearching(true);
+
+    const timer = window.setTimeout(async () => {
+      const result = await searchCatalogMenus(cleanQuery, selectedCategory, catalogMenus);
+      if (!isCancelled) {
+        setFilteredItems(result.items);
+        setIsSearching(false);
+      }
+    }, 250);
+
+    return () => {
+      isCancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [catalogMenus, searchQuery, selectedCategory]);
 
   const navigateScreen = (screenName) => {
     setActiveScreen(screenName);
@@ -49,9 +73,11 @@ export default function CustomerPage() {
     setActiveVariantItem(null);
   };
 
-  const handleCheckoutSubmit = (payload) => {
-    const createdOrder = submitCustomerOrder(payload);
-    navigate(`/order/${createdOrder.id}`);
+  const handleCheckoutSubmit = async (payload) => {
+    const createdOrder = await submitCustomerOrder(payload);
+    if (createdOrder?.id) {
+      navigate(`/order/${createdOrder.id}`);
+    }
   };
 
   return (
@@ -66,6 +92,7 @@ export default function CustomerPage() {
             onSelectCategory={setSelectedCategory}
             onClearFilter={handleClearFilter}
             filteredItems={filteredItems}
+            isLoading={isCatalogLoading || isSearching}
             totalQty={cartStats.totalQty}
             activeOrderCount={activeCustomerOrderCount}
             onOpenCart={() => navigateScreen('cart')}

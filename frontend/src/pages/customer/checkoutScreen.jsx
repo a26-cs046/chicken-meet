@@ -160,7 +160,7 @@ export default function CheckoutScreen({
     setFormState((prev) => ({ ...prev, qrisProofName: '', qrisProofSizeKb: 0 }));
   };
 
-  const handleSubmitOrder = () => {
+  const handleSubmitOrder = async () => {
     if (submittingLockRef.current || isSubmitting) {
       onShowToast(
         'Pesanan sedang diproses, mohon tunggu sebentar agar tidak terjadi duplikasi.',
@@ -180,14 +180,15 @@ export default function CheckoutScreen({
     setIsSubmitting(true);
     const idempotencyKey = generateIdempotencyKey();
 
-    window.setTimeout(() => {
-      onSubmitSuccess({ ...formState, idempotencyKey });
-      submittingLockRef.current = false;
-      setIsSubmitting(false);
+    try {
+      await onSubmitSuccess({ ...formState, idempotencyKey });
       handleClearProof();
       setFormState(initialFormState);
       setErrors({});
-    }, 750);
+    } finally {
+      submittingLockRef.current = false;
+      setIsSubmitting(false);
+    }
   };
 
   return (
