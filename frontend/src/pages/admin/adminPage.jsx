@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
+  Download,
   Flame,
   LogOut,
   Package,
@@ -17,6 +18,7 @@ import { useOrderContext } from '../../context/orderContext';
 import { useOrderAlertSound } from '../../hooks/useOrderAlertSound';
 import { categoryOptions } from '../../utils/menuCatalog';
 import { formatRupiah } from '../../utils/formatUtils';
+import { saveReceiptAsImage } from '../../utils/receiptImageExporter';
 import PrintStatusBadge from '../../components/printStatusBadge';
 import ThermalReceipt from '../../components/thermalReceipt';
 
@@ -705,7 +707,22 @@ export default function AdminPage() {
                 </div>
               </div>
 
-              <div className="bg-white px-5 py-3.5 border-t border-stone-200 flex items-center justify-end gap-2">
+              <div className="bg-white px-5 py-3.5 border-t border-stone-200 flex items-center justify-end gap-2 flex-wrap">
+                <button
+                  type="button"
+                  onClick={async () => {
+                    try {
+                      const fileName = await saveReceiptAsImage(modalOrder);
+                      showToast(`Struk disimpan sebagai gambar (${fileName}).`, 'success');
+                    } catch {
+                      showToast('Gagal menyimpan gambar struk.', 'error');
+                    }
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-charcoal border border-stone-300 text-xs font-bold hover:border-mercon hover:text-mercon transition cursor-pointer"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Simpan Gambar</span>
+                </button>
                 <button
                   type="button"
                   onClick={() => {

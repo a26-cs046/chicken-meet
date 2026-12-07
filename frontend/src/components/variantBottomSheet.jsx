@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { riceAddonPrice, sauceOptions } from '../utils/menuCatalog';
 import { formatRupiah } from '../utils/formatUtils';
 
-export default function VariantBottomSheet({ item, onClose, onConfirmAdd }) {
+export default function VariantBottomSheet({ item, onClose, onConfirmAdd, onOrderNow }) {
   const availableVariants = item?.variants?.length ? item.variants : sauceOptions;
   const [selectedSauce, setSelectedSauce] = useState(availableVariants[0]);
   const [addRice, setAddRice] = useState(false);
@@ -135,42 +135,73 @@ export default function VariantBottomSheet({ item, onClose, onConfirmAdd }) {
           </div>
         )}
 
-        {/* Stepper Kuantitas & Tombol Tambah */}
-        <div className="pt-4 flex items-center gap-3">
-          <div className="flex items-center bg-stone-100 rounded-xl p-1 border border-stone-200">
-            <button
-              type="button"
-              onClick={() => setQty((prev) => Math.max(1, prev - 1))}
-              className="w-8 h-8 rounded-lg bg-white text-charcoal font-extrabold shadow-sm hover:text-mercon cursor-pointer"
-            >
-              −
-            </button>
-            <span className="w-9 text-center font-mono text-sm font-extrabold text-charcoal">
-              {qty}
-            </span>
-            <button
-              type="button"
-              onClick={() => setQty((prev) => prev + 1)}
-              className="w-8 h-8 rounded-lg bg-white text-charcoal font-extrabold shadow-sm hover:text-mercon cursor-pointer"
-            >
-              +
-            </button>
+        {/* Stepper Kuantitas, Subtotal & 2 Aksi (Keranjang / Pesan Langsung) */}
+        <div className="pt-4 space-y-3">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center bg-stone-100 rounded-xl p-1 border border-stone-200">
+              <button
+                type="button"
+                onClick={() => setQty((prev) => Math.max(1, prev - 1))}
+                className="w-8 h-8 rounded-lg bg-white text-charcoal font-extrabold shadow-sm hover:text-mercon cursor-pointer"
+              >
+                −
+              </button>
+              <span className="w-9 text-center font-mono text-sm font-extrabold text-charcoal">
+                {qty}
+              </span>
+              <button
+                type="button"
+                onClick={() => setQty((prev) => prev + 1)}
+                className="w-8 h-8 rounded-lg bg-white text-charcoal font-extrabold shadow-sm hover:text-mercon cursor-pointer"
+              >
+                +
+              </button>
+            </div>
+
+            <div className="text-right">
+              <div className="text-[10px] font-bold text-stone-400 uppercase tracking-wide">
+                Subtotal
+              </div>
+              <div className="font-mono text-base font-extrabold text-mercon">
+                {formatRupiah(subtotal)}
+              </div>
+            </div>
           </div>
 
-          <button
-            type="button"
-            onClick={() =>
-              onConfirmAdd(item, {
-                sauce: item.hasSauce ? selectedSauce : null,
-                addRice: item.canAddRice ? addRice : false,
-                qty
-              })
-            }
-            className="flex-1 py-3 px-4 rounded-xl bg-mercon text-white text-xs font-extrabold shadow-md shadow-mercon/30 hover:bg-red-700 transition flex items-center justify-between cursor-pointer"
-          >
-            <span>Tambah ke Keranjang</span>
-            <span className="font-mono">{formatRupiah(subtotal)}</span>
-          </button>
+          <div className="grid grid-cols-2 gap-2.5">
+            <button
+              type="button"
+              onClick={() =>
+                onConfirmAdd(item, {
+                  sauce: item.hasSauce ? selectedSauce : null,
+                  addRice: item.canAddRice ? addRice : false,
+                  qty
+                })
+              }
+              className="py-3 px-3 rounded-xl bg-stone-100 text-charcoal border border-stone-300 text-xs font-extrabold hover:bg-stone-200 transition cursor-pointer"
+            >
+              + Keranjang
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                const payload = {
+                  sauce: item.hasSauce ? selectedSauce : null,
+                  addRice: item.canAddRice ? addRice : false,
+                  qty
+                };
+                if (onOrderNow) {
+                  onOrderNow(item, payload);
+                } else {
+                  onConfirmAdd(item, payload);
+                }
+              }}
+              className="py-3 px-3 rounded-xl bg-mercon text-white text-xs font-extrabold shadow-md shadow-mercon/30 hover:bg-red-700 transition cursor-pointer"
+            >
+              Pesan Langsung →
+            </button>
+          </div>
         </div>
       </div>
     </div>

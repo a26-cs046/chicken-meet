@@ -14,7 +14,8 @@ export default function CatalogScreen({
   totalQty,
   activeOrderCount = 0,
   onOpenCart,
-  onSelectMenu
+  onSelectMenu,
+  onQuickAddMenu
 }) {
   const trimmedQuery = searchQuery.trim();
   const hasFuzzyMatch = filteredItems.some((item) => item.fuzzyMatched);
@@ -305,9 +306,20 @@ export default function CatalogScreen({
                           Habis
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-red-50 text-mercon text-[11px] sm:text-xs font-extrabold border border-red-200/70">
+                        <button
+                          type="button"
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            if (onQuickAddMenu) {
+                              onQuickAddMenu(item);
+                            } else {
+                              onSelectMenu(item);
+                            }
+                          }}
+                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-red-50 text-mercon text-[11px] sm:text-xs font-extrabold border border-red-200/70 hover:bg-mercon hover:text-white active:scale-95 transition cursor-pointer"
+                        >
                           + Pilih
-                        </span>
+                        </button>
                       )}
                     </div>
                   </div>

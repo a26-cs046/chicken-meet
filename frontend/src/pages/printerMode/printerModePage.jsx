@@ -1,10 +1,11 @@
 import { useMemo } from 'react';
-import { LayoutDashboard, LogOut, Printer, RefreshCw, Smartphone } from 'lucide-react';
+import { Download, LayoutDashboard, LogOut, Printer, RefreshCw, Smartphone } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuthContext } from '../../context/authContext';
 import { useOrderContext } from '../../context/orderContext';
 import { formatRupiah } from '../../utils/formatUtils';
-import { buildEscPosReceiptText, buildRawBtIntentUrl } from '../../utils/escPosBuilder';
+import { buildEscPosReceipt, buildRawBtIntentUrl } from '../../utils/escPosBuilder';
+import { saveReceiptAsImage } from '../../utils/receiptImageExporter';
 import PrintStatusBadge from '../../components/printStatusBadge';
 import ThermalReceipt from '../../components/thermalReceipt';
 
@@ -63,13 +64,23 @@ export default function PrinterModePage() {
 
   const handleOpenRawBt = () => {
     if (!selectedOrder) return;
-    const escPosPayload = buildEscPosReceiptText(selectedOrder);
+    const escPosPayload = buildEscPosReceipt(selectedOrder);
     const rawBtUrl = buildRawBtIntentUrl(escPosPayload);
     showToast(
       `Payload ESC/POS 58mm untuk ${selectedOrder.queueNumber} siap dikirim ke RawBT.`,
       'info'
     );
     window.location.href = rawBtUrl;
+  };
+
+  const handleSaveReceiptImage = async () => {
+    if (!selectedOrder) return;
+    try {
+      const fileName = await saveReceiptAsImage(selectedOrder);
+      showToast(`Struk disimpan sebagai gambar (${fileName}).`, 'success');
+    } catch {
+      showToast('Gagal menyimpan gambar struk.', 'error');
+    }
   };
 
   const handleLogout = () => {
@@ -391,6 +402,14 @@ export default function PrinterModePage() {
               </div>
 
               <div className="w-full max-w-[310px] mt-1 flex flex-col items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleSaveReceiptImage}
+                  className="w-full py-2.5 px-4 rounded-xl bg-white border border-stone-300 text-charcoal text-xs font-extrabold hover:border-mercon hover:text-mercon transition flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Simpan sebagai Gambar (PNG)</span>
+                </button>
                 <button
                   type="button"
                   onClick={handleOpenRawBt}

@@ -328,13 +328,46 @@ export function OrderProvider({ children }) {
     );
   }, []);
 
+  const updateCartItemOptions = useCallback((uid, { sauce, addRice }) => {
+    setCart((prev) => {
+      const targetIndex = prev.findIndex((item) => item.uid === uid);
+      if (targetIndex === -1) return prev;
+
+      const targetItem = prev[targetIndex];
+      const nextSauce = sauce !== undefined ? sauce : targetItem.sauce;
+      const nextAddRice = addRice !== undefined ? Boolean(addRice) : targetItem.addRice;
+      const nextUid = `${targetItem.menuId}|${nextSauce || ''}|${nextAddRice ? 'rice' : 'norice'}`;
+
+      if (nextUid === uid) return prev;
+
+      const duplicateIndex = prev.findIndex(
+        (item, idx) => idx !== targetIndex && item.uid === nextUid
+      );
+
+      if (duplicateIndex !== -1) {
+        return prev
+          .map((item, idx) =>
+            idx === duplicateIndex ? { ...item, qty: item.qty + targetItem.qty } : item
+          )
+          .filter((_, idx) => idx !== targetIndex);
+      }
+
+      return prev.map((item, idx) =>
+        idx === targetIndex
+          ? { ...item, uid: nextUid, sauce: nextSauce, addRice: nextAddRice }
+          : item
+      );
+    });
+  }, []);
+
   const removeCartItem = useCallback((uid) => {
     setCart((prev) => prev.filter((item) => item.uid !== uid));
   }, []);
 
   const clearCart = useCallback(() => {
     setCart([]);
-  }, []);
+    showToast('Keranjang belanja telah dikosongkan.', 'info');
+  }, [showToast]);
 
   const submitCustomerOrder = useCallback(
     async (checkoutPayload) => {
@@ -624,6 +657,7 @@ export function OrderProvider({ children }) {
       addCartItem,
       quickAddRecommendation,
       updateCartQty,
+      updateCartItemOptions,
       removeCartItem,
       clearCart,
       submitCustomerOrder,
@@ -662,6 +696,7 @@ export function OrderProvider({ children }) {
       addCartItem,
       quickAddRecommendation,
       updateCartQty,
+      updateCartItemOptions,
       removeCartItem,
       clearCart,
       submitCustomerOrder,

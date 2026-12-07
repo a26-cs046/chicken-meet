@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Trash2, Upload } from 'lucide-react';
+import { riceAddonPrice } from '../../utils/menuCatalog';
 import { formatRupiah, generateIdempotencyKey } from '../../utils/formatUtils';
 import { extractNlpNote } from '../../utils/nlpExtractor';
 import {
@@ -21,7 +22,10 @@ const initialFormState = {
 
 export default function CheckoutScreen({
   cart,
+  catalogMenus = [],
   totalPrice,
+  hasSpicyOrChicken = false,
+  onQuickAddRecommendation,
   onBackToCart,
   onBackToCatalog,
   onSubmitSuccess,
@@ -43,6 +47,13 @@ export default function CheckoutScreen({
   }, [proofPreviewUrl]);
 
   const nlpPreviewTags = useMemo(() => extractNlpNote(formState.note), [formState.note]);
+  const hasDrinkInCart = cart.some((item) => item.category === 'Minuman');
+  const quickDrinkRecommendations = useMemo(() => {
+    if (!hasSpicyOrChicken || hasDrinkInCart) return [];
+    return ['M34', 'M30', 'M35']
+      .map((id) => catalogMenus.find((item) => item.id === id && item.isAvailable !== false))
+      .filter(Boolean);
+  }, [hasSpicyOrChicken, hasDrinkInCart, catalogMenus]);
 
   if (cart.length === 0) {
     return (
@@ -195,27 +206,113 @@ export default function CheckoutScreen({
     <div className="min-h-[calc(100vh-4rem)] pb-10 animateFade">
       {/* Top Bar */}
       <div className="bg-white border-b border-stone-200/80 sticky top-0 z-10">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex items-center gap-3">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={onBackToCatalog}
+              className="w-9 h-9 rounded-xl bg-stone-100 flex items-center justify-center text-charcoal font-bold hover:bg-stone-200 cursor-pointer"
+              aria-label="Kembali ke Katalog"
+            >
+              ←
+            </button>
+            <div>
+              <h2 className="text-base sm:text-lg font-extrabold text-charcoal leading-tight">
+                Checkout Pesanan
+              </h2>
+              <p className="text-xs text-stone-500">Tanpa login • Struk langsung cetak ke dapur</p>
+            </div>
+          </div>
+
           <button
             type="button"
-            onClick={onBackToCart}
-            className="w-9 h-9 rounded-xl bg-stone-100 flex items-center justify-center text-charcoal font-bold hover:bg-stone-200 cursor-pointer"
+            onClick={onBackToCatalog}
+            className="text-xs sm:text-sm font-extrabold text-mercon hover:underline cursor-pointer shrink-0"
           >
-            ←
+            + Tambah Menu
           </button>
-          <div>
-            <h2 className="text-base sm:text-lg font-extrabold text-charcoal leading-tight">
-              Checkout Pesanan
-            </h2>
-            <p className="text-xs text-stone-500">Tanpa login • Struk langsung cetak ke dapur</p>
-          </div>
         </div>
       </div>
 
       {/* Layout 1 Kolom Mobile -> 2 Kolom Desktop */}
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Kiri: Tipe Pesanan, Identitas Pemesan, dan Catatan Khusus */}
+        {/* Kiri: Ringkasan Pesanan, Tipe Pesanan, Identitas Pemesan, dan Catatan Khusus */}
         <div className="lg:col-span-7 space-y-4">
+          {/* 0. Ringkasan Pesanan Cepat (agar pesanan langsung tetap terlihat jelas) */}
+          <div className="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200/80 shadow-card space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs sm:text-sm font-extrabold text-charcoal">
+                Ringkasan Pesanan ({cart.reduce((sum, item) => sum + item.qty, 0)} item)
+              </span>
+              <button
+                type="button"
+                onClick={onBackToCart}
+                className="text-xs font-bold text-stone-500 hover:text-charcoal underline cursor-pointer"
+              >
+                Kelola di Keranjang
+              </button>
+            </div>
+
+            <div className="divide-y divide-stone-100">
+              {cart.map((item) => {
+                const unitPrice = item.basePrice + (item.addRice ? riceAddonPrice : 0);
+                const subtotal = unitPrice * item.qty;
+                return (
+                  <div
+                    key={item.uid}
+                    className="py-2.5 first:pt-0 last:pb-0 flex items-center justify-between gap-3"
+                  >
+                    <div className="min-w-0">
+                      <div className="text-xs sm:text-sm font-extrabold text-charcoal truncate">
+                        <span className="font-mono text-mercon mr-1.5">{item.qty}x</span>
+                        {item.name}
+                      </div>
+                      <div className="flex flex-wrap gap-1 mt-0.5">
+                        {item.sauce && (
+                          <span className="px-1.5 py-0.5 rounded bg-red-50 text-mercon text-[10px] font-bold">
+                            Saus: {item.sauce}
+                          </span>
+                        )}
+                        {item.addRice && (
+                          <span className="px-1.5 py-0.5 rounded bg-amber-50 text-amber-900 text-[10px] font-bold">
+                            + Nasi
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    <span className="font-mono text-xs sm:text-sm font-extrabold text-charcoal shrink-0 text-right">
+                      {formatRupiah(subtotal)}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Tambah Minuman Pendamping 1-Klik saat langsung checkout */}
+            {quickDrinkRecommendations.length > 0 && onQuickAddRecommendation && (
+              <div className="pt-3 border-t border-stone-100 space-y-2">
+                <div className="text-[11px] font-extrabold text-amber-900">
+                  ✨ Sekalian tambah minuman dingin?
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {quickDrinkRecommendations.map((drink) => (
+                    <button
+                      key={drink.id}
+                      type="button"
+                      onClick={() => onQuickAddRecommendation(drink.id)}
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-charcoal text-[11px] font-bold transition cursor-pointer"
+                    >
+                      <span>{drink.emoji}</span>
+                      <span>{drink.name}</span>
+                      <span className="font-mono text-mercon">+{formatRupiah(drink.price)}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
           {/* 1. Tipe Pesanan */}
           <div className="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200/80 shadow-card">
             <label className="block text-xs sm:text-sm font-extrabold text-charcoal mb-2.5">
