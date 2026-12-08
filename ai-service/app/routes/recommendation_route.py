@@ -7,7 +7,7 @@ from app.schemas.recommendation_schema import (
 )
 from app.services.ai_engine import ai_engine
 
-router = APIRouter(prefix="/api/ai", tags=["AI Recommendation & Smart Logic"])
+router = APIRouter(prefix="/api/v1", tags=["AI Recommendation & Smart Logic"])
 
 
 @router.get("/catalog")
