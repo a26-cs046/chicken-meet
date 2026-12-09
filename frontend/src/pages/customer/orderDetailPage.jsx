@@ -11,12 +11,27 @@ export default function OrderDetailPage() {
   const { orders, findOrderByCode, showToast } = useOrderContext();
 
   const [isRefreshing, setIsRefreshing] = useState(false);
-  const [dataSource, setDataSource] = useState('local-placeholder');
+  const [dataSource, setDataSource] = useState('fallback');
   const [trackedOrder, setTrackedOrder] = useState(() => findOrderByCode(orderId));
 
   useEffect(() => {
-    setTrackedOrder(findOrderByCode(orderId));
-  }, [orderId, orders, findOrderByCode]);
+    let isCancelled = false;
+
+    const syncOrderFromApi = async () => {
+      const result = await trackOrderStatus(orderId, orders);
+      if (!isCancelled) {
+        setTrackedOrder(result.order);
+        setDataSource(result.source);
+      }
+    };
+
+    syncOrderFromApi();
+    const intervalId = window.setInterval(syncOrderFromApi, 5000);
+    return () => {
+      isCancelled = true;
+      window.clearInterval(intervalId);
+    };
+  }, [orderId, orders]);
 
   const handleRefreshStatus = async () => {
     setIsRefreshing(true);

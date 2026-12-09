@@ -57,6 +57,14 @@ export async function updateOrderStatus(orderId, status) {
   return response.data;
 }
 
+export async function updateMenuAvailabilityApi(menuId, isAvailable) {
+  const response = await apiClient.patch(`/admin/menus/${menuId}/availability`, {
+    is_available: isAvailable,
+    isAvailable
+  });
+  return response.data;
+}
+
 export async function fetchPendingPrintJobs() {
   const response = await apiClient.get('/print-jobs', { params: { status: 'PENDING' } });
   return response.data;

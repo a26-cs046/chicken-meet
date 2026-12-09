@@ -1,30 +1,74 @@
 import { detectTimestampAnomaly } from '../utils/orderValidation.js';
+import { menuItems as staticMenuMetadata } from '../utils/menuCatalog.js';
+
+const menuUiMetaById = new Map(staticMenuMetadata.map((item) => [item.id, item]));
+
+export function extractMenuListFromResponse(response) {
+  if (Array.isArray(response)) return response;
+  if (Array.isArray(response?.data?.listMenu)) return response.data.listMenu;
+  if (Array.isArray(response?.data?.menus)) return response.data.menus;
+  if (Array.isArray(response?.data)) return response.data;
+  if (Array.isArray(response?.listMenu)) return response.listMenu;
+  if (Array.isArray(response?.menus)) return response.menus;
+  return null;
+}
+
+export function extractOrderFromResponse(response) {
+  if (!response) return null;
+  if (response?.data?.order) return response.data.order;
+  if (response?.order) return response.order;
+  if (response?.data && !Array.isArray(response.data)) return response.data;
+  return response;
+}
+
+export function extractOrderListFromResponse(response) {
+  if (Array.isArray(response)) return response;
+  if (Array.isArray(response?.data?.orders)) return response.data.orders;
+  if (Array.isArray(response?.data?.listOrder)) return response.data.listOrder;
+  if (Array.isArray(response?.data)) return response.data;
+  if (Array.isArray(response?.orders)) return response.orders;
+  return null;
+}
 
 /**
- * Mengonversi payload Menu dari Backend (snake_case sesuai SRS) ke camelCase Frontend.
+ * Mengonversi payload Menu dari Backend (mendukung Prisma camelCase & SRS snake_case)
+ * serta memperkaya metadata visual (emoji, gradient, deskripsi) berdasarkan menu id.
  */
 export function mapMenuFromApi(apiMenu) {
   if (!apiMenu) return null;
-  const variants = Array.isArray(apiMenu.variants_json?.sauces)
-    ? apiMenu.variants_json.sauces
+
+  const uiMeta = menuUiMetaById.get(apiMenu.id) || {};
+  const variantObj = apiMenu.variantsJson || apiMenu.variants_json || null;
+
+  const variants = Array.isArray(variantObj?.sauces)
+    ? variantObj.sauces
     : Array.isArray(apiMenu.variants)
       ? apiMenu.variants
       : [];
+
+  const canAddRice = Boolean(
+    variantObj?.can_add_rice ?? variantObj?.canAddRice ?? apiMenu.canAddRice ?? false
+  );
 
   return {
     id: apiMenu.id,
     name: apiMenu.name,
     category: apiMenu.category,
     price: Number(apiMenu.price || 0),
-    desc: apiMenu.description || apiMenu.desc || '',
-    badges: Array.isArray(apiMenu.badges) ? apiMenu.badges : [],
+    desc: apiMenu.description || apiMenu.desc || uiMeta.desc || '',
+    badges: Array.isArray(apiMenu.badges) ? apiMenu.badges : uiMeta.badges || [],
     variants,
     hasSauce: variants.length > 0,
-    canAddRice: Boolean(apiMenu.variants_json?.can_add_rice ?? apiMenu.canAddRice),
-    isAvailable: apiMenu.is_available ?? apiMenu.isAvailable ?? true,
-    emoji: apiMenu.emoji || '🍗',
-    gradient: apiMenu.gradient || 'from-red-600 to-orange-500',
-    keywords: Array.isArray(apiMenu.keywords) ? apiMenu.keywords : []
+    canAddRice,
+    isAvailable: apiMenu.isAvailable ?? apiMenu.is_available ?? true,
+    emoji: apiMenu.emoji || uiMeta.emoji || '🍗',
+    gradient: apiMenu.gradient || uiMeta.gradient || 'from-red-600 to-orange-500',
+    keywords: Array.isArray(apiMenu.keywords)
+      ? apiMenu.keywords
+      : uiMeta.keywords || [
+          String(apiMenu.name || '').toLowerCase(),
+          String(apiMenu.category || '').toLowerCase()
+        ]
   };
 }
 
@@ -36,7 +80,7 @@ export function mapOrderToCreatePayload(checkoutPayload, cartItems) {
 
   return {
     customer_name: String(checkoutPayload.name || '').trim(),
-    whatsapp_number: isTakeAway ? String(checkoutPayload.whatsapp || '').trim() : null,
+    whatsapp_number: isTakeAway ? String(checkoutPayload.whatsapp || '').trim() : '',
     order_type: checkoutPayload.orderType,
     table_number:
       !isTakeAway && checkoutPayload.paymentMethod === 'CASH'
@@ -57,47 +101,63 @@ export function mapOrderToCreatePayload(checkoutPayload, cartItems) {
 }
 
 /**
- * Mengonversi payload Order dari Backend (snake_case) ke model Frontend (camelCase).
+ * Mengonversi payload Order dari Backend (Prisma camelCase atau SRS snake_case) ke model Frontend.
  */
 export function mapOrderFromApi(apiOrder) {
   if (!apiOrder) return null;
 
-  const rawQueue = String(apiOrder.queue_number || apiOrder.queueNumber || apiOrder.id || '');
+  const rawQueue = String(apiOrder.queueNumber || apiOrder.queue_number || apiOrder.id || '');
   const normalizedQueue = rawQueue.startsWith('#') ? rawQueue : `#${rawQueue}`;
+
+  const rawItems = apiOrder.orderItems || apiOrder.order_items || apiOrder.items || [];
+  const rawPrintJob = apiOrder.printJob || apiOrder.print_job || null;
+  const rawExtracted = apiOrder.extractedNoteJson || apiOrder.extracted_note_json || null;
+
+  const extractedTags = Array.isArray(rawExtracted?.tags)
+    ? rawExtracted.tags
+    : Array.isArray(rawExtracted?.extracted_tags)
+      ? rawExtracted.extracted_tags.map((tag) =>
+          typeof tag === 'string' ? { label: 'Catatan', value: tag } : tag
+        )
+      : Array.isArray(apiOrder.nlpTags)
+        ? apiOrder.nlpTags
+        : [];
 
   const mappedOrder = {
     id: apiOrder.id || rawQueue.replace(/^#/, ''),
     queueNumber: normalizedQueue,
-    customerName: apiOrder.customer_name || apiOrder.customerName || 'Pelanggan',
-    whatsapp: apiOrder.whatsapp_number || apiOrder.whatsapp || '',
-    orderType: apiOrder.order_type || apiOrder.orderType || 'TAKE_AWAY',
-    tableNumber: apiOrder.table_number ?? apiOrder.tableNumber ?? null,
-    paymentMethod: apiOrder.payment_method || apiOrder.paymentMethod || 'QRIS',
-    items: (apiOrder.items || apiOrder.order_items || []).map((item) => ({
-      name: item.menu_name_snapshot || item.name || 'Menu',
-      qty: Number(item.quantity ?? item.qty ?? 1),
-      sauce: item.selected_variant_json?.sauce ?? item.sauce ?? null,
-      addRice: Boolean(item.selected_variant_json?.add_rice ?? item.addRice),
-      subtotal: Number(item.subtotal || 0)
-    })),
-    totalPrice: Number(apiOrder.total_price ?? apiOrder.totalPrice ?? 0),
-    rawNote: apiOrder.raw_note ?? apiOrder.rawNote ?? '',
-    nlpTags: Array.isArray(apiOrder.extracted_note_json?.tags)
-      ? apiOrder.extracted_note_json.tags
-      : Array.isArray(apiOrder.nlpTags)
-        ? apiOrder.nlpTags
-        : [],
-    printStatus: apiOrder.print_job?.status || apiOrder.printStatus || 'PENDING',
+    customerName: apiOrder.customerName || apiOrder.customer_name || 'Pelanggan',
+    whatsapp: apiOrder.whatsappNumber || apiOrder.whatsapp_number || apiOrder.whatsapp || '',
+    orderType: apiOrder.orderType || apiOrder.order_type || 'TAKE_AWAY',
+    tableNumber: apiOrder.tableNumber ?? apiOrder.table_number ?? null,
+    paymentMethod: apiOrder.paymentMethod || apiOrder.payment_method || 'QRIS',
+    items: rawItems.map((item) => {
+      const variant = item.selectedVariantJson || item.selected_variant_json || null;
+      return {
+        name: item.menuNameSnapshot || item.menu_name_snapshot || item.name || 'Menu',
+        qty: Number(item.quantity ?? item.qty ?? 1),
+        sauce: variant?.sauce ?? item.sauce ?? null,
+        addRice: Boolean(variant?.add_rice ?? variant?.addRice ?? item.addRice),
+        subtotal: Number(item.subtotal || 0)
+      };
+    }),
+    totalPrice: Number(apiOrder.totalPrice ?? apiOrder.total_price ?? 0),
+    rawNote: apiOrder.rawNote ?? apiOrder.raw_note ?? '',
+    nlpTags: extractedTags,
+    printStatus: rawPrintJob?.status || apiOrder.printStatus || 'PENDING',
     orderStatus: apiOrder.status || apiOrder.orderStatus || 'PREPARING',
-    printDuration: apiOrder.print_duration ?? apiOrder.printDuration ?? null,
-    createdAt: apiOrder.created_at || apiOrder.createdAt || '',
-    queuedAt: apiOrder.print_job?.queued_at || apiOrder.queuedAt || null,
-    printedAt: apiOrder.print_job?.printed_at || apiOrder.printedAt || null,
-    completedAt: apiOrder.completed_at || apiOrder.completedAt || null,
-    errorMessage: apiOrder.print_job?.error_message ?? apiOrder.errorMessage ?? null,
-    retryCount: Number(apiOrder.print_job?.retry_count ?? apiOrder.retryCount ?? 0),
+    printDuration: apiOrder.printDuration ?? apiOrder.print_duration ?? null,
+    createdAt: apiOrder.createdAt || apiOrder.created_at || '',
+    queuedAt: rawPrintJob?.queuedAt || rawPrintJob?.queued_at || apiOrder.queuedAt || null,
+    printedAt: rawPrintJob?.printedAt || rawPrintJob?.printed_at || apiOrder.printedAt || null,
+    completedAt: apiOrder.completedAt || apiOrder.completed_at || null,
+    errorMessage:
+      rawPrintJob?.errorMessage ?? rawPrintJob?.error_message ?? apiOrder.errorMessage ?? null,
+    retryCount: Number(
+      rawPrintJob?.retryCount ?? rawPrintJob?.retry_count ?? apiOrder.retryCount ?? 0
+    ),
     isNew: Boolean(apiOrder.isNew),
-    isTimestampAnomaly: Boolean(apiOrder.is_timestamp_anomaly ?? apiOrder.isTimestampAnomaly)
+    isTimestampAnomaly: Boolean(apiOrder.isTimestampAnomaly ?? apiOrder.is_timestamp_anomaly)
   };
 
   mappedOrder.isTimestampAnomaly = detectTimestampAnomaly(mappedOrder);

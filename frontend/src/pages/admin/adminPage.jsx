@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
+  Download,
   Flame,
   LogOut,
   Package,
@@ -17,6 +18,7 @@ import { useOrderContext } from '../../context/orderContext';
 import { useOrderAlertSound } from '../../hooks/useOrderAlertSound';
 import { categoryOptions } from '../../utils/menuCatalog';
 import { formatRupiah } from '../../utils/formatUtils';
+import { saveReceiptAsImage } from '../../utils/receiptImageExporter';
 import PrintStatusBadge from '../../components/printStatusBadge';
 import ThermalReceipt from '../../components/thermalReceipt';
 
@@ -25,14 +27,25 @@ export default function AdminPage() {
   const { adminSession, logoutAdmin } = useAuthContext();
   const {
     orders,
+    ordersSource,
     catalogMenus,
+    catalogSource,
     printerHardware,
+    refreshAdminOrders,
     adminReprintOrder,
     toggleOrderComplete,
     toggleMenuAvailability,
     showToast
   } = useOrderContext();
   const { playOrderChime } = useOrderAlertSound();
+
+  useEffect(() => {
+    refreshAdminOrders();
+    const pollInterval = window.setInterval(() => {
+      refreshAdminOrders();
+    }, 5000);
+    return () => window.clearInterval(pollInterval);
+  }, [refreshAdminOrders]);
 
   const [activeSection, setActiveSection] = useState('orders'); // 'orders' | 'menus'
   const [activeFilter, setActiveFilter] = useState('ALL');
@@ -251,9 +264,29 @@ export default function AdminPage() {
         {/* Banner Judul + Switcher Bagian */}
         <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200/80 shadow-card flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2 mb-1">
+            <div className="flex items-center gap-2 flex-wrap mb-1">
               <span className="text-xs font-bold text-mercon">
                 Akses Pemilik &amp; Karyawan Warung
+              </span>
+              <span
+                className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
+                  catalogSource === 'api'
+                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                    : 'bg-amber-50 text-amber-800 border border-amber-200'
+                }`}
+              >
+                {catalogSource === 'api' ? 'Menu: Database Live' : 'Menu: Fallback'}
+              </span>
+              <span
+                className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
+                  ordersSource === 'api'
+                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                    : 'bg-amber-50 text-amber-800 border border-amber-200'
+                }`}
+              >
+                {ordersSource === 'api'
+                  ? 'Order: Database Live'
+                  : 'Order: Menunggu Endpoint /admin/orders'}
               </span>
             </div>
             <h2 className="text-xl sm:text-2xl font-extrabold text-charcoal">
@@ -674,7 +707,22 @@ export default function AdminPage() {
                 </div>
               </div>
 
-              <div className="bg-white px-5 py-3.5 border-t border-stone-200 flex items-center justify-end gap-2">
+              <div className="bg-white px-5 py-3.5 border-t border-stone-200 flex items-center justify-end gap-2 flex-wrap">
+                <button
+                  type="button"
+                  onClick={async () => {
+                    try {
+                      const fileName = await saveReceiptAsImage(modalOrder);
+                      showToast(`Struk disimpan sebagai gambar (${fileName}).`, 'success');
+                    } catch {
+                      showToast('Gagal menyimpan gambar struk.', 'error');
+                    }
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-charcoal border border-stone-300 text-xs font-bold hover:border-mercon hover:text-mercon transition cursor-pointer"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Simpan Gambar</span>
+                </button>
                 <button
                   type="button"
                   onClick={() => {
