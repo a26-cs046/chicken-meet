@@ -9,11 +9,13 @@ import { filterMenuItems } from '../src/utils/fuzzySearch.js';
 import { extractNlpNote } from '../src/utils/nlpExtractor.js';
 import { menuItems } from '../src/utils/menuCatalog.js';
 import {
+  extractMenuListFromResponse,
   mapMenuFromApi,
   mapOrderFromApi,
   mapOrderToCreatePayload
 } from '../src/services/apiMapper.js';
-import { buildEscPosReceiptText } from '../src/utils/escPosBuilder.js';
+import { buildEscPosReceipt, escPosCmd } from '../src/utils/escPosBuilder.js';
+import { escPosStringToBytes } from '../src/utils/rawBtBridge.js';
 
 const sampleCart = [
   {
@@ -169,6 +171,40 @@ test('AC-10: Deteksi anomali urutan timestamp', () => {
   assert.equal(detectTimestampAnomaly(anomalyPrinted), true);
 });
 
+test('API Mapper mendukung envelope respons backend aktual (data.listMenu & Prisma camelCase)', () => {
+  const backendResponse = {
+    status: 'success',
+    success: true,
+    message: 'Get menu successed',
+    data: {
+      listMenu: [
+        {
+          id: 'M13',
+          name: 'Spicy Chicken Wings (5 pcs)',
+          category: 'Spicy Chicken Wings',
+          price: 17000,
+          variantsJson: {
+            sauces: ['Saus', 'Sambal Mercon', 'Sambal Matah', 'Bumbu Woku'],
+            can_add_rice: true
+          },
+          isAvailable: true
+        }
+      ]
+    }
+  };
+
+  const extracted = extractMenuListFromResponse(backendResponse);
+  assert.equal(extracted.length, 1);
+
+  const mapped = mapMenuFromApi(extracted[0]);
+  assert.equal(mapped.id, 'M13');
+  assert.equal(mapped.hasSauce, true);
+  assert.equal(mapped.variants.length, 4);
+  assert.equal(mapped.canAddRice, true);
+  assert.equal(mapped.isAvailable, true);
+  assert.ok(mapped.emoji);
+});
+
 test('API Mapper mengonversi kontrak snake_case backend ke camelCase frontend dengan benar', () => {
   const mappedMenu = mapMenuFromApi({
     id: 'M12',
@@ -214,24 +250,50 @@ test('API Mapper mengonversi kontrak snake_case backend ke camelCase frontend de
   assert.equal(mappedOrder.isTimestampAnomaly, true);
 });
 
-test('ESC/POS 58mm menyertakan antrean, item, catatan NLP, dan total', () => {
-  const text = buildEscPosReceiptText({
+test('ESC/POS 58mm menghasilkan perintah biner dan layout struk sesuai standar 32 karakter', () => {
+  const payload = buildEscPosReceipt({
+    id: 'A005',
     queueNumber: '#A005',
     orderType: 'TAKE_AWAY',
     customerName: 'Raka',
     whatsapp: '081234567890',
-    createdAt: '19:55:00',
-    items: [{ name: 'Sayap Mercon (3 Sayap)', qty: 1, sauce: null, addRice: true, subtotal: 29000 }],
+    createdAtFormatted: '07/12/2026 19:55:00',
+    cashierName: 'Kiki',
+    items: [
+      {
+        name: 'Sayap Mercon (3 Sayap)',
+        qty: 1,
+        sauce: 'Sambal Mercon',
+        addRice: true,
+        subtotal: 29000
+      }
+    ],
     nlpTags: [{ label: 'Ayam', value: 'Dipisah' }],
     rawNote: 'ayamnya dipisah',
     totalPrice: 29000,
-    paymentMethod: 'QRIS',
-    printStatus: 'PRINTED',
-    printDuration: 2.3
+    paymentMethod: 'QRIS'
   });
-  assert.match(text, /#A005/);
-  assert.match(text, /Sayap Mercon \(3 Sayap\)/);
-  assert.match(text, /\+ NASI/);
-  assert.match(text, /AYAM: DIPISAH/);
-  assert.match(text, /Rp29\.000/);
+
+  assert.ok(payload.startsWith(escPosCmd.init));
+  assert.ok(payload.endsWith(escPosCmd.feedAndCut));
+  assert.match(payload, /WARUNG MERCON\n& CHICKEN MEET/);
+  assert.match(payload, /ANTREAN #A005/);
+  assert.match(payload, /\*\* TAKE AWAY \*\*/);
+  assert.match(payload, /Kasir : Kiki/);
+  assert.match(payload, /PESANAN:/);
+  assert.match(payload, /\+ Saus : Sambal Mercon/);
+  assert.match(payload, /\+ \[\+\] NASI/);
+  assert.match(payload, /\*\*\* CATATAN KHUSUS \*\*\*/);
+  assert.doesNotMatch(payload, /\(NLP\)/);
+  assert.match(payload, /- Ayam: Dipisah/);
+  assert.match(payload, /Rp 29\.000/);
+  assert.match(payload, /Bayar : QRIS - CEK BUKTI/);
+  assert.match(payload, /Terima kasih telah memesan!/);
+
+  const bytes = escPosStringToBytes(payload);
+  assert.ok(bytes instanceof Uint8Array);
+  assert.equal(bytes[0], 0x1b); // ESC
+  assert.equal(bytes[1], 0x40); // '@' (INIT)
+  assert.equal(bytes[bytes.length - 4], 0x1d); // GS
+  assert.equal(bytes[bytes.length - 3], 0x56); // 'V' (CUT)
 });

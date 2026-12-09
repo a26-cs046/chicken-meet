@@ -1,4 +1,5 @@
-import { riceAddonPrice } from '../../utils/menuCatalog';
+import { Trash2 } from 'lucide-react';
+import { riceAddonPrice, sauceOptions } from '../../utils/menuCatalog';
 import { formatRupiah } from '../../utils/formatUtils';
 
 export default function CartScreen({
@@ -8,7 +9,9 @@ export default function CartScreen({
   onBackToCatalog,
   onProceedToCheckout,
   onUpdateQty,
+  onUpdateItemOptions,
   onRemoveItem,
+  onClearCart,
   onQuickAddRecommendation
 }) {
   const { totalQty, totalPrice, hasSpicyOrChicken } = cartStats;
@@ -86,13 +89,27 @@ export default function CartScreen({
               <p className="text-xs text-stone-500">{totalQty} item dipilih</p>
             </div>
           </div>
-          <button
-            type="button"
-            onClick={onBackToCatalog}
-            className="text-xs sm:text-sm font-extrabold text-mercon hover:underline cursor-pointer"
-          >
-            + Tambah Menu
-          </button>
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={onBackToCatalog}
+              className="text-xs sm:text-sm font-extrabold text-mercon hover:underline cursor-pointer px-2 py-1.5"
+            >
+              + Tambah Menu
+            </button>
+            {onClearCart && (
+              <button
+                type="button"
+                onClick={onClearCart}
+                title="Kosongkan Keranjang"
+                aria-label="Kosongkan Keranjang"
+                className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-red-50 text-mercon border border-red-200 hover:bg-mercon hover:text-white text-xs font-extrabold transition cursor-pointer"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Kosongkan</span>
+              </button>
+            )}
+          </div>
         </div>
       </div>
 
@@ -101,6 +118,10 @@ export default function CartScreen({
         {/* Kiri: Daftar Item Keranjang */}
         <div className="lg:col-span-7 space-y-3">
           {cart.map((item) => {
+            const menuDef = catalogMenus.find((menu) => menu.id === item.menuId);
+            const availableSauces = menuDef?.variants?.length ? menuDef.variants : sauceOptions;
+            const canSelectSauce = Boolean(menuDef?.hasSauce || item.sauce);
+            const canToggleRice = Boolean(menuDef?.canAddRice || item.addRice);
             const unitPrice = item.basePrice + (item.addRice ? riceAddonPrice : 0);
             const subtotal = unitPrice * item.qty;
 
@@ -114,7 +135,7 @@ export default function CartScreen({
                     <h4 className="text-sm sm:text-base font-extrabold text-charcoal">
                       {item.name}
                     </h4>
-                    <div className="flex flex-wrap gap-1.5 mt-1.5">
+                    <div className="flex flex-wrap gap-1.5 mt-1">
                       {item.sauce && (
                         <span className="px-2 py-0.5 rounded-md bg-red-50 text-mercon text-[11px] font-bold border border-red-200/60">
                           Saus: {item.sauce}
@@ -130,12 +151,77 @@ export default function CartScreen({
                   <button
                     type="button"
                     onClick={() => onRemoveItem(item.uid)}
-                    title="Hapus"
+                    title="Hapus item"
+                    aria-label={`Hapus ${item.name}`}
                     className="text-stone-400 hover:text-mercon text-xs font-bold p-1 cursor-pointer"
                   >
                     ✕
                   </button>
                 </div>
+
+                {/* Kustomisasi Varian Saus & Tambahan Nasi langsung di Keranjang */}
+                {(canSelectSauce || canToggleRice) && onUpdateItemOptions && (
+                  <div className="mt-3 pt-3 border-t border-stone-100 space-y-2.5">
+                    {canSelectSauce && (
+                      <div>
+                        <div className="text-[10px] font-extrabold uppercase tracking-wide text-stone-400 mb-1.5">
+                          Varian Saus / Bumbu
+                        </div>
+                        <div className="flex flex-wrap gap-1.5">
+                          {availableSauces.map((sauce) => {
+                            const isSelected = item.sauce === sauce;
+                            return (
+                              <button
+                                key={sauce}
+                                type="button"
+                                onClick={() => onUpdateItemOptions(item.uid, { sauce })}
+                                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition cursor-pointer ${
+                                  isSelected
+                                    ? 'bg-red-50 border-mercon text-mercon'
+                                    : 'bg-white border-stone-200 text-stone-600 hover:border-stone-300'
+                                }`}
+                              >
+                                {sauce}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+
+                    {canToggleRice && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onUpdateItemOptions(item.uid, { addRice: !item.addRice })
+                        }
+                        className={`w-full flex items-center justify-between px-3 py-2 rounded-xl border text-left transition cursor-pointer ${
+                          item.addRice
+                            ? 'bg-amber-50 border-ambercrispy text-charcoal'
+                            : 'bg-stone-50/70 border-stone-200 text-stone-600 hover:border-stone-300'
+                        }`}
+                      >
+                        <div className="flex items-center gap-2 text-xs font-extrabold">
+                          <span>+ Tambah Nasi</span>
+                          <span className="font-mono text-[11px] text-flame">
+                            +{formatRupiah(riceAddonPrice)}
+                          </span>
+                        </div>
+                        <div
+                          className={`w-9 h-5 rounded-full p-0.5 transition flex items-center shrink-0 ${
+                            item.addRice ? 'bg-mercon' : 'bg-stone-300'
+                          }`}
+                        >
+                          <div
+                            className={`w-4 h-4 rounded-full bg-white shadow transform transition ${
+                              item.addRice ? 'translate-x-4' : 'translate-x-0'
+                            }`}
+                          />
+                        </div>
+                      </button>
+                    )}
+                  </div>
+                )}
 
                 <div className="flex items-center justify-between mt-3.5 pt-3 border-t border-stone-100">
                   <span className="font-mono text-sm sm:text-base font-extrabold text-charcoal">

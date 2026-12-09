@@ -1,19 +1,30 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowLeft, CheckCircle2, ChefHat, ClipboardList, Search } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useOrderContext } from '../../context/orderContext';
 import { formatRupiah } from '../../utils/formatUtils';
-import { normalizeQueueCode } from '../../services/orderTrackingService';
+import { normalizeQueueCode, trackOrderStatus } from '../../services/orderTrackingService';
 
 export default function MyOrdersPage() {
   const navigate = useNavigate();
-  const { customerOrders, findOrderByCode, rememberCustomerOrder, showToast } = useOrderContext();
+  const {
+    orders,
+    ordersSource,
+    customerOrders,
+    refreshCustomerOrders,
+    rememberCustomerOrder,
+    showToast
+  } = useOrderContext();
   const [queueInput, setQueueInput] = useState('');
+
+  useEffect(() => {
+    refreshCustomerOrders();
+  }, [refreshCustomerOrders]);
 
   const activeOrders = customerOrders.filter((order) => order.orderStatus !== 'COMPLETED');
   const completedOrders = customerOrders.filter((order) => order.orderStatus === 'COMPLETED');
 
-  const handleTrackByQueue = (event) => {
+  const handleTrackByQueue = async (event) => {
     event.preventDefault();
     const cleaned = normalizeQueueCode(queueInput);
     if (!cleaned) {
@@ -21,14 +32,14 @@ export default function MyOrdersPage() {
       return;
     }
 
-    const foundOrder = findOrderByCode(cleaned);
-    if (!foundOrder) {
+    const result = await trackOrderStatus(cleaned, orders);
+    if (!result.order) {
       showToast(`Pesanan dengan nomor antrean #${cleaned} tidak ditemukan.`, 'error');
       return;
     }
 
-    rememberCustomerOrder(foundOrder.id);
-    navigate(`/order/${foundOrder.id}`);
+    rememberCustomerOrder(result.order.id);
+    navigate(`/order/${result.order.id}`);
   };
 
   return (
@@ -222,12 +233,14 @@ export default function MyOrdersPage() {
           </div>
         )}
 
-        {/* Info Placeholder Backend */}
+        {/* Info Status Sinkronisasi Database */}
         <div className="p-3.5 rounded-xl bg-stone-100/80 border border-stone-200 text-[11px] text-stone-600 leading-relaxed">
-          <strong className="text-charcoal">Mode Placeholder Lokal:</strong> Status pesanan saat ini
-          tersimpan di browser (<code className="font-mono">localStorage</code>) dan sinkron antar
-          tab dengan <code className="font-mono">/admin</code>. Saat backend aktif, pelacakan akan
-          otomatis membaca <code className="font-mono">GET /api/v1/orders/:id</code>.
+          <strong className="text-charcoal">
+            {ordersSource === 'api' ? 'Terhubung ke Database:' : 'Menunggu Endpoint Order Backend:'}
+          </strong>{' '}
+          {ordersSource === 'api'
+            ? 'Status pesanan diperbarui langsung dari database melalui GET /api/v1/orders/:id.'
+            : 'Frontend sudah memanggil GET /api/v1/orders/:id secara otomatis dan akan membaca data database penuh segera setelah endpoint pesanan tersedia di backend.'}
         </div>
       </main>
     </div>

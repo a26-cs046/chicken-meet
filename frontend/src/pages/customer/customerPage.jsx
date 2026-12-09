@@ -1,7 +1,8 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ShieldCheck } from 'lucide-react';
 import { useOrderContext } from '../../context/orderContext';
+import { searchCatalogMenus } from '../../services/menuService';
 import { filterMenuItems } from '../../utils/fuzzySearch';
 import { formatRupiah } from '../../utils/formatUtils';
 import VariantBottomSheet from '../../components/variantBottomSheet';
@@ -15,11 +16,14 @@ export default function CustomerPage() {
     cart,
     cartStats,
     catalogMenus,
+    isCatalogLoading,
     activeCustomerOrderCount,
     addCartItem,
     quickAddRecommendation,
     updateCartQty,
+    updateCartItemOptions,
     removeCartItem,
+    clearCart,
     submitCustomerOrder,
     showToast
   } = useOrderContext();
@@ -27,12 +31,34 @@ export default function CustomerPage() {
   const [activeScreen, setActiveScreen] = useState('catalog');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('Semua');
+  const [filteredItems, setFilteredItems] = useState([]);
+  const [isSearching, setIsSearching] = useState(false);
   const [activeVariantItem, setActiveVariantItem] = useState(null);
 
-  const filteredItems = useMemo(
-    () => filterMenuItems(catalogMenus, searchQuery, selectedCategory),
-    [catalogMenus, searchQuery, selectedCategory]
-  );
+  useEffect(() => {
+    const cleanQuery = searchQuery.trim();
+    if (!cleanQuery) {
+      setFilteredItems(filterMenuItems(catalogMenus, '', selectedCategory));
+      setIsSearching(false);
+      return undefined;
+    }
+
+    let isCancelled = false;
+    setIsSearching(true);
+
+    const timer = window.setTimeout(async () => {
+      const result = await searchCatalogMenus(cleanQuery, selectedCategory, catalogMenus);
+      if (!isCancelled) {
+        setFilteredItems(result.items);
+        setIsSearching(false);
+      }
+    }, 250);
+
+    return () => {
+      isCancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [catalogMenus, searchQuery, selectedCategory]);
 
   const navigateScreen = (screenName) => {
     setActiveScreen(screenName);
@@ -44,14 +70,30 @@ export default function CustomerPage() {
     setSelectedCategory('Semua');
   };
 
+  const handleQuickAddMenu = (menuItem) => {
+    addCartItem(menuItem, {
+      sauce: menuItem.hasSauce ? menuItem.variants?.[0] || 'Saus' : null,
+      addRice: false,
+      qty: 1
+    });
+  };
+
   const handleConfirmAddVariant = (menuItem, options) => {
     addCartItem(menuItem, options);
     setActiveVariantItem(null);
   };
 
-  const handleCheckoutSubmit = (payload) => {
-    const createdOrder = submitCustomerOrder(payload);
-    navigate(`/order/${createdOrder.id}`);
+  const handleOrderNow = (menuItem, options) => {
+    addCartItem(menuItem, options);
+    setActiveVariantItem(null);
+    navigateScreen('checkout');
+  };
+
+  const handleCheckoutSubmit = async (payload) => {
+    const createdOrder = await submitCustomerOrder(payload);
+    if (createdOrder?.id) {
+      navigate(`/order/${createdOrder.id}`);
+    }
   };
 
   return (
@@ -66,10 +108,12 @@ export default function CustomerPage() {
             onSelectCategory={setSelectedCategory}
             onClearFilter={handleClearFilter}
             filteredItems={filteredItems}
+            isLoading={isCatalogLoading || isSearching}
             totalQty={cartStats.totalQty}
             activeOrderCount={activeCustomerOrderCount}
             onOpenCart={() => navigateScreen('cart')}
             onSelectMenu={(item) => setActiveVariantItem(item)}
+            onQuickAddMenu={handleQuickAddMenu}
           />
         )}
 
@@ -81,7 +125,9 @@ export default function CustomerPage() {
             onBackToCatalog={() => navigateScreen('catalog')}
             onProceedToCheckout={() => navigateScreen('checkout')}
             onUpdateQty={updateCartQty}
+            onUpdateItemOptions={updateCartItemOptions}
             onRemoveItem={removeCartItem}
+            onClearCart={clearCart}
             onQuickAddRecommendation={quickAddRecommendation}
           />
         )}
@@ -89,7 +135,10 @@ export default function CustomerPage() {
         {activeScreen === 'checkout' && (
           <CheckoutScreen
             cart={cart}
+            catalogMenus={catalogMenus}
             totalPrice={cartStats.totalPrice}
+            hasSpicyOrChicken={cartStats.hasSpicyOrChicken}
+            onQuickAddRecommendation={quickAddRecommendation}
             onBackToCart={() => navigateScreen('cart')}
             onBackToCatalog={() => navigateScreen('catalog')}
             onSubmitSuccess={handleCheckoutSubmit}
@@ -118,30 +167,41 @@ export default function CustomerPage() {
       {/* Floating Bottom Cart Bar */}
       {activeScreen === 'catalog' && cartStats.totalQty > 0 && (
         <div className="fixed bottom-4 left-0 right-0 z-20 px-4 pointer-events-none">
-          <div className="max-w-lg mx-auto pointer-events-auto">
+          <div className="max-w-lg mx-auto pointer-events-auto bg-charcoal text-white rounded-2xl p-2 pl-4 shadow-xl shadow-charcoal/30 flex items-center justify-between gap-2 animateFade">
             <button
               type="button"
               onClick={() => navigateScreen('cart')}
-              className="w-full bg-charcoal text-white rounded-2xl px-4 sm:px-5 py-3.5 shadow-xl shadow-charcoal/30 flex items-center justify-between hover:bg-stone-800 transition animateFade cursor-pointer"
+              className="flex items-center gap-3 text-left flex-1 min-w-0 py-1.5 cursor-pointer"
             >
-              <div className="flex items-center gap-3">
-                <span className="w-8 h-8 rounded-lg bg-mercon font-mono text-xs font-extrabold flex items-center justify-center">
-                  {cartStats.totalQty}
-                </span>
-                <div className="text-left">
-                  <div className="text-[10px] text-stone-400 font-semibold leading-none">
-                    Total Keranjang
-                  </div>
-                  <div className="font-mono text-sm sm:text-base font-extrabold text-white mt-0.5">
-                    {formatRupiah(cartStats.totalPrice)}
-                  </div>
+              <span className="w-8 h-8 rounded-lg bg-mercon font-mono text-xs font-extrabold flex items-center justify-center shrink-0">
+                {cartStats.totalQty}
+              </span>
+              <div className="min-w-0">
+                <div className="text-[10px] text-stone-400 font-semibold leading-none">
+                  Keranjang ({cartStats.totalQty} item)
+                </div>
+                <div className="font-mono text-sm sm:text-base font-extrabold text-white mt-0.5 truncate">
+                  {formatRupiah(cartStats.totalPrice)}
                 </div>
               </div>
-              <div className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-ambercrispy">
-                <span>Lihat Keranjang</span>
-                <span>→</span>
-              </div>
             </button>
+
+            <div className="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => navigateScreen('cart')}
+                className="px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-stone-200 transition cursor-pointer"
+              >
+                Keranjang
+              </button>
+              <button
+                type="button"
+                onClick={() => navigateScreen('checkout')}
+                className="px-3.5 py-2.5 rounded-xl bg-mercon hover:bg-red-700 text-xs sm:text-sm font-extrabold text-white shadow-sm transition cursor-pointer"
+              >
+                Checkout →
+              </button>
+            </div>
           </div>
         </div>
       )}
@@ -151,6 +211,7 @@ export default function CustomerPage() {
         item={activeVariantItem}
         onClose={() => setActiveVariantItem(null)}
         onConfirmAdd={handleConfirmAddVariant}
+        onOrderNow={handleOrderNow}
       />
     </div>
   );

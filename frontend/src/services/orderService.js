@@ -2,11 +2,17 @@ import {
   createOrder,
   fetchAdminOrders,
   triggerReprint,
+  updateMenuAvailabilityApi,
   updateOrderStatus
 } from './apiClient';
-import { mapOrderFromApi, mapOrderToCreatePayload } from './apiMapper';
+import {
+  extractOrderFromResponse,
+  extractOrderListFromResponse,
+  mapOrderFromApi,
+  mapOrderToCreatePayload
+} from './apiMapper';
 
-const useBackendApi = import.meta.env.VITE_USE_BACKEND_API === 'true';
+const useBackendApi = import.meta.env.VITE_USE_BACKEND_API !== 'false';
 
 export async function createOrderWithAdapter(checkoutPayload, cartItems, idempotencyKey) {
   const apiPayload = mapOrderToCreatePayload(checkoutPayload, cartItems);
@@ -14,49 +20,77 @@ export async function createOrderWithAdapter(checkoutPayload, cartItems, idempot
   if (useBackendApi) {
     try {
       const response = await createOrder(apiPayload, idempotencyKey);
-      const rawOrder = response?.data || response;
+      const rawOrder = extractOrderFromResponse(response);
       const mapped = mapOrderFromApi(rawOrder);
       if (mapped) {
-        return { order: mapped, source: 'api', payload: apiPayload };
+        return { order: mapped, source: 'api', payload: apiPayload, endpointMissing: false };
       }
-    } catch {
-      // Fallback ke penyimpanan lokal bila backend belum aktif
+    } catch (error) {
+      const status = error?.response?.status;
+      return {
+        order: null,
+        source: 'fallback',
+        payload: apiPayload,
+        endpointMissing: status === 404 || status === 501 || !status,
+        errorMessage: error?.response?.data?.message || error?.message || null
+      };
     }
   }
 
-  return { order: null, source: 'local-placeholder', payload: apiPayload };
+  return { order: null, source: 'fallback', payload: apiPayload, endpointMissing: false };
 }
 
-export async function fetchAdminOrdersWithAdapter(localOrders = []) {
+export async function fetchAdminOrdersWithAdapter() {
   if (useBackendApi) {
     try {
       const response = await fetchAdminOrders();
-      const rawList = Array.isArray(response?.data) ? response.data : response;
+      const rawList = extractOrderListFromResponse(response);
       if (Array.isArray(rawList)) {
         return {
           orders: rawList.map(mapOrderFromApi).filter(Boolean),
-          source: 'api'
+          source: 'api',
+          endpointMissing: false
         };
       }
-    } catch {
-      // Fallback ke data lokal
+    } catch (error) {
+      const status = error?.response?.status;
+      return {
+        orders: null,
+        source: 'fallback',
+        endpointMissing: status === 404 || status === 501 || !status,
+        errorMessage: error?.response?.data?.message || error?.message || null
+      };
     }
   }
 
-  return { orders: localOrders, source: 'local-placeholder' };
+  return { orders: null, source: 'fallback', endpointMissing: false };
 }
 
 export async function updateOrderStatusWithAdapter(orderId, nextStatus) {
   if (useBackendApi) {
     try {
-      await updateOrderStatus(orderId, nextStatus);
-      return { ok: true, source: 'api' };
+      const response = await updateOrderStatus(orderId, nextStatus);
+      const rawOrder = extractOrderFromResponse(response);
+      return { ok: true, order: mapOrderFromApi(rawOrder), source: 'api' };
     } catch {
-      // Fallback ke state lokal
+      return { ok: false, order: null, source: 'fallback' };
     }
   }
 
-  return { ok: true, source: 'local-placeholder' };
+  return { ok: false, order: null, source: 'fallback' };
+}
+
+export async function updateMenuAvailabilityWithAdapter(menuId, isAvailable) {
+  if (useBackendApi) {
+    try {
+      await updateMenuAvailabilityApi(menuId, isAvailable);
+      return { ok: true, source: 'api' };
+    } catch {
+      return { ok: false, source: 'fallback' };
+    }
+  }
+
+  return { ok: false, source: 'fallback' };
 }
 
 export async function triggerReprintWithAdapter(printJobId) {
@@ -65,9 +99,9 @@ export async function triggerReprintWithAdapter(printJobId) {
       await triggerReprint(printJobId);
       return { ok: true, source: 'api' };
     } catch {
-      // Fallback ke dispatcher lokal
+      return { ok: false, source: 'fallback' };
     }
   }
 
-  return { ok: true, source: 'local-placeholder' };
+  return { ok: false, source: 'fallback' };
 }
