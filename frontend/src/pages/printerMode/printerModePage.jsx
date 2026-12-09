@@ -1,10 +1,22 @@
-import { useMemo } from 'react';
-import { Download, LayoutDashboard, LogOut, Printer, RefreshCw, Smartphone } from 'lucide-react';
+import { useCallback, useMemo, useState } from 'react';
+import {
+  Activity,
+  Download,
+  LayoutDashboard,
+  LogOut,
+  PlugZap,
+  Printer,
+  RefreshCw,
+  Smartphone,
+  Sun
+} from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuthContext } from '../../context/authContext';
 import { useOrderContext } from '../../context/orderContext';
-import { formatRupiah } from '../../utils/formatUtils';
-import { buildEscPosReceipt, buildRawBtIntentUrl } from '../../utils/escPosBuilder';
+import { useAutoPrintPoller } from '../../hooks/useAutoPrintPoller';
+import { useScreenWakeLock } from '../../hooks/useScreenWakeLock';
+import { formatDurationLabel, formatRupiah, formatTimeNow } from '../../utils/formatUtils';
+import { defaultRawBtWsUrl, sendReceiptToRawBt, testRawBtWebSocket } from '../../utils/rawBtBridge';
 import { saveReceiptAsImage } from '../../utils/receiptImageExporter';
 import PrintStatusBadge from '../../components/printStatusBadge';
 import ThermalReceipt from '../../components/thermalReceipt';
@@ -30,6 +42,24 @@ const hardwareModes = [
   }
 ];
 
+const transportModes = [
+  {
+    id: 'websocket',
+    label: 'RawBT WebSocket',
+    desc: 'Zero-Touch otomatis via ws://127.0.0.1:40213 tanpa pindah tab'
+  },
+  {
+    id: 'intent',
+    label: 'RawBT Intent',
+    desc: 'Langsung buka skema rawbt:base64 di aplikasi RawBT Android'
+  },
+  {
+    id: 'simulation',
+    label: 'Simulasi UI',
+    desc: 'Uji antrean di laptop tanpa printer fisik terhubung'
+  }
+];
+
 export default function PrinterModePage() {
   const navigate = useNavigate();
   const { printerSession, logoutPrinter } = useAuthContext();
@@ -41,10 +71,36 @@ export default function PrinterModePage() {
     setSelectedReceiptId,
     setPrinterHardwareState,
     flushPendingPrintQueue,
-    createQuickPrinterTestOrder,
+    upsertSyncedOrder,
     triggerReceiptFeedAnimation,
     showToast
   } = useOrderContext();
+
+  const [isAutoPrintEnabled, setIsAutoPrintEnabled] = useState(true);
+  const [keepScreenAwake, setKeepScreenAwake] = useState(true);
+  const [transportMode, setTransportMode] = useState('intent');
+  const [wsUrl, setWsUrl] = useState(defaultRawBtWsUrl);
+  const [wsStatus, setWsStatus] = useState('untested'); // 'untested' | 'checking' | 'connected' | 'disconnected'
+  const [isSendingDirect, setIsSendingDirect] = useState(false);
+
+  const { isSupported: isWakeLockSupported, isWakeLockActive } =
+    useScreenWakeLock(keepScreenAwake);
+
+  const handleJobPrinted = useCallback(() => {
+    triggerReceiptFeedAnimation(false);
+  }, [triggerReceiptFeedAnimation]);
+
+  const { isPollingNow, pollCount, lastPollAt, pollerSource, lastError, triggerManualPoll } =
+    useAutoPrintPoller({
+      enabled: isAutoPrintEnabled,
+      printerHardware,
+      transportMode,
+      wsUrl,
+      pollIntervalMs: 3000,
+      onOrderSynced: upsertSyncedOrder,
+      onJobPrinted: handleJobPrinted,
+      onToast: showToast
+    });
 
   const pendingJobs = useMemo(
     () =>
@@ -62,15 +118,113 @@ export default function PrinterModePage() {
     triggerReceiptFeedAnimation(false);
   };
 
-  const handleOpenRawBt = () => {
-    if (!selectedOrder) return;
-    const escPosPayload = buildEscPosReceipt(selectedOrder);
-    const rawBtUrl = buildRawBtIntentUrl(escPosPayload);
-    showToast(
-      `Payload ESC/POS 58mm untuk ${selectedOrder.queueNumber} siap dikirim ke RawBT.`,
-      'info'
-    );
-    window.location.href = rawBtUrl;
+  const handleTestWebSocket = async () => {
+    setWsStatus('checking');
+    const result = await testRawBtWebSocket(wsUrl);
+    if (result.connected) {
+      setWsStatus('connected');
+      setTransportMode('websocket');
+      showToast(`RawBT WebSocket terhubung (${wsUrl})! Mode Zero-Touch aktif.`, 'success');
+    } else {
+      setWsStatus('disconnected');
+      showToast(result.error, 'warning');
+    }
+  };
+
+  const handlePrintOrderNow = async (targetOrder, modeOverride = null) => {
+    if (!targetOrder) return;
+    const activeTransport = modeOverride || transportMode;
+    setIsSendingDirect(true);
+
+    try {
+      upsertSyncedOrder({ ...targetOrder, printStatus: 'PRINTING', errorMessage: null });
+
+      if (printerHardware === 'OFFLINE') {
+        const errMsg = 'Printer Bluetooth mati / koneksi RawBT terputus';
+        upsertSyncedOrder({ ...targetOrder, printStatus: 'PENDING', errorMessage: errMsg });
+        showToast(`⚠️ ${targetOrder.queueNumber} masuk antrean PENDING (${errMsg}).`, 'warning');
+        return;
+      }
+
+      if (printerHardware === 'PAPER_OUT') {
+        const errMsg = 'Tutup kertas thermal 58mm terbuka / kertas habis';
+        upsertSyncedOrder({ ...targetOrder, printStatus: 'ERROR', errorMessage: errMsg });
+        showToast(`⚠️ ${targetOrder.queueNumber} ERROR (${errMsg}).`, 'error');
+        return;
+      }
+
+      const result = await sendReceiptToRawBt(targetOrder, {
+        transportMode: activeTransport,
+        wsUrl
+      });
+
+      upsertSyncedOrder({
+        ...targetOrder,
+        printStatus: 'PRINTED',
+        printDuration: result.durationSec,
+        printedAt: formatTimeNow(),
+        errorMessage: null
+      });
+      triggerReceiptFeedAnimation(false);
+      showToast(
+        `🖨️ Struk ${targetOrder.queueNumber} dikirim ke RawBT (${activeTransport}, ${formatDurationLabel(result.durationSec)} dtk).`,
+        'success'
+      );
+    } catch (error) {
+      const errMsg = error?.message || 'Gagal mengirim perintah ESC/POS ke RawBT.';
+      upsertSyncedOrder({ ...targetOrder, printStatus: 'ERROR', errorMessage: errMsg });
+      showToast(`⚠️ ${errMsg}`, 'error');
+    } finally {
+      setIsSendingDirect(false);
+    }
+  };
+
+  const handleCreateAndAutoPrintTest = async () => {
+    const testId = `T${String(Date.now()).slice(-3)}`;
+    const testOrder = {
+      id: testId,
+      queueNumber: `#${testId}`,
+      customerName: 'Tes Auto-Print',
+      whatsapp: '081234567890',
+      orderType: 'TAKE_AWAY',
+      tableNumber: null,
+      paymentMethod: 'QRIS',
+      cashierName: 'Kiki',
+      items: [
+        {
+          name: 'Sayap Mercon (3 Sayap)',
+          qty: 1,
+          sauce: null,
+          addRice: true,
+          subtotal: 29000
+        },
+        {
+          name: 'Teh Pucuk',
+          qty: 1,
+          sauce: null,
+          addRice: false,
+          subtotal: 5000
+        }
+      ],
+      totalPrice: 34000,
+      rawNote: 'ayamnya dipisah, tanpa daun jeruk',
+      nlpTags: [
+        { label: 'Ayam', value: 'Dipisah' },
+        { label: 'Tanpa', value: 'Daun Jeruk' }
+      ],
+      printStatus: 'PENDING',
+      orderStatus: 'PREPARING',
+      printDuration: null,
+      createdAt: formatTimeNow(),
+      printedAt: null,
+      completedAt: null,
+      errorMessage: null,
+      retryCount: 0,
+      isNew: true
+    };
+
+    upsertSyncedOrder(testOrder);
+    await handlePrintOrderNow(testOrder);
   };
 
   const handleSaveReceiptImage = async () => {
@@ -106,7 +260,7 @@ export default function PrinterModePage() {
                 </span>
               </div>
               <p className="text-[11px] text-stone-400 truncate">
-                Konsol Auto-Printing Thermal 58 mm
+                Konsol Zero-Touch Auto-Printing Thermal 58 mm
               </p>
             </div>
           </div>
@@ -137,9 +291,9 @@ export default function PrinterModePage() {
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6 animateFade">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-          {/* KOLOM KIRI: Konsol RawBT & Antrean Cetak */}
+          {/* KOLOM KIRI: Konsol Auto-Print, Jembatan RawBT & Antrean Cetak */}
           <div className="lg:col-span-7 space-y-5">
-            {/* Status Header Card */}
+            {/* 1. Status Header Card */}
             <div className="bg-charcoal text-white rounded-2xl p-5 sm:p-6 shadow-card relative overflow-hidden">
               <div className="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-mercon/20 blur-2xl pointer-events-none" />
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 relative z-10">
@@ -156,10 +310,15 @@ export default function PrinterModePage() {
                 </div>
 
                 <div>
-                  {printerHardware === 'NORMAL' ? (
+                  {printerHardware === 'NORMAL' && isAutoPrintEnabled ? (
                     <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs font-extrabold">
                       <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                       ONLINE • AUTO-PRINT AKTIF
+                    </span>
+                  ) : !isAutoPrintEnabled ? (
+                    <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-stone-500/20 text-stone-300 border border-stone-400/30 text-xs font-extrabold">
+                      <span className="w-2 h-2 rounded-full bg-stone-400" />
+                      PAUSED • AUTO-PRINT MATI
                     </span>
                   ) : printerHardware === 'OFFLINE' ? (
                     <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-500/20 text-red-300 border border-red-400/40 text-xs font-extrabold">
@@ -175,47 +334,169 @@ export default function PrinterModePage() {
                 </div>
               </div>
 
-              <div className="mt-4 pt-4 border-t border-white/10 grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
+              <div className="mt-4 pt-4 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                 <div className="bg-white/5 rounded-xl p-3 border border-white/10">
                   <div className="text-stone-400 text-[10px] uppercase font-bold">
-                    Bluetooth Printer
+                    Auto-Polling (3s)
                   </div>
-                  <div
-                    className={`font-mono font-bold mt-1 ${
-                      printerHardware === 'NORMAL'
-                        ? 'text-emerald-400'
-                        : printerHardware === 'OFFLINE'
-                          ? 'text-red-400'
-                          : 'text-amber-400'
-                    }`}
+                  <div className="font-mono font-bold mt-1 text-emerald-400 flex items-center gap-1.5">
+                    <Activity className={`w-3.5 h-3.5 ${isPollingNow ? 'animate-pulse' : ''}`} />
+                    <span>
+                      {pollerSource === 'api'
+                        ? `API Live (#${pollCount})`
+                        : `Menunggu API (#${pollCount})`}
+                    </span>
+                  </div>
+                  <div className="text-[10px] text-stone-400 font-mono mt-0.5">
+                    Terakhir: {lastPollAt || '-'}
+                  </div>
+                </div>
+
+                <div className="bg-white/5 rounded-xl p-3 border border-white/10">
+                  <div className="text-stone-400 text-[10px] uppercase font-bold">
+                    Jalur Kirim RawBT
+                  </div>
+                  <div className="font-mono font-bold mt-1 text-stone-100 uppercase">
+                    {transportMode}
+                  </div>
+                  <div className="text-[10px] text-stone-400 truncate mt-0.5">
+                    {transportMode === 'websocket'
+                      ? wsUrl
+                      : transportMode === 'intent'
+                        ? 'rawbt:base64,...'
+                        : 'Mode simulasi UI'}
+                  </div>
+                </div>
+
+                <div className="bg-white/5 rounded-xl p-3 border border-white/10">
+                  <div className="text-stone-400 text-[10px] uppercase font-bold">
+                    Layar HP (Wake Lock)
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setKeepScreenAwake((prev) => !prev)}
+                    className="mt-1 inline-flex items-center gap-1.5 font-mono font-bold text-ambercrispy hover:underline cursor-pointer"
                   >
-                    {printerHardware === 'NORMAL'
-                      ? 'RPP02N-58mm (Terhubung)'
-                      : printerHardware === 'OFFLINE'
-                        ? 'Disconnected (Menunggu...)'
-                        : 'Cover Open / Paper Out'}
-                  </div>
-                </div>
-
-                <div className="bg-white/5 rounded-xl p-3 border border-white/10">
-                  <div className="text-stone-400 text-[10px] uppercase font-bold">
-                    Polling Endpoint
-                  </div>
-                  <div className="font-mono font-bold mt-1 text-stone-200 truncate">
-                    /api/v1/print-jobs
-                  </div>
-                </div>
-
-                <div className="bg-white/5 rounded-xl p-3 border border-white/10 col-span-2 sm:col-span-1">
-                  <div className="text-stone-400 text-[10px] uppercase font-bold">Daya HP Toko</div>
-                  <div className="font-mono font-bold mt-1 text-ambercrispy">
-                    ⚡ Charger Terpasang (100%)
+                    <Sun className="w-3.5 h-3.5" />
+                    <span>
+                      {!isWakeLockSupported
+                        ? 'Tidak Didukung'
+                        : isWakeLockActive
+                          ? 'Tetap Nyala (ON)'
+                          : 'Nonaktif (OFF)'}
+                    </span>
+                  </button>
+                  <div className="text-[10px] text-stone-400 mt-0.5">
+                    Klik untuk toggle stay awake
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Kontrol Status & Uji Keandalan Hardware */}
+            {/* 2. Panel Pengaturan Auto-Print & Koneksi RawBT */}
+            <div className="bg-white rounded-2xl border border-stone-200/80 shadow-card p-5 sm:p-6 space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-mercon">
+                    Mesin Zero-Touch Auto-Print
+                  </span>
+                  <h3 className="text-base font-extrabold text-charcoal">
+                    Jalur Pengiriman &amp; Polling Otomatis
+                  </h3>
+                </div>
+
+                <div className="flex items-center gap-2 flex-wrap">
+                  <button
+                    type="button"
+                    onClick={() => setIsAutoPrintEnabled((prev) => !prev)}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border transition cursor-pointer ${
+                      isAutoPrintEnabled
+                        ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
+                        : 'bg-stone-100 text-stone-600 border-stone-300'
+                    }`}
+                  >
+                    {isAutoPrintEnabled ? '● Auto-Poll: ON' : '○ Auto-Poll: OFF'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={triggerManualPoll}
+                    disabled={isPollingNow}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-stone-100 hover:bg-stone-200 text-charcoal transition cursor-pointer"
+                  >
+                    <RefreshCw className={`w-3.5 h-3.5 ${isPollingNow ? 'animate-spin' : ''}`} />
+                    <span>Poll Sekarang</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Pilihan Jalur Transport RawBT */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                {transportModes.map((mode) => {
+                  const isSelected = transportMode === mode.id;
+                  return (
+                    <button
+                      key={mode.id}
+                      type="button"
+                      onClick={() => setTransportMode(mode.id)}
+                      className={`text-left p-3 rounded-xl border-2 transition cursor-pointer ${
+                        isSelected
+                          ? 'border-mercon bg-red-50/60'
+                          : 'border-stone-200 bg-white hover:border-stone-300'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="text-xs font-extrabold text-charcoal">{mode.label}</span>
+                        {isSelected && (
+                          <span className="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-mercon text-white">
+                            Dipilih
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-[11px] text-stone-500 mt-1 leading-snug">{mode.desc}</p>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Konfigurasi RawBT WebSocket saat dipilih */}
+              {transportMode === 'websocket' && (
+                <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200 space-y-2.5">
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-2">
+                    <input
+                      type="text"
+                      value={wsUrl}
+                      onChange={(event) => setWsUrl(event.target.value)}
+                      placeholder="ws://127.0.0.1:40213/"
+                      className="flex-1 px-3 py-2 rounded-lg bg-white border border-stone-300 font-mono text-xs font-semibold text-charcoal focus:outline-none focus:ring-2 focus:ring-mercon/30"
+                    />
+                    <button
+                      type="button"
+                      onClick={handleTestWebSocket}
+                      disabled={wsStatus === 'checking'}
+                      className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-charcoal text-ambercrispy text-xs font-extrabold hover:bg-stone-800 transition cursor-pointer shrink-0"
+                    >
+                      <PlugZap className="w-3.5 h-3.5" />
+                      <span>
+                        {wsStatus === 'checking' ? 'Mengecek...' : 'Cek Koneksi WebSocket'}
+                      </span>
+                    </button>
+                  </div>
+                  <p className="text-[11px] text-stone-500 leading-snug">
+                    Untuk cetak otomatis tanpa sentuhan di latar belakang, aktifkan server lokal
+                    RawBT (port <code className="font-mono font-bold">40213</code>). Jika belum
+                    aktif, pilih mode <strong>RawBT Intent</strong>.
+                  </p>
+                </div>
+              )}
+
+              {lastError && (
+                <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs font-bold text-mercon">
+                  ⚠ Error terakhir: {lastError}
+                </div>
+              )}
+            </div>
+
+            {/* 3. Kontrol Status & Uji Keandalan Hardware */}
             <div className="bg-white rounded-2xl border border-stone-200/80 shadow-card p-5 sm:p-6">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
                 <div>
@@ -228,10 +509,11 @@ export default function PrinterModePage() {
                 </div>
                 <button
                   type="button"
-                  onClick={createQuickPrinterTestOrder}
+                  onClick={handleCreateAndAutoPrintTest}
+                  disabled={isSendingDirect}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-red-50 text-mercon border border-red-200 hover:bg-mercon hover:text-white transition cursor-pointer"
                 >
-                  <span>+ Kirim Tes Cetak</span>
+                  <span>+ Kirim Tes Cetak ({transportMode})</span>
                 </button>
               </div>
 
@@ -287,7 +569,7 @@ export default function PrinterModePage() {
               ) : pendingJobs.length > 0 && printerHardware === 'NORMAL' ? (
                 <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-3">
                   <div className="text-xs text-emerald-900 font-bold">
-                    ✓ Printer normal! Sedang memproses {pendingJobs.length} antrean tertunda...
+                    ✓ Printer normal! Terdapat {pendingJobs.length} antrean tertunda.
                   </div>
                   <button
                     type="button"
@@ -300,12 +582,12 @@ export default function PrinterModePage() {
               ) : (
                 <div className="p-3 rounded-xl bg-stone-50 border border-stone-200/80 text-[11px] text-stone-600 font-semibold">
                   Semua antrean cetak telah diproses. Perangkat melakukan polling otomatis setiap 3
-                  detik ke <code className="font-mono font-bold">/api/v1/print-jobs</code>.
+                  detik ke <code className="font-mono font-bold">/api/v1/print-jobs?status=PENDING</code>.
                 </div>
               )}
             </div>
 
-            {/* Print Queue Log */}
+            {/* 4. Print Queue Log */}
             <div className="bg-white rounded-2xl border border-stone-200/80 shadow-card overflow-hidden">
               <div className="px-5 py-4 border-b border-stone-100 flex items-center justify-between gap-2">
                 <div>
@@ -404,18 +686,21 @@ export default function PrinterModePage() {
               <div className="w-full max-w-[310px] mt-1 flex flex-col items-center gap-2">
                 <button
                   type="button"
+                  onClick={() => handlePrintOrderNow(selectedOrder)}
+                  disabled={isSendingDirect || !selectedOrder}
+                  className="w-full py-2.5 px-4 rounded-xl bg-charcoal text-white text-xs font-extrabold hover:bg-stone-800 transition cursor-pointer disabled:opacity-60"
+                >
+                  {isSendingDirect
+                    ? 'Mengirim ke RawBT...'
+                    : `🖨️ Cetak via RawBT (${transportMode})`}
+                </button>
+                <button
+                  type="button"
                   onClick={handleSaveReceiptImage}
                   className="w-full py-2.5 px-4 rounded-xl bg-white border border-stone-300 text-charcoal text-xs font-extrabold hover:border-mercon hover:text-mercon transition flex items-center justify-center gap-2 shadow-sm cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Simpan sebagai Gambar (PNG)</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={handleOpenRawBt}
-                  className="w-full py-2.5 px-4 rounded-xl bg-charcoal text-white text-xs font-extrabold hover:bg-stone-800 transition cursor-pointer"
-                >
-                  🖨️ Kirim ESC/POS ke RawBT (Android)
                 </button>
                 <p className="text-[11px] text-stone-500 text-center">
                   Format ESC/POS 32 karakter/baris • Font{' '}

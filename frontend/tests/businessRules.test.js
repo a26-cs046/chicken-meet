@@ -15,6 +15,7 @@ import {
   mapOrderToCreatePayload
 } from '../src/services/apiMapper.js';
 import { buildEscPosReceipt, escPosCmd } from '../src/utils/escPosBuilder.js';
+import { escPosStringToBytes } from '../src/utils/rawBtBridge.js';
 
 const sampleCart = [
   {
@@ -288,4 +289,11 @@ test('ESC/POS 58mm menghasilkan perintah biner dan layout struk sesuai standar 3
   assert.match(payload, /Rp 29\.000/);
   assert.match(payload, /Bayar : QRIS - CEK BUKTI/);
   assert.match(payload, /Terima kasih telah memesan!/);
+
+  const bytes = escPosStringToBytes(payload);
+  assert.ok(bytes instanceof Uint8Array);
+  assert.equal(bytes[0], 0x1b); // ESC
+  assert.equal(bytes[1], 0x40); // '@' (INIT)
+  assert.equal(bytes[bytes.length - 4], 0x1d); // GS
+  assert.equal(bytes[bytes.length - 3], 0x56); // 'V' (CUT)
 });

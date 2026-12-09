@@ -453,6 +453,18 @@ export function OrderProvider({ children }) {
     [cart, dispatchPrintJob, showToast]
   );
 
+  const upsertSyncedOrder = useCallback((syncedOrder) => {
+    if (!syncedOrder?.id) return;
+    setOrders((prev) => {
+      const exists = prev.some((item) => item.id === syncedOrder.id);
+      if (exists) {
+        return prev.map((item) => (item.id === syncedOrder.id ? { ...item, ...syncedOrder } : item));
+      }
+      return [syncedOrder, ...prev];
+    });
+    setSelectedReceiptId(syncedOrder.id);
+  }, []);
+
   const createQuickPrinterTestOrder = useCallback(() => {
     const queueCode = `A${String(nextQueueNumRef.current).padStart(3, '0')}`;
     nextQueueNumRef.current += 1;
@@ -665,6 +677,7 @@ export function OrderProvider({ children }) {
       setPrinterHardwareState,
       flushPendingPrintQueue,
       createQuickPrinterTestOrder,
+      upsertSyncedOrder,
       adminReprintOrder,
       toggleOrderComplete,
       toggleMenuAvailability,
@@ -704,6 +717,7 @@ export function OrderProvider({ children }) {
       setPrinterHardwareState,
       flushPendingPrintQueue,
       createQuickPrinterTestOrder,
+      upsertSyncedOrder,
       adminReprintOrder,
       toggleOrderComplete,
       toggleMenuAvailability,
