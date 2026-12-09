@@ -1,18 +1,18 @@
 # Web framework & ASGI server
-fastapi>=0.115.0,<1.0.0
-uvicorn[standard]>=0.34.0,<1.0.0
-pydantic>=2.10.0,<3.0.0
-python-dotenv>=1.0.1,<2.0.0
+fastapi>=0.115.0
+uvicorn[standard]>=0.34.0
+pydantic>=2.10.0
+python-dotenv>=1.0.1
 
-# AI & Smart Search (sesuai SRS)
-fastapi==0.115.0
-uvicorn==0.30.6
-pydantic==2.9.2
-google-genai==0.8.0
-python-dotenv==1.0.1
-pandas==2.2.3
-openpyxl==3.1.5
+# AI-NLP (Gemini API)
+google-genai>=0.8.0
+
+# Recommendation Engine, Data & Smart Search
+pandas>=2.2.3
+openpyxl>=3.1.5
+scikit-learn
+rapidfuzz
 
 # Pengujian API
-pytest>=8.3.0,<9.0.0
-httpx>=0.28.0,<1.0.0
+pytest>=8.3.0
+httpx>=0.28.0
