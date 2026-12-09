@@ -1,7 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-
-# from app.routes.nlp_routes import router as nlp_router
+from app.routes.nlp_routes import router as nlp_router
 from app.routes.recommendation_route import router as recommendation_router
 
 app = FastAPI(
@@ -22,7 +21,7 @@ app.add_middleware(
 )
 
 # Daftarkan kedua router AI
-#app.include_router(nlp_router)
+app.include_router(nlp_router)
 app.include_router(recommendation_router)
 
 
