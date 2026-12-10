@@ -1,9 +1,7 @@
 import 'dotenv/config';
-import { randomBytes, scrypt as scryptCallback } from 'node:crypto';
-import { promisify } from 'node:util';
+import bcrypt from 'bcrypt';
 import { PrismaClient } from '@prisma/client';
 
-const scrypt = promisify(scryptCallback);
 const prisma = new PrismaClient();
 const sauces = ['Saus', 'Sambal Mercon', 'Sambal Matah', 'Bumbu Woku'];
 
@@ -50,10 +48,7 @@ const menuRows = [
 ];
 
 function hashPassword (password) {
-  const salt = randomBytes(16).toString('hex');
-  return scrypt(password, salt, 64).then((derivedKey) =>
-    `scrypt$${salt}$${derivedKey.toString('hex')}`
-  );
+  return bcrypt.hash(password, 10);
 }
 
 async function seed () {
