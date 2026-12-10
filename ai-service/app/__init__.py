@@ -1,6 +1,1 @@
-from app.schemas.nlp_schema import (
-    OrderNoteExtraction,
-    RecommendedMenuItem,
-    ExtractRequest,
-    ExtractResponse,
-)
+"""Paket modul NLP & Order Extraction untuk aplikasi ChickenMeet."""
