@@ -80,10 +80,16 @@ export async function logout ({ refreshToken }) {
     throw new UnauthorizedError('Invalid or expired token');
   }
 
-  const deleted = await prisma.authentication.deleteMany({
-    where: { userId: payload.id }
+  const revoked = await prisma.authentication.updateMany({
+    where: {
+      id: session.id,
+      userId: payload.id,
+      refreshToken,
+      revokedAt: null
+    },
+    data: { revokedAt: new Date() }
   });
-  if (deleted.count < 1) {
+  if (revoked.count !== 1) {
     throw new UnauthorizedError('Invalid or expired token');
   }
   return { loggedOut: true };

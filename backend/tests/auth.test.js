@@ -8,8 +8,7 @@ const { prisma } = vi.hoisted(() => ({
     authentication: {
       create: vi.fn(),
       findFirst: vi.fn(),
-      updateMany: vi.fn(),
-      deleteMany: vi.fn()
+      updateMany: vi.fn()
     }
   }
 }));
@@ -55,14 +54,9 @@ describe('Admin authentication', () => {
       Object.assign(session, data);
       return { count: 1 };
     });
-    prisma.authentication.deleteMany.mockReset().mockImplementation(async ({ where }) => {
-      const matching = sessions.filter((item) => item.userId === where.userId);
-      sessions = sessions.filter((item) => item.userId !== where.userId);
-      return { count: matching.length };
-    });
   });
 
-  it('logs in, rotates refresh tokens, and deletes all user tokens on logout', async () => {
+  it('logs in, rotates refresh tokens, and revokes only the logged-out session', async () => {
     const login = await request(app)
       .post('/api/v1/auth/login')
       .send({ name: admin.name, password });
@@ -93,8 +87,14 @@ describe('Admin authentication', () => {
       .delete('/api/v1/auth/logout')
       .send({ refreshToken: refreshed.body.data.refreshToken });
     expect(logout.status).toBe(200);
-    expect(prisma.authentication.deleteMany).toHaveBeenCalledWith({
-      where: { userId: admin.id }
+    expect(prisma.authentication.updateMany).toHaveBeenCalledWith({
+      where: {
+        id: 'session-1',
+        userId: admin.id,
+        refreshToken: refreshed.body.data.refreshToken,
+        revokedAt: null
+      },
+      data: { revokedAt: expect.any(Date) }
     });
 
     expect((await request(app)
@@ -102,7 +102,7 @@ describe('Admin authentication', () => {
       .send({ refreshToken: refreshed.body.data.refreshToken })).status).toBe(401);
     expect((await request(app)
       .put('/api/v1/auth/refresh')
-      .send({ refreshToken: secondLogin.body.data.refreshToken })).status).toBe(401);
+      .send({ refreshToken: secondLogin.body.data.refreshToken })).status).toBe(200);
   });
 
   it('rejects invalid credentials', async () => {
