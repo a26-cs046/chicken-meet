@@ -1,6 +1,6 @@
 from fastapi import APIRouter
-from app.schemas import ExtractRequest, ExtractResponse
-from app.nlp_extractor import process_order_note, build_receipt_preview
+from app.schemas.nlp_schema import ExtractRequest, ExtractResponse
+from app.services.nlp_extractor import process_order_note, build_receipt_preview
 
 router = APIRouter(
     prefix="/api/v1",
