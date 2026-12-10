@@ -52,7 +52,7 @@ function hashPassword (password) {
 }
 
 async function seed () {
-  const email = 'admin@gmail.com';
+  const name = 'Admin Warung';
   const password = 'admin#123';
 
   for (const [id, name, category, price, hasSauces, canAddRice] of menuRows) {
@@ -70,8 +70,8 @@ async function seed () {
 
   const passwordHash = await hashPassword(password);
   await prisma.user.upsert({
-    where: { email },
-    create: { email, passwordHash, role: 'admin' },
+    where: { name },
+    create: { name, passwordHash, role: 'admin' },
     update: { passwordHash, role: 'admin' }
   });
 }

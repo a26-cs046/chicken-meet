@@ -33,13 +33,13 @@ function getRefreshPayload (token) {
 }
 
 function userObj (user) {
-  return { id: user.id, email: user.email, role: user.role };
+  return { id: user.id, name: user.name, role: user.role };
 }
 
-export async function login ({ email, password }) {
-  const user = await prisma.user.findUnique({ where: { email } });
+export async function login ({ name, password }) {
+  const user = await prisma.user.findUnique({ where: { name } });
   if (!user || user.role !== 'admin' || !(await verifyPassword(password, user.passwordHash))) {
-    throw new UnauthorizedError('Invalid email or password');
+    throw new UnauthorizedError('Invalid name or password');
   }
 
   const tokens = generateTokens(user);

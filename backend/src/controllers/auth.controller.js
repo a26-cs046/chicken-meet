@@ -11,8 +11,8 @@ function sendAuthSuccess (res, data, message) {
 
 export const login = async (req, res, next) => {
   try {
-    const { email, password } = req.validated;
-    const data = await authService.login({ email, password });
+    const { name, password } = req.validated;
+    const data = await authService.login({ name, password });
     return sendAuthSuccess(res, data, 'Login successful');
   } catch (error) {
     next(error);

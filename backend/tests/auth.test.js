@@ -21,7 +21,7 @@ import app from '../src/app.js';
 const password = 'correct-password';
 const admin = {
   id: 'admin-id',
-  email: 'admin@example.com',
+  name: 'Admin Warung',
   role: 'admin',
   passwordHash: bcrypt.hashSync(password, 10)
 };
@@ -65,12 +65,12 @@ describe('Admin authentication', () => {
   it('logs in, rotates refresh tokens, and deletes all user tokens on logout', async () => {
     const login = await request(app)
       .post('/api/v1/auth/login')
-      .send({ email: admin.email, password });
+      .send({ name: admin.name, password });
 
     expect(login.status).toBe(200);
     expect(login.body.data.user).toEqual({
       id: admin.id,
-      email: admin.email,
+      name: admin.name,
       role: 'admin'
     });
     const firstRefreshToken = login.body.data.refreshToken;
@@ -87,7 +87,7 @@ describe('Admin authentication', () => {
 
     const secondLogin = await request(app)
       .post('/api/v1/auth/login')
-      .send({ email: admin.email, password });
+      .send({ name: admin.name, password });
 
     const logout = await request(app)
       .delete('/api/v1/auth/logout')
@@ -108,7 +108,7 @@ describe('Admin authentication', () => {
   it('rejects invalid credentials', async () => {
     const response = await request(app)
       .post('/api/v1/auth/login')
-      .send({ email: admin.email, password: 'wrong-password' });
+      .send({ name: admin.name, password: 'wrong-password' });
 
     expect(response.status).toBe(401);
     expect(prisma.authentication.create).not.toHaveBeenCalled();
