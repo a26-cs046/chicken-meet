@@ -8,7 +8,7 @@ export function resSuccess (res, data, message, status = 200) {
   });
 }
 
-export function resError (res, status, message, details) {
+export function resError (res, status = 500, message, details) {
   const error = { message };
   if (message === error.message) delete error.message;
 
