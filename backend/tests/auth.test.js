@@ -6,7 +6,6 @@ import app from '../src/app.js';
 import { prisma } from '../src/config/prisma.js';
 
 const password = 'correct-password';
-const testId = randomUUID();
 const accessTokenKey = 'auth-test-access-key';
 const refreshTokenKey = 'auth-test-refresh-key';
 let admin;
@@ -18,7 +17,7 @@ describe('Admin authentication', () => {
 
     admin = await prisma.user.create({
       data: {
-        name: `Admin auth test ${testId}`,
+        name: `Admin Warung auth test`,
         role: 'admin',
         passwordHash: await bcrypt.hash(password, 10),
       },
