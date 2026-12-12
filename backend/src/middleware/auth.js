@@ -47,12 +47,12 @@ export async function authenticate(req, res, next) {
 }
 
 export function authorize(...roles) {
-  const roles = roles.map((role) => role.toLowerCase());
+  const allowedRoles = roles.map((role) => role.toLowerCase());
   return (req, res, next) => {
     if (!req.user) {
       return next(new UnauthorizedError('Authentication required'));
     }
-    if (!roles.includes(req.user.role.toLowerCase())) {
+    if (!allowedRoles.includes(req.user.role.toLowerCase())) {
       return next(new ForbiddenError('You do not have permission to access this resource'));
     }
 
