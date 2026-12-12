@@ -23,3 +23,15 @@ export const searchMenus = async (req, res, next) => {
     next(err);
   }
 };
+
+export const updateMenuAvailability = async (req, res, next) => {
+  try {
+    const { menuId } = req.params;
+    const { isAvailable } = req.validated;
+    await menuService.updateMenuAvailability(menuId, isAvailable);
+    
+    return resSuccess(res, {}, 'Menu availability updated successfully');
+  } catch (err) {
+    next(err);
+  }
+};
