@@ -3,9 +3,11 @@ import * as authController from '../controllers/auth.controller.js';
 import * as menuController from '../controllers/menu.controller.js';
 import * as orderController from '../controllers/order.controller.js';
 import * as adminOrderController from '../controllers/admin-order.controller.js';
+import * as printJobController from '../controllers/print-job.controller.js';
 import { loginSchema, refreshSchema, logoutSchema } from '../validators/auth.validation.js';
 import { availabilityPayloadSchema, searchQuerySchema } from '../validators/menu.validation.js';
 import { checkoutPayloadSchema, recommendationPayloadSchema } from '../validators/order.validaton.js';
+import { updatePrintJobStatusSchema } from '../validators/print-job.validation.js';
 import validateQuery from '../middleware/validate-query.js';
 import validate from '../middleware/validate.js';
 import { authenticate, authorize } from '../middleware/auth.js';
@@ -47,6 +49,13 @@ router.post('/recommendations', validate(recommendationPayloadSchema), orderCont
 router.get('/admin/orders', authenticate, authorize('admin'), adminOrderController.index);
 router.patch('/admin/orders/:orderId/status', authenticate, authorize('admin'), adminOrderController.updateStatus);
 router.patch('/admin/menus/:menuId/availability', authenticate, authorize('admin'), validate(availabilityPayloadSchema), menuController.updateMenuAvailability);
+
+/**
+ * Printer
+ */
+router.get('/print-jobs', authenticate, authorize('printer', 'admin'), printJobController.getPendingJobs);
+router.patch('/print-jobs/:printJobId/status', authenticate, authorize('printer', 'admin'), validate(updatePrintJobStatusSchema), printJobController.updatePrintJobStatus);
+router.post('/print-jobs/:printJobId/reprint', authenticate, authorize('admin'), printJobController.postReprintJob);
 
 
 export default router;
