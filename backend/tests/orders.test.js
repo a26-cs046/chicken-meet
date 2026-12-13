@@ -56,6 +56,38 @@ describe('Order and recommendation API', () => {
     });
   });
 
+  it('creates only one order and one print job on rapid double submit', async () => {
+    const idempotencyKey = makeIdempotencyKey();
+    const payload = {
+      ...newOrder,
+      customerName: 'Rapid Double Submit Test',
+    };
+
+    const [rs1, rs2, rs3] = await Promise.all([
+      request(app).post('/api/v1/orders').set('Idempotency-Key', idempotencyKey).send(payload),
+      request(app).post('/api/v1/orders').set('Idempotency-Key', idempotencyKey).send(payload),
+      request(app).post('/api/v1/orders').set('Idempotency-Key', idempotencyKey).send(payload),
+    ]);
+
+    expect(rs1.statusCode).toBe(201);
+    expect(rs2.statusCode).toBe(201);
+    expect(rs3.statusCode).toBe(201);
+
+    // all responses should have the same both order ID and print job ID
+    expect(rs1.body.data.order.id).toBe(rs2.body.data.order.id);
+    expect(rs1.body.data.order.id).toBe(rs3.body.data.order.id);
+    expect(rs1.body.data.order.printJob.id).toBe(rs2.body.data.order.printJob.id);
+    expect(rs1.body.data.order.printJob.id).toBe(rs3.body.data.order.printJob.id);
+
+    const orderCount = await prisma.order.count({ where: { idempotencyKey } });
+    expect(orderCount).toBe(1);
+
+    const printJobCount = await prisma.printJob.count({
+      where: { order: { idempotencyKey } },
+    });
+    expect(printJobCount).toBe(1);
+  });
+
   it('creates only one order and print job when the same key is retried', async () => {
     const idempotencyKey = makeIdempotencyKey();
     const payload = {
