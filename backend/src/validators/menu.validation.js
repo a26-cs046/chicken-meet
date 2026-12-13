@@ -11,3 +11,7 @@ export const menuPayloadSchema = Joi.object({
 export const searchQuerySchema = Joi.object({
   q: Joi.string().trim().min(1).max(100).required(),
 });
+
+export const availabilityPayloadSchema = Joi.object({
+  isAvailable: Joi.boolean().strict().required(),
+});

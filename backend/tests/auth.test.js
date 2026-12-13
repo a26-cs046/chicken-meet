@@ -1,59 +1,35 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { randomUUID } from 'node:crypto';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import bcrypt from 'bcrypt';
 import request from 'supertest';
-
-const { prisma } = vi.hoisted(() => ({
-  prisma: {
-    user: { findUnique: vi.fn() },
-    authentication: {
-      create: vi.fn(),
-      findFirst: vi.fn(),
-      updateMany: vi.fn()
-    }
-  }
-}));
-
-vi.mock('../src/config/prisma.js', () => ({ prisma }));
-
 import app from '../src/app.js';
+import { prisma } from '../src/config/prisma.js';
 
 const password = 'correct-password';
-const admin = {
-  id: 'admin-id',
-  name: 'Admin Warung',
-  role: 'admin',
-  passwordHash: bcrypt.hashSync(password, 10)
-};
-let sessions;
+const accessTokenKey = 'auth-test-access-key';
+const refreshTokenKey = 'auth-test-refresh-key';
+let admin;
 
 describe('Admin authentication', () => {
-  beforeEach(() => {
-    process.env.ACCESS_TOKEN_KEY = 'test-access-token-key';
-    process.env.REFRESH_TOKEN_KEY = 'test-refresh-token-key';
-    sessions = [];
-    prisma.user.findUnique.mockReset().mockResolvedValue(admin);
-    prisma.authentication.create.mockReset().mockImplementation(async ({ data }) => {
-      const session = { id: `session-${sessions.length + 1}`, ...data, revokedAt: null };
-      sessions.push(session);
-      return session;
+  beforeAll(async () => {
+    process.env.ACCESS_TOKEN_KEY = accessTokenKey;
+    process.env.REFRESH_TOKEN_KEY = refreshTokenKey;
+
+    admin = await prisma.user.create({
+      data: {
+        name: `Admin Warung auth test`,
+        role: 'admin',
+        passwordHash: await bcrypt.hash(password, 10),
+      },
     });
-    prisma.authentication.findFirst.mockReset().mockImplementation(async ({ where }) => {
-      const session = sessions.find((item) =>
-        !item.revokedAt &&
-        item.refreshToken === where.refreshToken &&
-        (!where.userId || item.userId === where.userId)
-      );
-      if (!session) return null;
-      return { ...session, user: admin };
-    });
-    prisma.authentication.updateMany.mockReset().mockImplementation(async ({ where, data }) => {
-      const session = sessions.find((item) =>
-        !item.revokedAt && item.id === where.id && item.refreshToken === where.refreshToken
-      );
-      if (!session) return { count: 0 };
-      Object.assign(session, data);
-      return { count: 1 };
-    });
+  });
+
+  afterAll(async () => {
+    if (admin) {
+      await prisma.authentication.deleteMany({ where: { userId: admin.id } });
+      await prisma.user.delete({ where: { id: admin.id } });
+    }
+    await prisma.$disconnect();
   });
 
   it('logs in, rotates refresh tokens, and revokes only the logged-out session', async () => {
@@ -65,7 +41,7 @@ describe('Admin authentication', () => {
     expect(login.body.data.user).toEqual({
       id: admin.id,
       name: admin.name,
-      role: 'admin'
+      role: 'admin',
     });
     const firstRefreshToken = login.body.data.refreshToken;
 
@@ -87,15 +63,11 @@ describe('Admin authentication', () => {
       .delete('/api/v1/auth/logout')
       .send({ refreshToken: refreshed.body.data.refreshToken });
     expect(logout.status).toBe(200);
-    expect(prisma.authentication.updateMany).toHaveBeenCalledWith({
-      where: {
-        id: 'session-1',
-        userId: admin.id,
-        refreshToken: refreshed.body.data.refreshToken,
-        revokedAt: null
-      },
-      data: { revokedAt: expect.any(Date) }
+
+    const loggedOutSession = await prisma.authentication.findFirst({
+      where: { userId: admin.id, refreshToken: refreshed.body.data.refreshToken },
     });
+    expect(loggedOutSession.revokedAt).toBeInstanceOf(Date);
 
     expect((await request(app)
       .put('/api/v1/auth/refresh')
@@ -105,12 +77,17 @@ describe('Admin authentication', () => {
       .send({ refreshToken: secondLogin.body.data.refreshToken })).status).toBe(200);
   });
 
-  it('rejects invalid credentials', async () => {
+  it('rejects invalid credentials without creating a session', async () => {
+    const sessionCount = await prisma.authentication.count({
+      where: { userId: admin.id },
+    });
     const response = await request(app)
       .post('/api/v1/auth/login')
       .send({ name: admin.name, password: 'wrong-password' });
 
     expect(response.status).toBe(401);
-    expect(prisma.authentication.create).not.toHaveBeenCalled();
+    expect(await prisma.authentication.count({
+      where: { userId: admin.id },
+    })).toBe(sessionCount);
   });
 });

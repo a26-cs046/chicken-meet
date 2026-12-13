@@ -2,11 +2,13 @@ import express from 'express';
 import * as authController from '../controllers/auth.controller.js';
 import * as menuController from '../controllers/menu.controller.js';
 import * as orderController from '../controllers/order.controller.js';
+import * as adminOrderController from '../controllers/admin-order.controller.js';
 import { loginSchema, refreshSchema, logoutSchema } from '../validators/auth.validation.js';
-import { searchQuerySchema } from '../validators/menu.validation.js';
+import { availabilityPayloadSchema, searchQuerySchema } from '../validators/menu.validation.js';
 import { checkoutPayloadSchema, recommendationPayloadSchema } from '../validators/order.validaton.js';
 import validateQuery from '../middleware/validate-query.js';
 import validate from '../middleware/validate.js';
+import { authenticate, authorize } from '../middleware/auth.js';
 
 const router = express.Router();
 
@@ -37,5 +39,14 @@ router.post('/orders', validate(checkoutPayloadSchema), orderController.store);
  * Recommendations
  */
 router.post('/recommendations', validate(recommendationPayloadSchema), orderController.getRecommendations);
+
+/**
+ * Admin protected routes
+ * 
+ */
+router.get('/admin/orders', authenticate, authorize('admin'), adminOrderController.index);
+router.patch('/admin/orders/:orderId/status', authenticate, authorize('admin'), adminOrderController.updateStatus);
+router.patch('/admin/menus/:menuId/availability', authenticate, authorize('admin'), validate(availabilityPayloadSchema), menuController.updateMenuAvailability);
+
 
 export default router;

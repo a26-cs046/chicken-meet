@@ -76,7 +76,7 @@ export const createOrder = async (payload, idempotencyKey) => {
   } catch (error) {
     if (error.code === 'P2002') {
       // first ever request sent
-      const winnerOrderInPalyoad = prisma.order.findUnique({
+      const winnerOrderInPalyoad = await prisma.order.findUnique({
         where: { idempotencyKey },
         include: { orderItems: true, printJob: true },
       });

@@ -12,8 +12,8 @@ model User {
   name          String   @unique
   passwordHash  String   @map("password_hash")
   role          String
-  createdAt     DateTime @default(now()) @map("created_at")
-  updatedAt     DateTime @updatedAt @map("updated_at")
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
 
   authentications Authentication[]
 
@@ -26,8 +26,8 @@ model Authentication {
   user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   accessToken  String    @unique @map("access_token")
   refreshToken String    @unique @map("refresh_token")
-  revokedAt    DateTime? @map("revoked_at")
-  createdAt    DateTime  @default(now()) @map("created_at")
+  revokedAt    DateTime? @map("revoked_at") @db.Timestamptz(3)
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
 
   @@map("authentications")
 }
@@ -39,8 +39,8 @@ model Menu {
   price        Int
   variantsJson Json?    @map("variants_json")
   isAvailable  Boolean  @default(true) @map("is_available")
-  createdAt    DateTime @default(now()) @map("created_at")
-  updatedAt    DateTime @updatedAt @map("updated_at")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
 
   orderItems OrderItem[]
 
@@ -63,8 +63,8 @@ model Order {
   totalPrice         Int       @map("total_price")
   status             String
   isTimestampAnomaly Boolean   @default(false) @map("is_timestamp_anomaly")
-  createdAt          DateTime  @default(now()) @map("created_at")
-  completedAt        DateTime? @map("completed_at")
+  createdAt          DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  completedAt        DateTime? @map("completed_at") @db.Timestamptz(3)
 
   orderItems OrderItem[]
   printJob   PrintJob?
@@ -94,8 +94,8 @@ model PrintJob {
   status       String
   retryCount   Int       @default(0) @map("retry_count")
   errorMessage String?   @map("error_message")
-  queuedAt     DateTime  @default(now()) @map("queued_at")
-  printedAt    DateTime? @map("printed_at")
+  queuedAt      DateTime  @default(now()) @map("queued_at") @db.Timestamptz(3)
+  printedAt     DateTime? @map("printed_at") @db.Timestamptz(3)
 
   @@map("print_jobs")
 }
