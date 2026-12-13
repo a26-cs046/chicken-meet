@@ -38,7 +38,7 @@ function userObj (user) {
 
 export async function login ({ name, password }) {
   const user = await prisma.user.findUnique({ where: { name } });
-  if (!user || user.role !== 'admin' || !(await verifyPassword(password, user.passwordHash))) {
+  if (!user || !(['admin', 'printer'].includes(user.role)) || !(await verifyPassword(password, user.passwordHash))) {
     throw new UnauthorizedError('Invalid name or password');
   }
 
@@ -56,7 +56,7 @@ export async function refresh ({ refreshToken }) {
     include: { user: true }
   });
 
-  if (!session || session.user.role !== 'admin') {
+  if (!session || !(['admin', 'printer'].includes(session.user.role))) {
     throw new UnauthorizedError('Invalid or expired token');
   }
 
