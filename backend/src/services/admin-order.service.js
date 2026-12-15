@@ -61,6 +61,6 @@ export const updateOrderStatus = async (orderId, nextStatus) => {
   
   return prisma.order.update({
     where: { id: orderId },
-    data: { status: nextStatus }
+    data: { status: nextStatus, completedAt: nextStatus === 'COMPLETED' ? new Date() : null },
   });
 };
