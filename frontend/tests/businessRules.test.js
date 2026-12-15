@@ -205,7 +205,7 @@ test('API Mapper mendukung envelope respons backend aktual (data.listMenu & Pris
   assert.ok(mapped.emoji);
 });
 
-test('API Mapper mengonversi kontrak snake_case backend ke camelCase frontend dengan benar', () => {
+test('API Mapper mengonversi kontrak payload POST /orders dan respons Prisma ke frontend dengan benar', () => {
   const mappedMenu = mapMenuFromApi({
     id: 'M12',
     name: 'Spicy Chicken Wings (4 pcs)',
@@ -218,7 +218,7 @@ test('API Mapper mengonversi kontrak snake_case backend ke camelCase frontend de
   assert.equal(mappedMenu.hasSauce, true);
   assert.equal(mappedMenu.canAddRice, true);
 
-  const createPayload = mapOrderToCreatePayload(
+  const takeAwayPayload = mapOrderToCreatePayload(
     {
       name: 'Dewi',
       orderType: 'TAKE_AWAY',
@@ -229,24 +229,42 @@ test('API Mapper mengonversi kontrak snake_case backend ke camelCase frontend de
     },
     sampleCart
   );
-  assert.equal(createPayload.customer_name, 'Dewi');
-  assert.equal(createPayload.order_type, 'TAKE_AWAY');
-  assert.equal(createPayload.items[0].menu_id, 'M06');
+  assert.equal(takeAwayPayload.customerName, 'Dewi');
+  assert.equal(takeAwayPayload.orderType, 'TAKE_AWAY');
+  assert.equal(takeAwayPayload.paymentMethod, 'QRIS');
+  assert.equal('tableNumber' in takeAwayPayload, false);
+  assert.equal(takeAwayPayload.items[0].menuId, 'M06');
+  assert.equal(takeAwayPayload.items[0].selectedVariant.addRice, true);
+
+  const dineInCashPayload = mapOrderToCreatePayload(
+    {
+      name: 'Sari',
+      orderType: 'DINE_IN',
+      whatsapp: '',
+      paymentMethod: 'CASH',
+      tableNumber: 'Meja 03',
+      note: ''
+    },
+    sampleCart
+  );
+  assert.equal(dineInCashPayload.tableNumber, 'Meja 03');
+  assert.equal(dineInCashPayload.whatsappNumber, '');
 
   const mappedOrder = mapOrderFromApi({
-    id: 'A010',
-    queue_number: 'A010',
-    customer_name: 'Dewi',
-    order_type: 'TAKE_AWAY',
-    payment_method: 'QRIS',
-    total_price: 29000,
+    id: 'ord-uuid-10',
+    queueNumber: 'A010',
+    customerName: 'Dewi',
+    orderType: 'TAKE_AWAY',
+    paymentMethod: 'QRIS',
+    totalPrice: 29000,
     status: 'COMPLETED',
-    created_at: '19:50:00',
-    completed_at: '19:40:00',
-    print_job: { status: 'PRINTED', printed_at: '19:50:02' },
-    order_items: [{ menu_name_snapshot: 'Sayap Mercon (3 Sayap)', quantity: 1, subtotal: 24000 }]
+    createdAt: '19:50:00',
+    completedAt: '19:40:00',
+    printJob: { id: 'pj-uuid-10', status: 'PRINTED', printedAt: '19:50:02' },
+    orderItems: [{ menuNameSnapshot: 'Sayap Mercon (3 Sayap)', quantity: 1, subtotal: 24000 }]
   });
   assert.equal(mappedOrder.queueNumber, '#A010');
+  assert.equal(mappedOrder.printJobId, 'pj-uuid-10');
   assert.equal(mappedOrder.isTimestampAnomaly, true);
 });
 

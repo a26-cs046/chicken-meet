@@ -10,6 +10,8 @@ export const apiClient = axios.create({
   }
 });
 
+let activeRefreshHandler = null;
+
 export function setAuthToken(token) {
   if (token) {
     apiClient.defaults.headers.common.Authorization = `Bearer ${token}`;
@@ -18,6 +20,58 @@ export function setAuthToken(token) {
   }
 }
 
+export function registerTokenRefreshHandler(handler) {
+  activeRefreshHandler = handler;
+}
+
+apiClient.interceptors.response.use(
+  (response) => response,
+  async (error) => {
+    const originalRequest = error?.config;
+    const status = error?.response?.status;
+    const isAuthRoute = String(originalRequest?.url || '').includes('/auth/');
+
+    if (
+      status === 401 &&
+      originalRequest &&
+      !originalRequest._retry &&
+      !isAuthRoute &&
+      typeof activeRefreshHandler === 'function'
+    ) {
+      originalRequest._retry = true;
+      try {
+        const nextAccessToken = await activeRefreshHandler();
+        if (nextAccessToken) {
+          originalRequest.headers = originalRequest.headers || {};
+          originalRequest.headers.Authorization = `Bearer ${nextAccessToken}`;
+          return apiClient(originalRequest);
+        }
+      } catch {
+        // Biarkan pemanggil menangani kegagalan refresh
+      }
+    }
+
+    return Promise.reject(error);
+  }
+);
+
+// --- AUTHENTICATION ---
+export async function loginAuth({ name, password }) {
+  const response = await apiClient.post('/auth/login', { name, password });
+  return response.data;
+}
+
+export async function refreshAuthToken(refreshToken) {
+  const response = await apiClient.put('/auth/refresh', { refreshToken });
+  return response.data;
+}
+
+export async function logoutAuth(refreshToken) {
+  const response = await apiClient.delete('/auth/logout', { data: { refreshToken } });
+  return response.data;
+}
+
+// --- MENUS ---
 export async function fetchMenus() {
   const response = await apiClient.get('/menus');
   return response.data;
@@ -28,11 +82,13 @@ export async function searchMenus(query) {
   return response.data;
 }
 
-export async function fetchRecommendations(menuIds) {
-  const response = await apiClient.post('/recommendations', { menuIds });
+// --- RECOMMENDATIONS ---
+export async function fetchRecommendations(cartItems) {
+  const response = await apiClient.post('/recommendations', { cartItems });
   return response.data;
 }
 
+// --- ORDERS ---
 export async function createOrder(payload, idempotencyKey) {
   const response = await apiClient.post('/orders', payload, {
     headers: {
@@ -47,8 +103,9 @@ export async function fetchOrderById(orderId) {
   return response.data;
 }
 
-export async function fetchAdminOrders() {
-  const response = await apiClient.get('/admin/orders');
+// --- ADMIN ---
+export async function fetchAdminOrders(params = {}) {
+  const response = await apiClient.get('/admin/orders', { params });
   return response.data;
 }
 
@@ -59,12 +116,12 @@ export async function updateOrderStatus(orderId, status) {
 
 export async function updateMenuAvailabilityApi(menuId, isAvailable) {
   const response = await apiClient.patch(`/admin/menus/${menuId}/availability`, {
-    is_available: isAvailable,
-    isAvailable
+    isAvailable: Boolean(isAvailable)
   });
   return response.data;
 }
 
+// --- PRINT JOBS ---
 export async function fetchPendingPrintJobs() {
   const response = await apiClient.get('/print-jobs', { params: { status: 'PENDING' } });
   return response.data;

@@ -3,6 +3,15 @@ import { menuItems as staticMenuMetadata } from '../utils/menuCatalog.js';
 
 const menuUiMetaById = new Map(staticMenuMetadata.map((item) => [item.id, item]));
 
+function formatClockIfIso(value) {
+  if (!value) return null;
+  const text = String(value);
+  if (/^\d{2}:\d{2}:\d{2}$/.test(text)) return text;
+  const parsed = new Date(text);
+  if (Number.isNaN(parsed.getTime())) return text;
+  return parsed.toTimeString().slice(0, 8);
+}
+
 export function extractMenuListFromResponse(response) {
   if (Array.isArray(response)) return response;
   if (Array.isArray(response?.data?.listMenu)) return response.data.listMenu;
@@ -73,31 +82,37 @@ export function mapMenuFromApi(apiMenu) {
 }
 
 /**
- * Mengonversi payload pembuatan pesanan Frontend (camelCase) ke kontrak Backend POST /api/v1/orders.
+ * Mengonversi payload pembuatan pesanan Frontend ke kontrak Joi Backend POST /api/v1/orders:
+ * - Memakai camelCase (customerName, whatsappNumber, orderType, paymentMethod, items[].menuId, selectedVariant)
+ * - tableNumber HANYA dikirim saat Dine-In + CASH (Joi.forbidden saat QRIS!)
  */
 export function mapOrderToCreatePayload(checkoutPayload, cartItems) {
   const isTakeAway = checkoutPayload.orderType === 'TAKE_AWAY';
+  const resolvedPaymentMethod = isTakeAway ? 'QRIS' : checkoutPayload.paymentMethod;
+  const cleanNote = String(checkoutPayload.note || '').trim().slice(0, 100);
 
-  return {
-    customer_name: String(checkoutPayload.name || '').trim(),
-    whatsapp_number: isTakeAway ? String(checkoutPayload.whatsapp || '').trim() : '',
-    order_type: checkoutPayload.orderType,
-    table_number:
-      !isTakeAway && checkoutPayload.paymentMethod === 'CASH'
-        ? String(checkoutPayload.tableNumber || '').trim()
-        : null,
-    payment_method: isTakeAway ? 'QRIS' : checkoutPayload.paymentMethod,
-    payment_proof_name: checkoutPayload.qrisProofName || null,
-    raw_note: String(checkoutPayload.note || '').trim().slice(0, 100) || null,
+  const payload = {
+    customerName: String(checkoutPayload.name || '').trim(),
+    whatsappNumber: isTakeAway ? String(checkoutPayload.whatsapp || '').trim() : '',
+    orderType: checkoutPayload.orderType,
+    paymentMethod: resolvedPaymentMethod,
+    paymentProofName: checkoutPayload.qrisProofName || null,
+    rawNote: cleanNote || null,
     items: cartItems.map((item) => ({
-      menu_id: item.menuId,
+      menuId: item.menuId,
       quantity: item.qty,
-      selected_variant_json: {
+      selectedVariant: {
         sauce: item.sauce || null,
-        add_rice: Boolean(item.addRice)
+        addRice: Boolean(item.addRice)
       }
     }))
   };
+
+  if (!isTakeAway && resolvedPaymentMethod === 'CASH') {
+    payload.tableNumber = String(checkoutPayload.tableNumber || '').trim();
+  }
+
+  return payload;
 }
 
 /**
@@ -115,16 +130,35 @@ export function mapOrderFromApi(apiOrder) {
 
   const extractedTags = Array.isArray(rawExtracted?.tags)
     ? rawExtracted.tags
-    : Array.isArray(rawExtracted?.extracted_tags)
-      ? rawExtracted.extracted_tags.map((tag) =>
+    : Array.isArray(rawExtracted?.items)
+      ? rawExtracted.items.map((tag) =>
           typeof tag === 'string' ? { label: 'Catatan', value: tag } : tag
         )
-      : Array.isArray(apiOrder.nlpTags)
-        ? apiOrder.nlpTags
-        : [];
+      : Array.isArray(rawExtracted?.extracted_tags)
+        ? rawExtracted.extracted_tags.map((tag) =>
+            typeof tag === 'string' ? { label: 'Catatan', value: tag } : tag
+          )
+        : Array.isArray(apiOrder.nlpTags)
+          ? apiOrder.nlpTags
+          : [];
 
-  const mappedOrder = {
+  const createdAtRaw = apiOrder.createdAt || apiOrder.created_at || '';
+  const queuedAtRaw = rawPrintJob?.queuedAt || rawPrintJob?.queued_at || apiOrder.queuedAt || null;
+  const printedAtRaw =
+    rawPrintJob?.printedAt || rawPrintJob?.printed_at || apiOrder.printedAt || null;
+  const completedAtRaw = apiOrder.completedAt || apiOrder.completed_at || null;
+
+  const anomalyDetected = detectTimestampAnomaly({
+    isTimestampAnomaly: Boolean(apiOrder.isTimestampAnomaly ?? apiOrder.is_timestamp_anomaly),
+    createdAt: createdAtRaw,
+    queuedAt: queuedAtRaw,
+    printedAt: printedAtRaw,
+    completedAt: completedAtRaw
+  });
+
+  return {
     id: apiOrder.id || rawQueue.replace(/^#/, ''),
+    printJobId: rawPrintJob?.id || apiOrder.printJobId || null,
     queueNumber: normalizedQueue,
     customerName: apiOrder.customerName || apiOrder.customer_name || 'Pelanggan',
     whatsapp: apiOrder.whatsappNumber || apiOrder.whatsapp_number || apiOrder.whatsapp || '',
@@ -147,19 +181,16 @@ export function mapOrderFromApi(apiOrder) {
     printStatus: rawPrintJob?.status || apiOrder.printStatus || 'PENDING',
     orderStatus: apiOrder.status || apiOrder.orderStatus || 'PREPARING',
     printDuration: apiOrder.printDuration ?? apiOrder.print_duration ?? null,
-    createdAt: apiOrder.createdAt || apiOrder.created_at || '',
-    queuedAt: rawPrintJob?.queuedAt || rawPrintJob?.queued_at || apiOrder.queuedAt || null,
-    printedAt: rawPrintJob?.printedAt || rawPrintJob?.printed_at || apiOrder.printedAt || null,
-    completedAt: apiOrder.completedAt || apiOrder.completed_at || null,
+    createdAt: formatClockIfIso(createdAtRaw) || '',
+    queuedAt: formatClockIfIso(queuedAtRaw),
+    printedAt: formatClockIfIso(printedAtRaw),
+    completedAt: formatClockIfIso(completedAtRaw),
     errorMessage:
       rawPrintJob?.errorMessage ?? rawPrintJob?.error_message ?? apiOrder.errorMessage ?? null,
     retryCount: Number(
       rawPrintJob?.retryCount ?? rawPrintJob?.retry_count ?? apiOrder.retryCount ?? 0
     ),
     isNew: Boolean(apiOrder.isNew),
-    isTimestampAnomaly: Boolean(apiOrder.isTimestampAnomaly ?? apiOrder.is_timestamp_anomaly)
+    isTimestampAnomaly: anomalyDetected
   };
-
-  mappedOrder.isTimestampAnomaly = detectTimestampAnomaly(mappedOrder);
-  return mappedOrder;
 }

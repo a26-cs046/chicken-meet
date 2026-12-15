@@ -84,14 +84,41 @@ export async function getCompanionRecommendations(cartItems = [], catalog = []) 
 
   if (useBackendApi) {
     try {
-      const menuIds = cartItems.map((item) => item.menuId);
-      const response = await fetchRecommendations(menuIds);
+      const normalizedCartItems = cartItems.map((item) => ({
+        menuId: item.menuId,
+        name: item.name,
+        sauce: item.sauce || null,
+        qty: item.qty
+      }));
+      const response = await fetchRecommendations(normalizedCartItems);
       const data = response?.data || response;
-      const recommendedIds = data?.recommended_menu_ids || data?.recommendedMenuIds || [];
-      if (Array.isArray(recommendedIds) && recommendedIds.length > 0) {
-        const matched = recommendedIds
-          .map((id) => catalog.find((item) => item.id === id && item.isAvailable !== false))
+      const rawRecommendations = Array.isArray(data?.recommendations)
+        ? data.recommendations
+        : Array.isArray(data?.recommended_menu_ids || data?.recommendedMenuIds)
+          ? data.recommended_menu_ids || data.recommendedMenuIds
+          : [];
+
+      if (rawRecommendations.length > 0) {
+        const matched = rawRecommendations
+          .map((entry) => {
+            if (typeof entry === 'string') {
+              return catalog.find(
+                (item) =>
+                  item.isAvailable !== false &&
+                  (item.id === entry || item.name.toLowerCase() === entry.toLowerCase())
+              );
+            }
+            const candidateId = entry?.menu_id || entry?.menuId || entry?.id;
+            const candidateName = String(entry?.menu || entry?.name || '').toLowerCase();
+            return catalog.find(
+              (item) =>
+                item.isAvailable !== false &&
+                ((candidateId && item.id === candidateId) ||
+                  (candidateName && item.name.toLowerCase().includes(candidateName)))
+            );
+          })
           .filter(Boolean);
+
         if (matched.length > 0) {
           return {
             items: matched,

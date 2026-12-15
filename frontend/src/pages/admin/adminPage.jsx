@@ -177,8 +177,8 @@ export default function AdminPage() {
     });
   };
 
-  const handleLogout = () => {
-    logoutAdmin();
+  const handleLogout = async () => {
+    await logoutAdmin();
     showToast('Sesi Dashboard Admin telah diakhiri.', 'info');
     navigate('/admin/login', { replace: true });
   };

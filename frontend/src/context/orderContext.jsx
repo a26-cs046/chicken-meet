@@ -515,11 +515,15 @@ export function OrderProvider({ children }) {
 
   const adminReprintOrder = useCallback(
     async (orderId) => {
-      showToast(`Memicu cetak ulang untuk #${orderId}...`, 'info');
-      const apiResult = await triggerReprintWithAdapter(orderId);
+      const targetOrder = ordersRef.current.find((order) => order.id === orderId);
+      const targetPrintJobId = targetOrder?.printJobId || orderId;
+      const label = targetOrder?.queueNumber || `#${orderId}`;
+
+      showToast(`Memicu cetak ulang untuk ${label}...`, 'info');
+      const apiResult = await triggerReprintWithAdapter(targetPrintJobId);
       if (apiResult.source === 'api' && apiResult.ok) {
         await refreshAdminOrders();
-        showToast(`Permintaan cetak ulang #${orderId} terkirim ke antrean database.`, 'success');
+        showToast(`Permintaan cetak ulang ${label} terkirim ke antrean database.`, 'success');
         return;
       }
       dispatchPrintJob(orderId, true);
