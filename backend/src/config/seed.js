@@ -47,13 +47,13 @@ const menuRows = [
   ['M36', 'Sanqua', 'Minuman', 3000, false, false]
 ];
 
-function hashPassword(password) {
+async function hashPassword (password) {
   return bcrypt.hash(password, 10);
 }
 
-async function seed() {
-  const name = 'Admin Warung';
-  const password = 'admin#123';
+async function seed () {
+  const adminName = 'Admin Warung';
+  const adminPassword = 'admin#123';
   const printerName = 'ANDROID-KASIR-01';
   const printerPassword = 'printer-rawbt-58mm';
 
@@ -70,17 +70,21 @@ async function seed() {
     });
   }
 
-  const passwordHash = await hashPassword(password);
-  const printerPasswordHash = await hashPassword(printerPassword);
-  await prisma.printer.upsert({
+  const [adminPasswordHash, printerPasswordHash] = await Promise.all([
+    hashPassword(adminPassword),
+    hashPassword(printerPassword)
+  ]);
+
+  await prisma.user.upsert({
+    where: { name: adminName },
+    create: { name: adminName, passwordHash: adminPasswordHash, role: 'admin' },
+    update: { passwordHash: adminPasswordHash, role: 'admin' }
+  });
+
+  await prisma.user.upsert({
     where: { name: printerName },
     create: { name: printerName, passwordHash: printerPasswordHash, role: 'printer' },
-    update: { passwordHash: printerPasswordHash }
-  });
-  await prisma.user.upsert({
-    where: { name },
-    create: { name, passwordHash, role: 'admin' },
-    update: { passwordHash, role: 'admin' }
+    update: { passwordHash: printerPasswordHash, role: 'printer' }
   });
 }
 

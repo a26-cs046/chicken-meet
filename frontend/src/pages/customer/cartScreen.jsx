@@ -1,6 +1,8 @@
+import { useEffect, useState } from 'react';
 import { Trash2 } from 'lucide-react';
 import { riceAddonPrice, sauceOptions } from '../../utils/menuCatalog';
 import { formatRupiah } from '../../utils/formatUtils';
+import { getCompanionRecommendations } from '../../services/menuService';
 
 export default function CartScreen({
   cart,
@@ -15,6 +17,31 @@ export default function CartScreen({
   onQuickAddRecommendation
 }) {
   const { totalQty, totalPrice, hasSpicyOrChicken } = cartStats;
+  const [recommendationDrinks, setRecommendationDrinks] = useState([]);
+  const [recommendationReason, setRecommendationReason] = useState(
+    'Cocok buat redain pedas Mercon 🧊'
+  );
+
+  useEffect(() => {
+    let isCancelled = false;
+    if (!hasSpicyOrChicken || cart.length === 0) {
+      setRecommendationDrinks([]);
+      return undefined;
+    }
+
+    getCompanionRecommendations(cart, catalogMenus).then((result) => {
+      if (!isCancelled) {
+        setRecommendationDrinks(result.items || []);
+        if (result.reason) {
+          setRecommendationReason(result.reason);
+        }
+      }
+    });
+
+    return () => {
+      isCancelled = true;
+    };
+  }, [cart, catalogMenus, hasSpicyOrChicken]);
 
   if (cart.length === 0) {
     return (
@@ -64,10 +91,6 @@ export default function CartScreen({
       </div>
     );
   }
-
-  const recommendationDrinks = ['M34', 'M30', 'M35']
-    .map((id) => catalogMenus.find((item) => item.id === id && item.isAvailable !== false))
-    .filter(Boolean);
 
   return (
     <div className="min-h-[calc(100vh-4rem)] flex flex-col pb-24 lg:pb-10 animateFade">
@@ -261,7 +284,7 @@ export default function CartScreen({
                   <span>✨ Rekomendasi Menu Pendamping (Gen AI)</span>
                 </div>
                 <p className="text-xs sm:text-sm font-extrabold text-charcoal mt-1.5">
-                  Cocok buat redain pedas Mercon 🧊
+                  {recommendationReason}
                 </p>
               </div>
 

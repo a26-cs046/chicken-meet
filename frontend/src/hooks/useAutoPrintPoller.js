@@ -44,11 +44,14 @@ export function useAutoPrintPoller({
           onOrderSynced({ ...job.order, printStatus: 'PRINTING', errorMessage: null });
         }
 
-        // 1. Kunci status ke PRINTING di backend agar tidak tercetak ganda
-        await updatePrintJobStatusWithAdapter(job.printJobId, {
+        // 1. Kunci status ke PRINTING di backend agar tidak tercetak ganda (handle 409 Conflict)
+        const claimResult = await updatePrintJobStatusWithAdapter(job.printJobId, {
           status: 'PRINTING',
           retryCount: job.retryCount
         });
+        if (claimResult.statusCode === 409) {
+          return;
+        }
 
         // 2. Tangani simulasi gangguan hardware (Offline / Kertas Habis)
         if (printerHardware === 'OFFLINE') {

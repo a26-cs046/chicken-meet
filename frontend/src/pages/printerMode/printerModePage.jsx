@@ -237,8 +237,8 @@ export default function PrinterModePage() {
     }
   };
 
-  const handleLogout = () => {
-    logoutPrinter();
+  const handleLogout = async () => {
+    await logoutPrinter();
     showToast('Sesi perangkat Mode Printer telah diakhiri.', 'info');
     navigate('/printer-mode/login', { replace: true });
   };

@@ -12,21 +12,29 @@ export default function PrinterLoginPage() {
   const [deviceId, setDeviceId] = useState('ANDROID-KASIR-01');
   const [printerPin, setPrinterPin] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   if (isPrinterAuthenticated) {
     return <Navigate to="/printer-mode" replace />;
   }
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    const result = loginPrinter({ deviceId, printerPin });
-    if (!result.ok) {
-      setErrorMessage(result.message);
-      return;
+    if (isSubmitting) return;
+    setIsSubmitting(true);
+
+    try {
+      const result = await loginPrinter({ deviceId, printerPin });
+      if (!result.ok) {
+        setErrorMessage(result.message);
+        return;
+      }
+      setErrorMessage('');
+      showToast(`Perangkat ${result.session.deviceId} terhubung ke Mode Printer.`, 'success');
+      navigate('/printer-mode', { replace: true });
+    } finally {
+      setIsSubmitting(false);
     }
-    setErrorMessage('');
-    showToast(`Perangkat ${result.session.deviceId} terhubung ke Mode Printer.`, 'success');
-    navigate('/printer-mode', { replace: true });
   };
 
   return (
@@ -54,7 +62,7 @@ export default function PrinterLoginPage() {
               htmlFor="printerDeviceId"
               className="block text-xs font-extrabold text-stone-200 mb-1.5"
             >
-              ID Perangkat Android Toko
+              Nama / ID Perangkat Toko
             </label>
             <div className="relative flex items-center">
               <Smartphone className="w-4 h-4 text-stone-500 absolute left-3.5 pointer-events-none" />
@@ -74,7 +82,7 @@ export default function PrinterLoginPage() {
               htmlFor="printerAccessPin"
               className="block text-xs font-extrabold text-stone-200 mb-1.5"
             >
-              Token / PIN Perangkat Printer
+              Password / Token Perangkat Printer
             </label>
             <div className="relative flex items-center">
               <KeyRound className="w-4 h-4 text-stone-500 absolute left-3.5 pointer-events-none" />
@@ -86,7 +94,7 @@ export default function PrinterLoginPage() {
                   setPrinterPin(event.target.value);
                   if (errorMessage) setErrorMessage('');
                 }}
-                placeholder="Masukkan token perangkat printer..."
+                placeholder="Masukkan password perangkat printer..."
                 className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-stone-950 border border-stone-700 text-white font-mono text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-ambercrispy/40 focus:border-ambercrispy"
               />
             </div>
@@ -100,19 +108,27 @@ export default function PrinterLoginPage() {
 
           <button
             type="submit"
-            className="w-full py-3 rounded-xl bg-ambercrispy text-charcoal text-xs font-extrabold hover:bg-amber-400 transition cursor-pointer"
+            disabled={isSubmitting}
+            className="w-full py-3 rounded-xl bg-ambercrispy text-charcoal text-xs font-extrabold hover:bg-amber-400 transition cursor-pointer disabled:opacity-60"
           >
-            Aktifkan Konsol Auto-Printing
+            {isSubmitting ? 'Memverifikasi...' : 'Aktifkan Konsol Auto-Printing'}
           </button>
         </form>
 
-        {/* Catatan Token Dev */}
+        {/* Catatan Kredensial Dev */}
         {import.meta.env.DEV && (
-          <div className="p-3 rounded-xl bg-white/5 border border-white/10 text-[11px] text-stone-300">
-            <span className="font-bold text-white">Mode Pengembangan:</span> gunakan token{' '}
-            <code className="font-mono font-bold text-ambercrispy bg-black/40 px-1.5 py-0.5 rounded">
-              printer-rawbt-58mm
-            </code>
+          <div className="p-3 rounded-xl bg-white/5 border border-white/10 text-[11px] text-stone-300 space-y-1">
+            <div className="font-bold text-white">Seed Backend (Dev):</div>
+            <div>
+              Device:{' '}
+              <code className="font-mono font-bold text-white bg-black/40 px-1.5 py-0.5 rounded">
+                ANDROID-KASIR-01
+              </code>{' '}
+              • Password:{' '}
+              <code className="font-mono font-bold text-ambercrispy bg-black/40 px-1.5 py-0.5 rounded">
+                printer-rawbt-58mm
+              </code>
+            </div>
           </div>
         )}
 

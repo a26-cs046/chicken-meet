@@ -7,58 +7,58 @@ Base URL AI Service (Internal Backend): `http://ai-service:8000` (lokal: `http:/
 PUBLIC ENDPOINTS (Tanpa Autentikasi):
 
 ROOT:
-GET    /api/v1/                                → Cek status layanan Backend API
+GET    /api/v1/                                 → Cek status layanan Backend API
 
 MENUS:
-GET    /api/v1/menus                           → Ambil daftar katalog menu aktif beserta varian & harga
-GET    /api/v1/menus/search?q={keyword}        → Smart Search menu toleran typo (diteruskan ke AI Service)
+GET    /api/v1/menus                            → Ambil daftar katalog menu aktif beserta varian & harga (data.listMenu)
+GET    /api/v1/menus/search?q={keyword}         → Cari menu berdasarkan kata kunci (data.menus)
 
 RECOMMENDATIONS:
-POST   /api/v1/recommendations                 → Ambil rekomendasi menu pendamping berdasarkan isi keranjang
+POST   /api/v1/recommendations                  → Ambil rekomendasi menu pendamping berdasarkan cartItems
 
 ORDERS (Guest Mode Pelanggan):
-POST   /api/v1/orders                          → Buat pesanan baru (wajib header Idempotency-Key) + buat PrintJob PENDING
-GET    /api/v1/orders/:orderId                 → Ambil detail konfirmasi, nomor antrean, & progress pesanan pelanggan
+POST   /api/v1/orders                           → Buat pesanan baru (wajib header Idempotency-Key) + buat PrintJob PENDING
+GET    /api/v1/orders/:orderId                  → Ambil detail konfirmasi, nomor antrean, & progress pesanan pelanggan
 
 AUTHENTICATIONS:
-POST   /api/v1/authentications                 → Login (Admin / Perangkat Mode Printer) untuk mendapatkan access & refresh token
-PUT    /api/v1/authentications                 → Refresh access token menggunakan refresh token aktif
+POST   /api/v1/auth/login                       → Login (role admin / printer) dengan { name, password } → JWT accessToken & refreshToken
+PUT    /api/v1/auth/refresh                     → Refresh accessToken menggunakan { refreshToken }
+DELETE /api/v1/auth/logout                      → Logout & cabut (revoke) sesi dengan { refreshToken }
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 PROTECTED ENDPOINTS (Wajib Autentikasi):
 
 ADMIN ORDERS (Role: admin):
-GET    /api/v1/admin/orders                    → Ambil daftar seluruh pesanan & status cetak real-time untuk Dashboard Admin
-PATCH  /api/v1/admin/orders/:orderId/status    → Perbarui status pesanan (PREPARING / COMPLETED / CANCELLED) + validasi timestamp
+GET    /api/v1/admin/orders                     → Ambil daftar seluruh pesanan & status cetak real-time (query: status, date, printFilter, search)
+PATCH  /api/v1/admin/orders/:orderId/status     → Perbarui status pesanan (RECEIVED / PREPARING / COMPLETED / CANCELLED)
 
 ADMIN MENUS (Role: admin):
-PATCH  /api/v1/admin/menus/:menuId/availability → Ubah ketersediaan stok menu (Tersedia / Habis)
+PATCH  /api/v1/admin/menus/:menuId/availability → Ubah ketersediaan stok menu dengan body { isAvailable }
 
 PRINT JOBS (Role: printer / admin):
-GET    /api/v1/print-jobs?status=PENDING       → Polling antrean cetak oleh perangkat HP Android (/printer-mode)
-PATCH  /api/v1/print-jobs/:printJobId/status   → Perbarui status cetak (PRINTING / PRINTED / ERROR), retryCount, & errorMessage
-POST   /api/v1/print-jobs/:printJobId/reprint  → Picu cetak ulang (fallback reprint 1 klik) dari Dashboard Admin
-
-AUTHENTICATIONS:
-DELETE /api/v1/authentications                 → Logout & cabut (revoke) sesi token aktif
+GET    /api/v1/print-jobs?status=PENDING        → Polling antrean cetak oleh HP Android (/printer-mode) → data.listPrintJob
+PATCH  /api/v1/print-jobs/:printJobId/status    → Perbarui status cetak (PRINTING / PRINTED / PENDING / ERROR), retryCount, errorMessage, printedAt
+POST   /api/v1/print-jobs/:printJobId/reprint   → Picu cetak ulang (khusus role admin) berdasarkan printJobId
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 INTERNAL ENDPOINTS — AI SERVICE (Khusus Backend, Tidak Publik):
 
-NLP:
-POST   /nlp/extract                            → Ekstrak catatan pelanggan (maks. 100 karakter) menjadi tag terstruktur
+HEALTH:
+GET    /health                                  → Cek status layanan AI Service
 
-RECOMMENDATIONS:
-POST   /recommend                              → Bangkitkan rekomendasi menu pendamping berdasarkan daftar menuId
+RECOMMENDATIONS & SMART LOGIC (Prefix: /api/ai):
+GET    /api/ai/catalog                          → Ambil katalog referensi & bestsellers AI Engine
+POST   /api/ai/recommend                        → Bangkitkan rekomendasi Top-K menu pendamping berdasarkan isi keranjang
+POST   /api/ai/analyze                          → Validasi Smart Logic (keputusan auto-print) + rekomendasi menu sekaligus
 
-SMART SEARCH:
-GET    /search?q={keyword}                     → Pencocokan nama menu toleran typo menggunakan RapidFuzz
+NLP (Rencana / Belum Ter-merge di main.py):
+POST   /nlp/extract                             → Ekstrak catatan pelanggan (maks. 100 karakter) menjadi tag terstruktur
 
 TIPS:
 • Seluruh rute pelanggan (/, /orders, /order/:orderId) menggunakan PUBLIC ENDPOINTS (Guest Mode tanpa login)
-• POST /api/v1/orders WAJIB menyertakan header: Idempotency-Key: <uniqueKey> untuk mencegah pesanan & struk ganda
+• POST /api/v1/orders WAJIB menyertakan header: Idempotency-Key: <uniqueKey> dan payload camelCase (tableNumber hanya boleh dikirim saat DINE_IN + CASH)
 • Protected endpoints memerlukan header: Authorization: Bearer <accessToken>
-• Rute /admin/* khusus untuk role admin; rute /print-jobs/* digunakan oleh perangkat /printer-mode (dan reprint oleh admin)
+• Rute /admin/* khusus untuk role admin; rute /print-jobs/* digunakan oleh role printer & admin (reprint khusus admin)
 • Frontend DILARANG memanggil AI Service secara langsung — seluruh permintaan AI wajib lewat Backend (/api/v1/*)
 • Format respons standar Backend: { status, success, message, data }
 ```
