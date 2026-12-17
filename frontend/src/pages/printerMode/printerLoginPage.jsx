@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowLeft, KeyRound, Printer, Smartphone } from 'lucide-react';
+import { ArrowLeft, KeyRound, Smartphone } from 'lucide-react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useAuthContext } from '../../context/authContext';
 import { useOrderContext } from '../../context/orderContext';
@@ -42,9 +42,11 @@ export default function PrinterLoginPage() {
       <div className="w-full max-w-md bg-stone-900 text-white rounded-3xl border border-stone-800 shadow-2xl p-6 sm:p-8 space-y-6 animateFade">
         {/* Header Perangkat Printer */}
         <div className="text-center space-y-2">
-          <div className="w-12 h-12 mx-auto rounded-2xl bg-ambercrispy/15 border border-ambercrispy/30 flex items-center justify-center text-ambercrispy">
-            <Printer className="w-6 h-6" strokeWidth={2.2} />
-          </div>
+          <img
+            src="/images/chickenMeetLogo.jpg"
+            alt="Logo Warung Mercon Chicken Meet"
+            className="w-20 h-20 mx-auto rounded-full object-cover bg-white shadow-md ring-2 ring-ambercrispy/40"
+          />
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 text-ambercrispy font-mono text-[10px] font-bold">
             <span>/printer-mode • Otorisasi Perangkat Toko</span>
           </div>

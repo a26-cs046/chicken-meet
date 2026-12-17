@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowLeft, Flame, KeyRound, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, KeyRound, ShieldCheck } from 'lucide-react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useAuthContext } from '../../context/authContext';
 import { useOrderContext } from '../../context/orderContext';
@@ -42,9 +42,11 @@ export default function AdminLoginPage() {
       <div className="w-full max-w-md bg-white rounded-3xl border border-stone-200/90 shadow-card p-6 sm:p-8 space-y-6 animateFade">
         {/* Header Brand */}
         <div className="text-center space-y-2">
-          <div className="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-mercon via-flame to-ambercrispy flex items-center justify-center text-white shadow-md shadow-mercon/25">
-            <Flame className="w-6 h-6" strokeWidth={2.4} />
-          </div>
+          <img
+            src="/images/chickenMeetLogo.jpg"
+            alt="Logo Warung Mercon Chicken Meet"
+            className="w-20 h-20 mx-auto rounded-full object-cover bg-white shadow-md border border-stone-200"
+          />
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-charcoal text-white font-mono text-[10px] font-bold">
             <ShieldCheck className="w-3.5 h-3.5 text-ambercrispy" />
             <span>/admin • Akses Terbatas</span>

@@ -153,22 +153,37 @@ export default function CartScreen({
                 key={item.uid}
                 className="bg-white rounded-2xl p-4 border border-stone-200/80 shadow-card"
               >
-                <div className="flex items-start justify-between gap-2">
-                  <div className="min-w-0">
-                    <h4 className="text-sm sm:text-base font-extrabold text-charcoal">
-                      {item.name}
-                    </h4>
-                    <div className="flex flex-wrap gap-1.5 mt-1">
-                      {item.sauce && (
-                        <span className="px-2 py-0.5 rounded-md bg-red-50 text-mercon text-[11px] font-bold border border-red-200/60">
-                          Saus: {item.sauce}
-                        </span>
-                      )}
-                      {item.addRice && (
-                        <span className="px-2 py-0.5 rounded-md bg-amber-50 text-amber-900 text-[11px] font-bold border border-amber-200">
-                          + Nasi
-                        </span>
-                      )}
+                <div className="flex items-start justify-between gap-2.5">
+                  <div className="flex items-start gap-3 min-w-0">
+                    {menuDef?.imageUrl && (
+                      <div className="w-12 h-12 rounded-xl bg-white border border-stone-200 overflow-hidden shrink-0">
+                        <img
+                          src={
+                            (item.sauce && menuDef.variantImages?.[item.sauce]) || menuDef.imageUrl
+                          }
+                          alt={item.name}
+                          className={`w-full h-full ${
+                            menuDef.category === 'Minuman' ? 'object-contain p-0.5' : 'object-cover'
+                          }`}
+                        />
+                      </div>
+                    )}
+                    <div className="min-w-0">
+                      <h4 className="text-sm sm:text-base font-extrabold text-charcoal">
+                        {item.name}
+                      </h4>
+                      <div className="flex flex-wrap gap-1.5 mt-1">
+                        {item.sauce && (
+                          <span className="px-2 py-0.5 rounded-md bg-red-50 text-mercon text-[11px] font-bold border border-red-200/60">
+                            Saus: {item.sauce}
+                          </span>
+                        )}
+                        {item.addRice && (
+                          <span className="px-2 py-0.5 rounded-md bg-amber-50 text-amber-900 text-[11px] font-bold border border-amber-200">
+                            + Nasi
+                          </span>
+                        )}
+                      </div>
                     </div>
                   </div>
                   <button
@@ -297,11 +312,21 @@ export default function CartScreen({
                       className="bg-white rounded-xl p-3 border border-amber-200/80 flex items-center justify-between gap-2.5 shadow-sm"
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <div
-                          className={`w-10 h-10 rounded-lg bg-gradient-to-br ${drink.gradient} flex items-center justify-center text-lg shrink-0`}
-                        >
-                          {drink.emoji}
-                        </div>
+                        {drink.imageUrl ? (
+                          <div className="w-11 h-11 rounded-lg bg-white border border-stone-200 overflow-hidden shrink-0">
+                            <img
+                              src={drink.imageUrl}
+                              alt={drink.name}
+                              className="w-full h-full object-contain p-0.5"
+                            />
+                          </div>
+                        ) : (
+                          <div
+                            className={`w-10 h-10 rounded-lg bg-gradient-to-br ${drink.gradient} flex items-center justify-center text-lg shrink-0`}
+                          >
+                            {drink.emoji}
+                          </div>
+                        )}
                         <div className="min-w-0">
                           <div className="text-xs sm:text-sm font-extrabold text-charcoal truncate">
                             {drink.name}

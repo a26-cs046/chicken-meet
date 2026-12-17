@@ -21,6 +21,7 @@ export default function VariantBottomSheet({ item, onClose, onConfirmAdd, onOrde
 
   const unitPrice = item.price + (addRice ? riceAddonPrice : 0);
   const subtotal = unitPrice * qty;
+  const activeImageUrl = (selectedSauce && item.variantImages?.[selectedSauce]) || item.imageUrl;
 
   const handleBackdropClick = (event) => {
     if (event.target === event.currentTarget) {
@@ -38,11 +39,23 @@ export default function VariantBottomSheet({ item, onClose, onConfirmAdd, onOrde
 
         {/* Header Item */}
         <div className="flex items-start gap-3 pb-4 border-b border-stone-100">
-          <div
-            className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${item.gradient} flex items-center justify-center text-2xl shrink-0`}
-          >
-            {item.emoji}
-          </div>
+          {activeImageUrl ? (
+            <div className="w-16 h-16 rounded-2xl bg-white border border-stone-200 overflow-hidden shrink-0 shadow-xs">
+              <img
+                src={activeImageUrl}
+                alt={item.name}
+                className={`w-full h-full ${
+                  item.category === 'Minuman' ? 'object-contain p-1' : 'object-cover'
+                }`}
+              />
+            </div>
+          ) : (
+            <div
+              className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${item.gradient} flex items-center justify-center text-2xl shrink-0`}
+            >
+              {item.emoji}
+            </div>
+          )}
           <div className="flex-1 min-w-0">
             <h3 className="text-base font-extrabold text-charcoal">{item.name}</h3>
             <p className="text-xs text-stone-500 mt-0.5">{item.desc}</p>

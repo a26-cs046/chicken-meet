@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ClipboardList, Flame, Search, ShieldCheck, ShoppingCart } from 'lucide-react';
+import { ClipboardList, Search, ShieldCheck, ShoppingCart } from 'lucide-react';
 import { categoryOptions } from '../../utils/menuCatalog';
 import { formatRupiah } from '../../utils/formatUtils';
 
@@ -22,24 +22,32 @@ export default function CatalogScreen({
 
   return (
     <div className="pb-28 animateFade">
-      {/* Brand Hero Header (Responsif Mobile -> Desktop) */}
-      <header className="bg-gradient-to-br from-mercon via-flame to-ambercrispy text-white relative overflow-hidden">
-        <div className="absolute -right-10 -bottom-10 w-56 h-56 rounded-full bg-white/15 blur-2xl pointer-events-none" />
-        <div className="absolute left-1/3 -top-12 w-48 h-48 rounded-full bg-amber-300/15 blur-2xl pointer-events-none" />
+      {/* Brand Hero Header dengan Foto Kuliner (Responsif Mobile -> Desktop) */}
+      <header className="bg-charcoal text-white relative overflow-hidden">
+        <img
+          src="/images/heroBanner.jpg"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover object-right sm:object-center scale-[1.01] pointer-events-none select-none"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-charcoal/90 via-charcoal/70 to-charcoal/45 sm:from-charcoal/85 sm:via-charcoal/55 sm:to-charcoal/20 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-transparent to-mercon/15 pointer-events-none" />
 
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-6 sm:py-8 relative z-10">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-6 sm:py-9 relative z-10">
           {/* Baris Atas: Brand & Aksi (Admin + Keranjang) */}
           <div className="flex items-start justify-between gap-4">
-            <div className="flex items-start gap-3">
-              <div className="hidden sm:flex w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-sm border border-white/25 items-center justify-center shrink-0 mt-0.5">
-                <Flame className="w-6 h-6 text-white" strokeWidth={2.4} />
-              </div>
-              <div>
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/25 backdrop-blur-sm text-[10px] sm:text-[11px] font-bold mb-2">
+            <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+              <img
+                src="/images/chickenMeetLogo.jpg"
+                alt="Logo Warung Mercon Chicken Meet"
+                className="w-12 h-12 sm:w-16 sm:h-16 rounded-full object-cover bg-white p-0.5 shadow-md ring-2 ring-white/40 shrink-0"
+              />
+              <div className="min-w-0">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/25 backdrop-blur-sm text-[10px] sm:text-[11px] font-bold mb-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  <span>Buka • Pesan Tanpa Login (Guest)</span>
+                  <span>Buka • Pesan Tanpa Login</span>
                 </div>
-                <h1 className="text-lg sm:text-2xl lg:text-3xl font-extrabold leading-tight tracking-tight">
+                <h1 className="text-base sm:text-2xl lg:text-3xl font-extrabold leading-tight tracking-tight">
                   Warung Mercon &amp; Chicken Meet
                 </h1>
                 <p className="text-xs sm:text-sm text-white/90 mt-1">
@@ -223,12 +231,29 @@ export default function CatalogScreen({
                 >
                   {/* Thumbnail Visual Menu */}
                   <div
-                    className={`w-20 h-20 sm:w-24 sm:h-24 rounded-xl bg-gradient-to-br ${item.gradient} flex flex-col items-center justify-center text-white shrink-0 relative overflow-hidden shadow-inner`}
+                    className={`w-20 h-20 sm:w-24 sm:h-24 rounded-xl shrink-0 relative overflow-hidden ${
+                      item.imageUrl
+                        ? 'bg-white border border-stone-200/80 shadow-xs'
+                        : `bg-gradient-to-br ${item.gradient} flex flex-col items-center justify-center text-white shadow-inner`
+                    }`}
                   >
-                    <span className="text-3xl sm:text-4xl drop-shadow">{item.emoji}</span>
-                    <span className="text-[8px] sm:text-[9px] font-bold uppercase tracking-wider bg-black/25 px-1.5 py-0.5 rounded mt-1">
-                      {item.category.split(' ')[0]}
-                    </span>
+                    {item.imageUrl ? (
+                      <img
+                        src={item.imageUrl}
+                        alt={item.name}
+                        loading="lazy"
+                        className={`w-full h-full ${
+                          item.category === 'Minuman' ? 'object-contain p-1' : 'object-cover'
+                        }`}
+                      />
+                    ) : (
+                      <>
+                        <span className="text-3xl sm:text-4xl drop-shadow">{item.emoji}</span>
+                        <span className="text-[8px] sm:text-[9px] font-bold uppercase tracking-wider bg-black/25 px-1.5 py-0.5 rounded mt-1">
+                          {item.category.split(' ')[0]}
+                        </span>
+                      </>
+                    )}
                     {isSoldOut && (
                       <div className="absolute inset-0 bg-charcoal/70 flex items-center justify-center">
                         <span className="px-2 py-0.5 rounded bg-mercon text-white text-[10px] font-extrabold uppercase tracking-wider">

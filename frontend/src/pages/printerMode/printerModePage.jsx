@@ -158,9 +158,11 @@ export default function PrinterModePage() {
       <header className="sticky top-0 z-30 bg-charcoal text-white border-b border-stone-800 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-ambercrispy/15 border border-ambercrispy/30 flex items-center justify-center text-ambercrispy shrink-0">
-              <Printer className="w-4 h-4" />
-            </div>
+            <img
+              src="/images/chickenMeetLogo.jpg"
+              alt="Logo Chicken Meet"
+              className="w-9 h-9 rounded-full object-cover bg-white ring-1 ring-ambercrispy/50 shrink-0"
+            />
             <div className="min-w-0">
               <span className="text-sm font-extrabold block truncate">Printer Struk Warung</span>
               <p className="text-[11px] text-stone-400 truncate">
