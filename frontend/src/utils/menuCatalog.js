@@ -15,7 +15,60 @@ export const categoryOptions = [
   'Minuman'
 ];
 
-export const menuItems = [
+export const menuImageById = {
+  M01: '/images/menus/cekerMercon.jpg',
+  M02: '/images/menus/dakbalMercon.jpg',
+  M03: '/images/menus/cekerMixSayap.jpg',
+  M04: '/images/menus/baksoMercon.jpg',
+  M05: '/images/menus/sayapMercon.jpg',
+  M06: '/images/menus/sayapMercon.jpg',
+  M07: '/images/menus/sayapMercon.jpg',
+  M08: '/images/menus/sayapMercon.jpg',
+  M09: '/images/menus/sayapMercon.jpg',
+  M10: '/images/menus/sayapMercon.jpg',
+  M11: '/images/menus/sayapMercon.jpg',
+  M12: '/images/menus/spicyChickenWings.jpg',
+  M13: '/images/menus/spicyChickenWings.jpg',
+  M14: '/images/menus/spicyChickenWings.jpg',
+  M15: '/images/menus/spicyChickenWings.jpg',
+  M16: '/images/menus/spicyChickenWings.jpg',
+  M17: '/images/menus/chickenPop.jpg',
+  M18: '/images/menus/chickenPop.jpg',
+  M19: '/images/menus/kulitCrispy.jpg',
+  M20: '/images/menus/kulitCrispy.jpg',
+  M21: '/images/menus/sayapMercon.jpg',
+  M22: '/images/menus/sayapMercon.jpg',
+  M23: '/images/menus/sayapMercon.jpg',
+  M24: '/images/menus/spicyChickenWings.jpg',
+  M25: '/images/menus/spicyChickenWings.jpg',
+  M26: '/images/menus/spicyChickenWings.jpg',
+  M27: '/images/menus/chickenPop.jpg',
+  M28: '/images/menus/kulitCrispy.jpg',
+  M29: '/images/menus/nasi.jpg',
+  M30: '/images/menus/nutrisari.jpg',
+  M31: '/images/menus/teaJus.jpg',
+  M32: '/images/menus/goodDay.webp',
+  M33: '/images/menus/chocolatos.jpg',
+  M34: '/images/menus/tehPucuk.webp',
+  M35: '/images/menus/floridina.webp',
+  M36: '/images/menus/sanqua.webp',
+  M37: '/images/menus/cekerMixBaksoMercon.jpg',
+  M38: '/images/menus/indomieGoreng.jpg',
+  M39: '/images/menus/indomieGorengTelor.jpg'
+};
+
+export const variantImagesById = {
+  M12: { 'Bumbu Woku': '/images/menus/sayapWoku.jpg' },
+  M13: { 'Bumbu Woku': '/images/menus/sayapWoku.jpg' },
+  M14: { 'Bumbu Woku': '/images/menus/sayapWoku.jpg' },
+  M15: { 'Bumbu Woku': '/images/menus/sayapWoku.jpg' },
+  M16: { 'Bumbu Woku': '/images/menus/sayapWoku.jpg' },
+  M24: { 'Bumbu Woku': '/images/menus/sayapWoku.jpg' },
+  M25: { 'Bumbu Woku': '/images/menus/sayapWoku.jpg' },
+  M26: { 'Bumbu Woku': '/images/menus/sayapWoku.jpg' }
+};
+
+const rawMenuItems = [
   {
     id: 'M01',
     name: 'Ceker Mercon',
@@ -563,6 +616,12 @@ export const menuItems = [
     keywords: ['sanqua', 'air', 'mineral', 'putih', 'minuman', 'm36']
   }
 ];
+
+export const menuItems = rawMenuItems.map((item) => ({
+  ...item,
+  imageUrl: menuImageById[item.id] || null,
+  variantImages: variantImagesById[item.id] || null
+}));
 
 export const initialOrders = [
   {

@@ -63,21 +63,22 @@ export async function updatePrintJobStatusWithAdapter(
   { status, retryCount, errorMessage = null, printedAt = null }
 ) {
   if (!useBackendApi || !printJobId) {
-    return { ok: false, source: 'fallback' };
+    return { ok: false, statusCode: null, source: 'fallback' };
   }
 
   try {
-    await updatePrintJobStatus(printJobId, {
-      status,
-      retry_count: retryCount,
-      retryCount,
-      error_message: errorMessage,
-      errorMessage,
-      printed_at: printedAt,
-      printedAt
-    });
-    return { ok: true, source: 'api' };
-  } catch {
-    return { ok: false, source: 'fallback' };
+    const payload = { status };
+    if (retryCount !== undefined) payload.retryCount = retryCount;
+    if (errorMessage !== undefined) payload.errorMessage = errorMessage;
+    if (printedAt !== undefined && printedAt !== null) payload.printedAt = printedAt;
+
+    await updatePrintJobStatus(printJobId, payload);
+    return { ok: true, statusCode: 200, source: 'api' };
+  } catch (error) {
+    return {
+      ok: false,
+      statusCode: error?.response?.status || null,
+      source: 'fallback'
+    };
   }
 }

@@ -1,1 +1,1 @@
-from .nlp_schema import ExtractRequest, ExtractResponse
+from .nlp_schema import *

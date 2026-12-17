@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Trash2, Upload } from 'lucide-react';
+import { Download, Maximize2, Trash2, Upload } from 'lucide-react';
 import { riceAddonPrice } from '../../utils/menuCatalog';
 import { formatRupiah, generateIdempotencyKey } from '../../utils/formatUtils';
 import { extractNlpNote } from '../../utils/nlpExtractor';
@@ -33,6 +33,7 @@ export default function CheckoutScreen({
 }) {
   const [formState, setFormState] = useState(initialFormState);
   const [proofPreviewUrl, setProofPreviewUrl] = useState('');
+  const [isQrisZoomOpen, setIsQrisZoomOpen] = useState(false);
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const submittingLockRef = useRef(false);
@@ -538,74 +539,46 @@ export default function CheckoutScreen({
 
             {/* Box QRIS Statis & Unggah Bukti Bayar */}
             {showQrisBox && (
-              <div className="rounded-xl border border-stone-200 bg-cream p-4 text-center space-y-2.5">
+              <div className="rounded-xl border border-stone-200 bg-cream p-4 text-center space-y-3">
                 <div className="flex items-center justify-between text-[10px] font-extrabold">
                   <span className="px-2 py-0.5 rounded bg-charcoal text-white font-mono">
-                    QRIS STATIS
+                    QRIS RESMI
                   </span>
-                  <span className="text-stone-500">Warung Mercon &amp; Chicken Meet</span>
+                  <span className="text-stone-600">Warung Mercon Chicken Meet</span>
                 </div>
 
-                <div className="w-36 h-36 mx-auto bg-white p-2 rounded-xl border border-stone-200 shadow-sm flex items-center justify-center">
-                  <svg
-                    viewBox="0 0 100 100"
-                    className="w-full h-full text-charcoal"
-                    fill="currentColor"
+                <div className="w-full max-w-[240px] mx-auto bg-white p-2 rounded-2xl border border-stone-200 shadow-sm">
+                  <button
+                    type="button"
+                    onClick={() => setIsQrisZoomOpen(true)}
+                    className="group relative block w-full overflow-hidden rounded-xl cursor-pointer"
+                    title="Klik untuk perbesar QRIS"
                   >
-                    <rect
-                      x="4"
-                      y="4"
-                      width="26"
-                      height="26"
-                      rx="3"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="6"
+                    <img
+                      src="/images/qrisChickenMeet.jpg"
+                      alt="QRIS Warung Mercon Chicken Meet"
+                      className="w-full h-auto object-contain rounded-xl"
                     />
-                    <rect x="11" y="11" width="12" height="12" rx="1" />
-                    <rect
-                      x="70"
-                      y="4"
-                      width="26"
-                      height="26"
-                      rx="3"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="6"
-                    />
-                    <rect x="77" y="11" width="12" height="12" rx="1" />
-                    <rect
-                      x="4"
-                      y="70"
-                      width="26"
-                      height="26"
-                      rx="3"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="6"
-                    />
-                    <rect x="11" y="77" width="12" height="12" rx="1" />
-                    <rect x="38" y="8" width="8" height="8" />
-                    <rect x="52" y="8" width="8" height="8" />
-                    <rect x="44" y="20" width="10" height="8" />
-                    <rect x="38" y="34" width="12" height="12" fill="#DC2626" />
-                    <rect x="54" y="36" width="8" height="8" />
-                    <rect x="10" y="42" width="10" height="8" />
-                    <rect x="24" y="48" width="10" height="10" />
-                    <rect x="44" y="52" width="12" height="10" />
-                    <rect x="64" y="46" width="10" height="14" />
-                    <rect x="80" y="42" width="12" height="10" />
-                    <rect x="40" y="70" width="8" height="12" />
-                    <rect x="54" y="68" width="12" height="8" />
-                    <rect x="72" y="68" width="10" height="10" />
-                    <rect x="86" y="64" width="8" height="14" />
-                    <rect x="54" y="82" width="10" height="10" />
-                    <rect x="70" y="84" width="22" height="8" />
-                  </svg>
+                    <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-charcoal/80 text-white text-[10px] font-bold opacity-90 group-hover:opacity-100 transition">
+                      <Maximize2 className="w-3 h-3" />
+                      <span>Perbesar</span>
+                    </span>
+                  </button>
+                </div>
+
+                <div className="flex items-center justify-center gap-2">
+                  <a
+                    href="/images/qrisChickenMeet.jpg"
+                    download="QRIS-Warung-Mercon-Chicken-Meet.jpg"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-stone-300 text-charcoal text-[11px] font-bold hover:border-mercon hover:text-mercon transition"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span>Simpan QRIS ke Galeri</span>
+                  </a>
                 </div>
 
                 <div className="font-mono text-xs sm:text-sm font-extrabold text-charcoal">
-                  Nominal: {formatRupiah(totalPrice)}
+                  Nominal Bayar: {formatRupiah(totalPrice)}
                 </div>
 
                 <input
@@ -683,6 +656,51 @@ export default function CheckoutScreen({
           </div>
         </div>
       </div>
+
+      {/* Modal Perbesar QRIS agar mudah di-scan atau di-screenshot */}
+      {isQrisZoomOpen && (
+        <div
+          onClick={(event) => {
+            if (event.target === event.currentTarget) {
+              setIsQrisZoomOpen(false);
+            }
+          }}
+          className="fixed inset-0 z-50 bg-charcoal/75 backdrop-blur-xs flex items-center justify-center p-4"
+        >
+          <div className="w-full max-w-sm bg-white rounded-3xl p-4 space-y-3 shadow-2xl animateFade">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-extrabold text-charcoal">
+                QRIS Warung Mercon Chicken Meet
+              </span>
+              <button
+                type="button"
+                onClick={() => setIsQrisZoomOpen(false)}
+                className="w-8 h-8 rounded-full bg-stone-100 text-stone-600 hover:text-charcoal font-bold cursor-pointer"
+              >
+                ✕
+              </button>
+            </div>
+            <img
+              src="/images/qrisChickenMeet.jpg"
+              alt="QRIS Warung Mercon Chicken Meet"
+              className="w-full h-auto rounded-2xl border border-stone-200"
+            />
+            <div className="flex items-center justify-between gap-2 pt-1">
+              <span className="font-mono text-sm font-extrabold text-mercon">
+                {formatRupiah(totalPrice)}
+              </span>
+              <a
+                href="/images/qrisChickenMeet.jpg"
+                download="QRIS-Warung-Mercon-Chicken-Meet.jpg"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-charcoal text-white text-xs font-extrabold hover:bg-stone-800 transition"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Simpan QRIS</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
