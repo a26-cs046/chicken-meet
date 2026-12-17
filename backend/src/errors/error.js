@@ -1,4 +1,4 @@
-import { ClientError, NotFoundError, InvariantError, UnauthorizedError, ForbiddenError } from './index.js';
+import { ClientError, NotFoundError, InvariantError, UnauthorizedError, ForbiddenError, ExternalServiceError } from './index.js';
 import { resError } from '../utils/response.js';
 
 export default function errorHandler (error, req, res, next) {
@@ -27,7 +27,8 @@ export default function errorHandler (error, req, res, next) {
     error instanceof NotFoundError ||
     error instanceof InvariantError ||
     error instanceof UnauthorizedError ||
-    error instanceof ForbiddenError
+    error instanceof ForbiddenError ||
+    error instanceof ExternalServiceError
   ) {
     return resError(res, error.statusCode, error.message);
   }
