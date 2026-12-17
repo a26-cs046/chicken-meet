@@ -6,7 +6,6 @@ import {
   BluetoothOff,
   Check,
   Download,
-  Flame,
   LogOut,
   Package,
   Printer,
@@ -176,9 +175,11 @@ export default function AdminPage() {
       <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-stone-200/80 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-mercon via-flame to-ambercrispy flex items-center justify-center text-white shadow-sm shrink-0">
-              <Flame className="w-4 h-4" strokeWidth={2.4} />
-            </div>
+            <img
+              src="/images/chickenMeetLogo.jpg"
+              alt="Logo Chicken Meet"
+              className="w-10 h-10 rounded-full object-cover bg-white border border-stone-200 shadow-xs shrink-0"
+            />
             <div className="min-w-0">
               <div className="flex items-center gap-2">
                 <span className="text-sm font-extrabold text-charcoal truncate">
@@ -644,11 +645,23 @@ export default function AdminPage() {
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div
-                        className={`w-11 h-11 rounded-xl bg-gradient-to-br ${menu.gradient} flex items-center justify-center text-xl shrink-0`}
-                      >
-                        {menu.emoji}
-                      </div>
+                      {menu.imageUrl ? (
+                        <div className="w-11 h-11 rounded-xl bg-white border border-stone-200 overflow-hidden shrink-0">
+                          <img
+                            src={menu.imageUrl}
+                            alt={menu.name}
+                            className={`w-full h-full ${
+                              menu.category === 'Minuman' ? 'object-contain p-0.5' : 'object-cover'
+                            }`}
+                          />
+                        </div>
+                      ) : (
+                        <div
+                          className={`w-11 h-11 rounded-xl bg-gradient-to-br ${menu.gradient} flex items-center justify-center text-xl shrink-0`}
+                        >
+                          {menu.emoji}
+                        </div>
+                      )}
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5">
                           <span className="font-mono text-[10px] font-bold text-stone-400">

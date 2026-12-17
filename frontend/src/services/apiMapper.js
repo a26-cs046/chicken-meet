@@ -70,6 +70,8 @@ export function mapMenuFromApi(apiMenu) {
     hasSauce: variants.length > 0,
     canAddRice,
     isAvailable: apiMenu.isAvailable ?? apiMenu.is_available ?? true,
+    imageUrl: apiMenu.imageUrl || apiMenu.image_url || uiMeta.imageUrl || null,
+    variantImages: uiMeta.variantImages || null,
     emoji: apiMenu.emoji || uiMeta.emoji || '🍗',
     gradient: apiMenu.gradient || uiMeta.gradient || 'from-red-600 to-orange-500',
     keywords: Array.isArray(apiMenu.keywords)
