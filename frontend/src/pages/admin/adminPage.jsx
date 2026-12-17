@@ -1,11 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
+  Bluetooth,
+  BluetoothConnected,
+  BluetoothOff,
+  Check,
   Download,
   Flame,
   LogOut,
   Package,
   Printer,
+  RefreshCw,
+  RotateCcw,
   Search,
   ShieldCheck,
   Store,
@@ -15,6 +21,7 @@ import {
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuthContext } from '../../context/authContext';
 import { useOrderContext } from '../../context/orderContext';
+import { usePrinterContext } from '../../context/printerContext';
 import { useOrderAlertSound } from '../../hooks/useOrderAlertSound';
 import { categoryOptions } from '../../utils/menuCatalog';
 import { formatRupiah } from '../../utils/formatUtils';
@@ -27,16 +34,24 @@ export default function AdminPage() {
   const { adminSession, logoutAdmin } = useAuthContext();
   const {
     orders,
-    ordersSource,
     catalogMenus,
-    catalogSource,
-    printerHardware,
     refreshAdminOrders,
     adminReprintOrder,
     toggleOrderComplete,
     toggleMenuAvailability,
     showToast
   } = useOrderContext();
+  const {
+    bleStatus,
+    webBluetoothAvailable,
+    isConnectingBle,
+    isSendingDirect,
+    connectPrinter,
+    reconnectPrinter,
+    disconnectPrinter,
+    sendTestPrint,
+    triggerManualPoll
+  } = usePrinterContext();
   const { playOrderChime } = useOrderAlertSound();
 
   useEffect(() => {
@@ -74,66 +89,29 @@ export default function AdminPage() {
 
   const metrics = useMemo(() => {
     const totalOrders = orders.length;
-    const totalRevenue = orders.reduce((sum, order) => sum + Number(order.totalPrice || 0), 0);
-    const printedOrders = orders.filter(
-      (order) => order.printStatus === 'PRINTED' && order.printDuration
-    );
-    const avgPrintTime =
-      printedOrders.length > 0
-        ? (
-            printedOrders.reduce((acc, order) => acc + order.printDuration, 0) /
-            printedOrders.length
-          )
-            .toFixed(1)
-            .replace('.', ',')
-        : '2,4';
+    const activeCount = orders.filter((order) => order.orderStatus !== 'COMPLETED').length;
+    const completedCount = orders.filter((order) => order.orderStatus === 'COMPLETED').length;
     const pendingCount = orders.filter(
       (order) => order.printStatus === 'PENDING' || order.printStatus === 'ERROR'
     ).length;
     const soldOutCount = catalogMenus.filter((menu) => menu.isAvailable === false).length;
 
-    return { totalOrders, totalRevenue, avgPrintTime, pendingCount, soldOutCount };
+    return { totalOrders, activeCount, completedCount, pendingCount, soldOutCount };
   }, [orders, catalogMenus]);
-
-  const hardwareStatusMeta = useMemo(() => {
-    if (printerHardware === 'NORMAL') {
-      return {
-        text: 'Online',
-        sub: 'RawBT Terhubung • 58mm',
-        color: 'text-emerald-600',
-        bg: 'bg-emerald-50 border-emerald-200',
-        dot: 'bg-emerald-500 animate-pulse'
-      };
-    }
-    if (printerHardware === 'OFFLINE') {
-      return {
-        text: 'Offline',
-        sub: 'Printer Tidak Terhubung',
-        color: 'text-mercon',
-        bg: 'bg-red-50 border-red-200',
-        dot: 'bg-mercon'
-      };
-    }
-    return {
-      text: 'Error',
-      sub: 'Kertas Habis / Tutup Terbuka',
-      color: 'text-amber-700',
-      bg: 'bg-amber-50 border-amber-200',
-      dot: 'bg-amber-500'
-    };
-  }, [printerHardware]);
 
   const filterOptions = [
     { id: 'ALL', label: `Semua (${metrics.totalOrders})` },
-    { id: 'PRINTED', label: 'Tercetak' },
-    { id: 'PENDING_ERROR', label: `Pending/Error (${metrics.pendingCount})` },
-    { id: 'COMPLETED', label: 'Selesai' }
+    { id: 'ACTIVE', label: `Belum Selesai (${metrics.activeCount})` },
+    { id: 'COMPLETED', label: `Selesai (${metrics.completedCount})` },
+    ...(metrics.pendingCount > 0
+      ? [{ id: 'PENDING_ERROR', label: `Gagal/Pending Cetak (${metrics.pendingCount})` }]
+      : [])
   ];
 
   const filteredOrders = useMemo(() => {
     const query = orderSearchQuery.trim().toLowerCase();
     return orders.filter((order) => {
-      if (activeFilter === 'PRINTED' && order.printStatus !== 'PRINTED') return false;
+      if (activeFilter === 'ACTIVE' && order.orderStatus === 'COMPLETED') return false;
       if (
         activeFilter === 'PENDING_ERROR' &&
         order.printStatus !== 'PENDING' &&
@@ -175,6 +153,15 @@ export default function AdminPage() {
       );
       return next;
     });
+  };
+
+  const handleReprintOrder = async (orderId) => {
+    await adminReprintOrder(orderId);
+    if (bleStatus.hasPairedDevice) {
+      window.setTimeout(() => {
+        triggerManualPoll();
+      }, 250);
+    }
   };
 
   const handleLogout = async () => {
@@ -241,6 +228,13 @@ export default function AdminPage() {
             >
               <Printer className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Mode Printer</span>
+              {bleStatus.hasPairedDevice && (
+                <span
+                  className={`w-2 h-2 rounded-full ${
+                    bleStatus.connected ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'
+                  }`}
+                />
+              )}
             </button>
 
             <div className="hidden lg:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-stone-100 text-xs font-bold text-charcoal">
@@ -260,191 +254,193 @@ export default function AdminPage() {
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6 animateFade">
-        {/* Banner Judul + Switcher Bagian */}
-        <div className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200/80 shadow-card flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-          <div>
-            <div className="flex items-center gap-2 flex-wrap mb-1">
-              <span className="text-xs font-bold text-mercon">
-                Akses Pemilik &amp; Karyawan Warung
-              </span>
-              <span
-                className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
-                  catalogSource === 'api'
-                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                    : 'bg-amber-50 text-amber-800 border border-amber-200'
-                }`}
-              >
-                {catalogSource === 'api' ? 'Menu: Database Live' : 'Menu: Fallback'}
-              </span>
-              <span
-                className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
-                  ordersSource === 'api'
-                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                    : 'bg-amber-50 text-amber-800 border border-amber-200'
-                }`}
-              >
-                {ordersSource === 'api'
-                  ? 'Order: Database Live'
-                  : 'Order: Menunggu Endpoint /admin/orders'}
-              </span>
+      <main className="max-w-5xl mx-auto px-3.5 sm:px-6 py-4 sm:py-5 space-y-4 animateFade">
+        {/* Bar Kontrol Printer Ringkas 1-Klik */}
+        <div
+          className={`rounded-2xl px-4 py-3 border shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition ${
+            bleStatus.connected
+              ? 'bg-emerald-50/80 border-emerald-200'
+              : bleStatus.hasPairedDevice
+                ? 'bg-amber-50/70 border-amber-200'
+                : 'bg-white border-stone-200/80'
+          }`}
+        >
+          <div className="flex items-center gap-3 min-w-0">
+            <div
+              className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
+                bleStatus.connected
+                  ? 'bg-emerald-600 text-white'
+                  : bleStatus.hasPairedDevice
+                    ? 'bg-amber-500 text-white'
+                    : 'bg-charcoal text-ambercrispy'
+              }`}
+            >
+              {bleStatus.connected ? (
+                <BluetoothConnected className="w-4 h-4" />
+              ) : (
+                <Printer className="w-4 h-4" />
+              )}
             </div>
-            <h2 className="text-xl sm:text-2xl font-extrabold text-charcoal">
-              Dashboard Pemantauan Pesanan Real-Time
-            </h2>
-            <p className="text-xs sm:text-sm text-stone-500 mt-0.5">
-              Pantau antrean masuk, cetak ulang 1 klik, serta atur ketersediaan menu secara langsung.
-            </p>
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="text-sm font-extrabold text-charcoal truncate">
+                  {bleStatus.connected
+                    ? `Printer Aktif • ${bleStatus.deviceName}`
+                    : bleStatus.reconnecting
+                      ? `Menyambung ulang ${bleStatus.deviceName || 'Printer'}...`
+                      : bleStatus.hasPairedDevice
+                        ? `Printer Siaga • ${bleStatus.deviceName}`
+                        : 'Printer Belum Terhubung'}
+                </span>
+                {bleStatus.connected && (
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold">
+                    <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+                    AUTO-PRINT
+                  </span>
+                )}
+              </div>
+              <p className="text-[11px] text-stone-600 truncate">
+                {bleStatus.connected
+                  ? 'Struk pesanan baru langsung keluar otomatis.'
+                  : bleStatus.hasPairedDevice
+                    ? 'Otomatis menyambung & mencetak saat pesanan masuk.'
+                    : webBluetoothAvailable
+                      ? 'Hubungkan 1x agar struk langsung tercetak otomatis.'
+                      : 'Bluetooth langsung belum aktif di browser ini.'}
+              </p>
+            </div>
           </div>
 
-          <div className="inline-flex items-center p-1 rounded-xl bg-stone-100 border border-stone-200 self-start lg:self-center">
+          <div className="flex items-center gap-2 flex-wrap shrink-0">
+            {!bleStatus.hasPairedDevice ? (
+              webBluetoothAvailable ? (
+                <button
+                  type="button"
+                  onClick={connectPrinter}
+                  disabled={isConnectingBle}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-mercon text-white text-xs font-extrabold hover:bg-red-700 disabled:opacity-60 shadow-sm transition cursor-pointer"
+                >
+                  <Bluetooth className="w-3.5 h-3.5" />
+                  <span>{isConnectingBle ? 'Mencari Printer...' : 'Hubungkan Printer'}</span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => navigate('/printer-mode')}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-charcoal text-ambercrispy text-xs font-extrabold hover:bg-stone-800 transition cursor-pointer"
+                >
+                  <Printer className="w-3.5 h-3.5" />
+                  <span>Pengaturan Printer</span>
+                </button>
+              )
+            ) : (
+              <>
+                {!bleStatus.connected && (
+                  <button
+                    type="button"
+                    onClick={reconnectPrinter}
+                    disabled={isConnectingBle || bleStatus.reconnecting}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold hover:bg-emerald-700 disabled:opacity-60 transition cursor-pointer"
+                  >
+                    <RefreshCw
+                      className={`w-3.5 h-3.5 ${bleStatus.reconnecting ? 'animate-spin' : ''}`}
+                    />
+                    <span>Sambungkan</span>
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={sendTestPrint}
+                  disabled={isSendingDirect}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-stone-300 text-charcoal text-xs font-bold hover:border-charcoal disabled:opacity-60 transition cursor-pointer"
+                >
+                  <Printer className="w-3.5 h-3.5" />
+                  <span>{isSendingDirect ? 'Mencetak...' : 'Tes Cetak'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={disconnectPrinter}
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white/80 border border-stone-200 text-stone-500 text-xs font-bold hover:text-mercon hover:border-red-200 transition cursor-pointer"
+                >
+                  <BluetoothOff className="w-3.5 h-3.5" />
+                  <span>Putuskan</span>
+                </button>
+              </>
+            )}
+          </div>
+        </div>
+
+        {/* Switcher Ringkas: Pesanan Masuk / Kelola Menu */}
+        <div className="flex items-center justify-between gap-3 flex-wrap">
+          <div className="inline-flex items-center p-1 rounded-xl bg-white border border-stone-200 shadow-xs">
             <button
               type="button"
               onClick={() => setActiveSection('orders')}
-              className={`px-3.5 py-2 rounded-lg text-xs font-extrabold transition cursor-pointer ${
+              className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-extrabold transition cursor-pointer ${
                 activeSection === 'orders'
                   ? 'bg-charcoal text-white shadow-sm'
                   : 'text-stone-600 hover:text-charcoal'
               }`}
             >
-              Pesanan Masuk ({metrics.totalOrders})
+              Pesanan ({metrics.activeCount} Aktif)
             </button>
             <button
               type="button"
               onClick={() => setActiveSection('menus')}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-extrabold transition cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-extrabold transition cursor-pointer ${
                 activeSection === 'menus'
                   ? 'bg-charcoal text-white shadow-sm'
                   : 'text-stone-600 hover:text-charcoal'
               }`}
             >
               <Package className="w-3.5 h-3.5" />
-              <span>Kelola Menu</span>
+              <span>Stok Menu</span>
               {metrics.soldOutCount > 0 && (
-                <span className="px-1.5 py-0.2 rounded-full bg-mercon text-white font-mono text-[10px]">
-                  {metrics.soldOutCount} Habis
+                <span className="px-1.5 py-0.5 rounded-full bg-mercon text-white font-mono text-[10px] leading-none">
+                  {metrics.soldOutCount}
                 </span>
               )}
             </button>
           </div>
+
+          {activeSection === 'orders' && (
+            <div className="relative flex items-center flex-1 sm:flex-none sm:w-64">
+              <Search className="w-4 h-4 text-stone-400 absolute left-3 pointer-events-none" />
+              <input
+                type="text"
+                value={orderSearchQuery}
+                onChange={(event) => setOrderSearchQuery(event.target.value)}
+                placeholder="Cari #A001 atau nama..."
+                className="w-full pl-9 pr-3 py-2 rounded-xl bg-white border border-stone-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-mercon/30 focus:border-mercon"
+              />
+            </div>
+          )}
         </div>
 
-        {/* 4 KPI Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-card">
-            <div className="text-xs font-bold text-stone-500">Total Pesanan &amp; Omzet</div>
-            <div className="flex items-end justify-between mt-2">
-              <span className="font-mono text-3xl font-extrabold text-charcoal">
-                {metrics.totalOrders}
-              </span>
-              <span className="font-mono text-xs font-extrabold px-2 py-0.5 rounded-full bg-red-50 text-mercon">
-                {formatRupiah(metrics.totalRevenue)}
-              </span>
-            </div>
-          </div>
-
-          <div className="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-card">
-            <div className="text-xs font-bold text-stone-500">Rata-rata Waktu Cetak</div>
-            <div className="flex items-end justify-between mt-2">
-              <span className="font-mono text-3xl font-extrabold text-charcoal">
-                {metrics.avgPrintTime}{' '}
-                <span className="text-base font-bold text-stone-400">dtk</span>
-              </span>
-              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">
-                Target ≤15 dtk
-              </span>
-            </div>
-          </div>
-
-          <div
-            className={`rounded-2xl p-5 border shadow-card ${
-              metrics.pendingCount > 0
-                ? 'border-amber-300 bg-amber-50/40'
-                : 'bg-white border-stone-200/80'
-            }`}
-          >
-            <div className="text-xs font-bold text-stone-500">Menunggu Cetak (Pending/Error)</div>
-            <div className="flex items-end justify-between mt-2">
-              <span
-                className={`font-mono text-3xl font-extrabold ${
-                  metrics.pendingCount > 0 ? 'text-mercon' : 'text-charcoal'
-                }`}
-              >
-                {metrics.pendingCount}
-              </span>
-              <span
-                className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${
-                  metrics.pendingCount > 0
-                    ? 'bg-red-100 text-mercon'
-                    : 'bg-stone-100 text-stone-600'
-                }`}
-              >
-                {metrics.pendingCount > 0 ? 'Perlu Tindakan' : 'Antrean Bersih'}
-              </span>
-            </div>
-          </div>
-
-          <div className={`rounded-2xl p-5 border shadow-card ${hardwareStatusMeta.bg}`}>
-            <div className="text-xs font-bold text-stone-600">Status Printer</div>
-            <div className="flex items-center gap-2 mt-2">
-              <span className={`w-3 h-3 rounded-full ${hardwareStatusMeta.dot}`} />
-              <span className={`text-2xl font-extrabold ${hardwareStatusMeta.color}`}>
-                {hardwareStatusMeta.text}
-              </span>
-            </div>
-            <div className="text-[11px] font-semibold text-stone-600 mt-1">
-              {hardwareStatusMeta.sub}
-            </div>
-          </div>
-        </div>
-
-        {/* BAGIAN 1: DAFTAR PESANAN MASUK */}
+        {/* BAGIAN 1: DAFTAR PESANAN MASUK (Fokus Utama) */}
         {activeSection === 'orders' ? (
           <div className="bg-white rounded-2xl border border-stone-200/80 shadow-card overflow-hidden">
-            <div className="p-4 sm:p-5 border-b border-stone-100 space-y-3">
-              <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-                <div>
-                  <h3 className="text-base font-extrabold text-charcoal">Daftar Pesanan Masuk</h3>
-                  <p className="text-xs text-stone-500">
-                    Daftar antrean aktif dan status pencetakan struk 58 mm secara real-time.
-                  </p>
-                </div>
-
-                {/* Kolom Pencarian Pesanan */}
-                <div className="relative flex items-center w-full md:w-72">
-                  <Search className="w-4 h-4 text-stone-400 absolute left-3 pointer-events-none" />
-                  <input
-                    type="text"
-                    value={orderSearchQuery}
-                    onChange={(event) => setOrderSearchQuery(event.target.value)}
-                    placeholder="Cari #A004 atau nama pemesan..."
-                    className="w-full pl-9 pr-3 py-2 rounded-xl border border-stone-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-mercon/30 focus:border-mercon"
-                  />
-                </div>
-              </div>
-
-              <div className="flex items-center gap-1.5 flex-wrap">
-                {filterOptions.map((option) => (
-                  <button
-                    key={option.id}
-                    type="button"
-                    onClick={() => setActiveFilter(option.id)}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-                      activeFilter === option.id
-                        ? 'bg-charcoal text-white'
-                        : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
-                    }`}
-                  >
-                    {option.label}
-                  </button>
-                ))}
-              </div>
+            <div className="px-4 py-3 border-b border-stone-100 flex items-center gap-1.5 flex-wrap">
+              {filterOptions.map((option) => (
+                <button
+                  key={option.id}
+                  type="button"
+                  onClick={() => setActiveFilter(option.id)}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
+                    activeFilter === option.id
+                      ? 'bg-charcoal text-white'
+                      : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
+                  }`}
+                >
+                  {option.label}
+                </button>
+              ))}
             </div>
 
             <div className="divide-y divide-stone-100">
               {filteredOrders.length === 0 ? (
                 <div className="p-10 text-center text-sm text-stone-500 font-semibold">
-                  Tidak ada pesanan yang cocok dengan filter atau pencarian ini.
+                  Tidak ada pesanan yang cocok dengan filter ini.
                 </div>
               ) : (
                 filteredOrders.map((order) => {
@@ -452,125 +448,137 @@ export default function AdminPage() {
                   return (
                     <div
                       key={order.id}
-                      className={`p-4 sm:p-5 hover:bg-cream/60 transition flex flex-col lg:flex-row lg:items-center justify-between gap-4 ${
-                        order.isNew ? 'bg-red-50/30' : ''
+                      className={`p-4 sm:p-5 transition flex items-stretch justify-between gap-3 sm:gap-5 ${
+                        isCompleted
+                          ? 'bg-stone-50/70'
+                          : order.isNew
+                            ? 'bg-red-50/35 hover:bg-red-50/50'
+                            : 'hover:bg-cream/60'
                       }`}
                     >
-                      <div className="flex-1 space-y-2">
+                      {/* KIRI: Info Pesanan & Detail Pelengkap */}
+                      <div className={`flex-1 min-w-0 space-y-2 ${isCompleted ? 'opacity-70' : ''}`}>
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="font-mono text-base font-extrabold text-charcoal">
+                          <span className="font-mono text-base sm:text-lg font-extrabold text-charcoal">
                             {order.queueNumber}
                           </span>
-                          {order.isNew && (
+                          <span className="text-sm sm:text-base font-extrabold text-charcoal">
+                            {order.customerName}
+                          </span>
+                          {order.isNew && !isCompleted && (
                             <span className="px-2 py-0.5 rounded-full bg-mercon text-white text-[10px] font-extrabold">
                               BARU
                             </span>
                           )}
-                          <span className="text-sm font-extrabold text-charcoal">
-                            {order.customerName}
-                          </span>
-                          <span className="text-xs px-2 py-0.5 rounded-md bg-stone-100 text-stone-700 font-bold">
+                          <span className="text-[11px] px-2 py-0.5 rounded-md bg-stone-100 text-stone-700 font-bold">
                             {order.orderType === 'TAKE_AWAY'
                               ? 'Take Away'
-                              : `Dine-In${order.tableNumber ? ` • ${order.tableNumber}` : ''}`}
+                              : `Dine-In${order.tableNumber ? ` • Meja ${order.tableNumber}` : ''}`}
                           </span>
-                          <span className="text-xs px-2 py-0.5 rounded-md bg-stone-100 text-stone-700 font-mono font-bold">
+                          <span className="text-[11px] px-2 py-0.5 rounded-md bg-stone-100 text-stone-700 font-mono font-bold">
                             {order.paymentMethod === 'QRIS' ? 'QRIS' : 'TUNAI'}
                           </span>
-                          <PrintStatusBadge order={order} />
-                          {isCompleted && (
-                            <span className="px-2 py-0.5 rounded-full bg-charcoal text-white text-[10px] font-bold">
-                              ✓ SELESAI
-                            </span>
-                          )}
-                          {order.isTimestampAnomaly && (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-orange-100 text-orange-900 border border-orange-300 text-[10px] font-extrabold">
-                              <AlertTriangle className="w-3 h-3" />
-                              <span>Anomali Timestamp</span>
-                            </span>
-                          )}
                         </div>
 
-                        <div className="text-xs text-stone-700 leading-relaxed">
+                        {/* Daftar Menu Pesanan */}
+                        <div className="text-xs sm:text-sm text-stone-800 leading-relaxed space-y-0.5">
                           {order.items.map((item, idx) => (
-                            <span key={`${item.name}-${idx}`} className="inline-block mr-3 mb-1">
+                            <div key={`${item.name}-${idx}`}>
                               <strong>
                                 {item.qty}x {item.name}
                               </strong>
                               {item.addRice && (
-                                <>
-                                  {' '}
-                                  + <span className="text-flame font-bold">Nasi</span>
-                                </>
+                                <span className="text-flame font-bold"> + Nasi</span>
                               )}
                               {item.sauce && (
                                 <span className="text-stone-500"> ({item.sauce})</span>
                               )}
-                            </span>
+                            </div>
                           ))}
                         </div>
 
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          {order.nlpTags && order.nlpTags.length > 0 ? (
-                            <>
-                              <span className="text-[10px] font-extrabold text-sky-700">NLP:</span>
-                              {order.nlpTags.map((tag, idx) => (
+                        {/* Catatan Khusus (jika ada) */}
+                        {((order.nlpTags && order.nlpTags.length > 0) || order.rawNote) && (
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            {order.nlpTags && order.nlpTags.length > 0 ? (
+                              order.nlpTags.map((tag, idx) => (
                                 <span
                                   key={`${tag.label}-${idx}`}
                                   className="px-2 py-0.5 rounded bg-charcoal text-ambercrispy font-mono text-[10px] font-bold"
                                 >
-                                  [{tag.label}: {tag.value}]
+                                  {tag.label}: {tag.value}
                                 </span>
-                              ))}
-                            </>
-                          ) : (
-                            <span className="text-[11px] text-stone-400">Tanpa catatan khusus</span>
-                          )}
-                          <span className="text-[11px] font-mono text-stone-400 ml-auto lg:ml-2">
-                            Masuk: {order.createdAt}
-                            {order.printedAt ? ` • Cetak: ${order.printedAt}` : ''}
-                            {order.completedAt ? ` • Selesai: ${order.completedAt}` : ''}
-                          </span>
-                        </div>
+                              ))
+                            ) : (
+                              <span className="px-2 py-0.5 rounded bg-amber-50 border border-amber-200 text-amber-900 text-[11px] font-semibold">
+                                Catatan: {order.rawNote}
+                              </span>
+                            )}
+                          </div>
+                        )}
 
                         {order.errorMessage && (
                           <div className="text-[11px] font-bold text-mercon bg-red-50 border border-red-200 px-2.5 py-1 rounded-lg inline-block">
                             ⚠ {order.errorMessage}
                           </div>
                         )}
+
+                        {/* Detail Pelengkap + Aksi Sekunder Ringkas */}
+                        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 pt-1 text-[11px] text-stone-500">
+                          <span className="font-mono font-extrabold text-charcoal">
+                            {formatRupiah(order.totalPrice)}
+                          </span>
+                          <span>•</span>
+                          <span className="font-mono">{order.createdAt}</span>
+                          <PrintStatusBadge order={order} />
+                          {order.isTimestampAnomaly && (
+                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-orange-100 text-orange-900 text-[10px] font-bold">
+                              <AlertTriangle className="w-3 h-3" />
+                              Anomali
+                            </span>
+                          )}
+                          <div className="flex items-center gap-1.5 ml-auto sm:ml-1">
+                            <button
+                              type="button"
+                              onClick={() => handleReprintOrder(order.id)}
+                              className="px-2.5 py-1 rounded-lg bg-stone-100 text-stone-700 hover:bg-amber-100 hover:text-amber-900 text-[11px] font-bold transition cursor-pointer"
+                            >
+                              Cetak Ulang
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setModalOrderId(order.id)}
+                              className="px-2.5 py-1 rounded-lg bg-stone-100 text-stone-700 hover:bg-stone-200 text-[11px] font-bold transition cursor-pointer"
+                            >
+                              Struk
+                            </button>
+                          </div>
+                        </div>
                       </div>
 
-                      <div className="flex flex-row lg:flex-col items-center lg:items-end justify-between gap-2.5 shrink-0 pt-2 lg:pt-0 border-t lg:border-t-0 border-stone-100">
-                        <div className="font-mono text-base font-extrabold text-mercon">
-                          {formatRupiah(order.totalPrice)}
-                        </div>
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <button
-                            type="button"
-                            onClick={() => adminReprintOrder(order.id)}
-                            className="px-3 py-1.5 rounded-xl bg-amber-50 text-amber-900 border border-amber-300 text-xs font-bold hover:bg-amber-100 transition cursor-pointer"
-                          >
-                            🖨️ Cetak Ulang
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setModalOrderId(order.id)}
-                            className="px-3 py-1.5 rounded-xl bg-white text-charcoal border border-stone-300 text-xs font-bold hover:border-charcoal transition cursor-pointer"
-                          >
-                            Lihat Struk
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => toggleOrderComplete(order.id)}
-                            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-                              isCompleted
-                                ? 'bg-stone-200 text-stone-700 hover:bg-stone-300'
-                                : 'bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm'
-                            }`}
-                          >
-                            {isCompleted ? 'Batal Selesai' : '✓ Selesai'}
-                          </button>
-                        </div>
+                      {/* KANAN: Tombol Utama Selesai (Besar & Mudah Dijangkau) */}
+                      <div className="shrink-0 flex items-center">
+                        <button
+                          type="button"
+                          onClick={() => toggleOrderComplete(order.id)}
+                          className={`min-w-[96px] sm:min-w-[140px] min-h-[64px] sm:min-h-[72px] px-3.5 sm:px-5 rounded-2xl flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-xs sm:text-base font-extrabold transition cursor-pointer ${
+                            isCompleted
+                              ? 'bg-stone-200 text-stone-600 hover:bg-stone-300'
+                              : 'bg-emerald-600 text-white hover:bg-emerald-700 active:scale-[0.98] shadow-md shadow-emerald-600/20'
+                          }`}
+                        >
+                          {isCompleted ? (
+                            <>
+                              <RotateCcw className="w-4 h-4" />
+                              <span>Batal</span>
+                            </>
+                          ) : (
+                            <>
+                              <Check className="w-5 h-5" strokeWidth={3} />
+                              <span>Selesai</span>
+                            </>
+                          )}
+                        </button>
                       </div>
                     </div>
                   );
@@ -728,7 +736,7 @@ export default function AdminPage() {
                   onClick={() => {
                     const targetId = modalOrder.id;
                     setModalOrderId(null);
-                    adminReprintOrder(targetId);
+                    handleReprintOrder(targetId);
                   }}
                   className="px-4 py-2 rounded-xl bg-amber-50 text-amber-900 border border-amber-300 text-xs font-bold hover:bg-amber-100 transition cursor-pointer"
                 >
