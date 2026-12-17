@@ -14,8 +14,10 @@ import httpx
 from dotenv import load_dotenv
 
 # Muat file ai-service/.env dari lokasi mana pun skrip dijalankan
-BASE_DIR = Path(__file__).resolve().parent.parent
-load_dotenv(BASE_DIR / ".env")
+BASE_DIR = Path(__file__).resolve().parent.parent       # ai-service/
+ROOT_DIR = BASE_DIR.parent                              # chicken-meet/
+load_dotenv(BASE_DIR / ".env", override=False)          # prioritas override lokal
+load_dotenv(ROOT_DIR / ".env", override=False)          # fallback ke .env root (standar tim)
 
 JAKARTA_TZ = ZoneInfo("Asia/Jakarta")
 
