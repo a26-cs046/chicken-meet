@@ -1,3 +1,6 @@
+from app.services.smart_search import smart_search_engine
+from app.schemas.recommendation_schema import SmartSearchRequest, SmartSearchResponse
+
 from fastapi import APIRouter
 
 from app.schemas.recommendation_schema import (
@@ -7,7 +10,7 @@ from app.schemas.recommendation_schema import (
 )
 from app.services.ai_engine import ai_engine
 
-router = APIRouter(prefix="/api/ai", tags=["AI Recommendation & Smart Logic"])
+router = APIRouter(prefix="/api/v1", tags=["AI Recommendation & Smart Logic"])
 
 
 @router.get("/catalog")
@@ -34,3 +37,15 @@ def analyze_order(payload: OrderRequest):
     items_dict = [item.model_dump() for item in payload.items]
     result = ai_engine.analyze_order(items_dict, top_k=payload.top_k)
     return result
+
+@router.post("/search", response_model=SmartSearchResponse)
+def smart_search_and_recommend(payload: SmartSearchRequest):
+    """Smart Search terintegrasi dengan Product Recommendation + Zero-Result Fallback."""
+    cart_dicts = [item.model_dump() for item in payload.cart_items]
+    return smart_search_engine.search_and_recommend(
+        query=payload.query,
+        cart_items=cart_dicts,
+        top_k_search=payload.top_k_search,
+        top_k_rec=payload.top_k_rec,
+        model=payload.model,
+    )

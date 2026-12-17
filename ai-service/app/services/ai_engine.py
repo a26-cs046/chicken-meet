@@ -48,27 +48,72 @@ class ChickenMeetAI:
         for menu, grp in self.df.groupby("menu"):
             variants = sorted(grp["varian"].dropna().unique().tolist())
             price = int(grp["unit_price_num"].mode()[0])
+            menu_lower = menu.lower()
+
+            is_drink = menu in {"Sanqua", "Good Day", "Nutrisari", "Teh Pucuk"}
+            is_rice = menu == "Nasi"
+            is_soupy = menu in {
+                "Ceker Mercon",
+                "Dakbal Mercon",
+                "Bakso Mercon",
+                "Sayap Mercon (3 Sayap)",
+            }
+            is_spicy_menu = menu in {
+                "Ceker Mercon",
+                "Dakbal Mercon",
+                "Bakso Mercon",
+                "Sayap Mercon (3 Sayap)",
+                "Spicy Chicken Wings (4 pcs)",
+            }
+
+            tags: list[str] = []
+            if is_drink:
+                tags.extend(["minuman", "segar", "dingin", "haus"])
+            if is_rice:
+                tags.extend(["nasi", "karbo", "kenyang", "makan berat"])
+            if is_soupy:
+                tags.extend(["kuah", "berkuah", "hangat", "mercon"])
+            if is_spicy_menu:
+                tags.extend(["pedas", "spicy", "hot", "mercon"])
+            if not is_drink and not is_rice and not is_soupy:
+                tags.extend(["goreng", "kering", "crispy", "cemilan", "lauk"])
+            if price <= 15000:
+                tags.extend(["murah", "hemat"])
+
+            # Tambahan kata kunci spesifik dari nama menu
+            if "sayap" in menu_lower or "wings" in menu_lower:
+                tags.extend(["ayam", "sayap", "wings"])
+            if "ceker" in menu_lower or "dakbal" in menu_lower:
+                tags.extend(["ayam", "ceker", "dakbal"])
+            if "kulit" in menu_lower:
+                tags.extend(["ayam", "kulit", "crispy", "cemilan"])
+            if "bakso" in menu_lower:
+                tags.extend(["bakso", "pentol"])
+            if "teh" in menu_lower:
+                tags.extend(["teh", "tea"])
+            if "nutrisari" in menu_lower:
+                tags.extend(["jeruk", "buah"])
+            if "good day" in menu_lower:
+                tags.extend(["kopi", "coffee"])
+            if "sanqua" in menu_lower:
+                tags.extend(["air", "mineral", "putih"])
+
+            unique_tags = sorted(set(tags))
+            variant_text = " ".join(v for v in variants if v != "-")
+            basic_text = f"{menu} {variant_text}".strip().lower()
+            search_text = f"{basic_text} {' '.join(unique_tags)}".strip().lower()
+
             catalog[menu] = {
                 "price": price,
                 "variants": variants,
                 "has_variant": variants != ["-"],
-                "is_drink": menu in {"Sanqua", "Good Day", "Nutrisari", "Teh Pucuk"},
-                "is_rice": menu == "Nasi",
-                "is_soupy": menu
-                in {
-                    "Ceker Mercon",
-                    "Dakbal Mercon",
-                    "Bakso Mercon",
-                    "Sayap Mercon (3 Sayap)",
-                },
-                "is_spicy_menu": menu
-                in {
-                    "Ceker Mercon",
-                    "Dakbal Mercon",
-                    "Bakso Mercon",
-                    "Sayap Mercon (3 Sayap)",
-                    "Spicy Chicken Wings (4 pcs)",
-                },
+                "is_drink": is_drink,
+                "is_rice": is_rice,
+                "is_soupy": is_soupy,
+                "is_spicy_menu": is_spicy_menu,
+                "tags": unique_tags,
+                "basic_text": basic_text,
+                "search_text": search_text,
             }
         return catalog
 
