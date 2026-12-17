@@ -22,12 +22,18 @@ export default function CatalogScreen({
 
   return (
     <div className="pb-28 animateFade">
-      {/* Brand Hero Header (Responsif Mobile -> Desktop) */}
-      <header className="bg-gradient-to-br from-mercon via-flame to-ambercrispy text-white relative overflow-hidden">
-        <div className="absolute -right-10 -bottom-10 w-56 h-56 rounded-full bg-white/15 blur-2xl pointer-events-none" />
-        <div className="absolute left-1/3 -top-12 w-48 h-48 rounded-full bg-amber-300/15 blur-2xl pointer-events-none" />
+      {/* Brand Hero Header dengan Foto Kuliner (Responsif Mobile -> Desktop) */}
+      <header className="bg-charcoal text-white relative overflow-hidden">
+        <img
+          src="/images/heroBanner.jpg"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover object-right sm:object-center scale-[1.01] pointer-events-none select-none"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-charcoal/90 via-charcoal/70 to-charcoal/45 sm:from-charcoal/85 sm:via-charcoal/55 sm:to-charcoal/20 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-transparent to-mercon/15 pointer-events-none" />
 
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-6 sm:py-8 relative z-10">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-6 sm:py-9 relative z-10">
           {/* Baris Atas: Brand & Aksi (Admin + Keranjang) */}
           <div className="flex items-start justify-between gap-4">
             <div className="flex items-center gap-3 sm:gap-4 min-w-0">
