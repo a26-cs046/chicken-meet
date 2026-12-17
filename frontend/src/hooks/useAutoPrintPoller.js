@@ -3,7 +3,7 @@ import {
   fetchPendingPrintJobsWithAdapter,
   updatePrintJobStatusWithAdapter
 } from '../services/printJobService';
-import { sendReceiptToRawBt } from '../utils/rawBtBridge';
+import { getBluetoothPrinterStatus, sendReceiptToRawBt } from '../utils/rawBtBridge';
 import { formatDurationLabel, formatTimeNow } from '../utils/formatUtils';
 
 const defaultPollIntervalMs = 3000;
@@ -150,8 +150,19 @@ export function useAutoPrintPoller({
       if (result.source === 'api') {
         setPollerSource('api');
         if (result.jobs.length > 0 && printerHardware === 'NORMAL') {
-          for (const job of result.jobs) {
-            await processSingleJob(job);
+          if (transportMode === 'bluetooth' && !getBluetoothPrinterStatus().hasPairedDevice) {
+            for (const job of result.jobs) {
+              if (onOrderSynced) {
+                onOrderSynced({ ...job.order, printStatus: 'PENDING' });
+              }
+            }
+            setLastError(
+              'Printer Web Bluetooth belum dihubungkan. Klik "Hubungkan Printer Bluetooth" agar antrean langsung tercetak.'
+            );
+          } else {
+            for (const job of result.jobs) {
+              await processSingleJob(job);
+            }
           }
         }
       } else {
@@ -161,7 +172,7 @@ export function useAutoPrintPoller({
       isRunningCycleRef.current = false;
       setIsPollingNow(false);
     }
-  }, [printerHardware, processSingleJob]);
+  }, [printerHardware, transportMode, onOrderSynced, processSingleJob]);
 
   useEffect(() => {
     if (!enabled) {
