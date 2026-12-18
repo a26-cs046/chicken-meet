@@ -295,8 +295,8 @@ export default function CartScreen({
           {hasSpicyOrChicken && recommendationDrinks.length > 0 && (
             <div className="rounded-2xl bg-gradient-to-br from-amber-50 via-orange-50/70 to-red-50/50 border border-amber-300/80 p-4 space-y-3 shadow-card">
               <div>
-                <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-purple-600 text-white text-[10px] font-extrabold uppercase tracking-wide">
-                  <span>✨ Rekomendasi Menu Pendamping (Gen AI)</span>
+                <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-200/80 text-amber-950 text-[10px] font-extrabold uppercase tracking-wide">
+                  <span>Rekomendasi Pelengkap</span>
                 </div>
                 <p className="text-xs sm:text-sm font-extrabold text-charcoal mt-1.5">
                   {recommendationReason}

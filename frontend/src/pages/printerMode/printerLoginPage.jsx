@@ -9,7 +9,7 @@ export default function PrinterLoginPage() {
   const { isPrinterAuthenticated, loginPrinter } = useAuthContext();
   const { showToast } = useOrderContext();
 
-  const [deviceId, setDeviceId] = useState('ANDROID-KASIR-01');
+  const [deviceId, setDeviceId] = useState('');
   const [printerPin, setPrinterPin] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -50,10 +50,9 @@ export default function PrinterLoginPage() {
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 text-ambercrispy font-mono text-[10px] font-bold">
             <span>/printer-mode • Otorisasi Perangkat Toko</span>
           </div>
-          <h1 className="text-xl font-extrabold text-white">Aktifkan Mode Printer RawBT</h1>
+          <h1 className="text-xl font-extrabold text-white">Masuk Mode Printer</h1>
           <p className="text-xs text-stone-400">
-            Autentikasi terpisah khusus HP Android kasir/dapur yang terhubung ke thermal printer
-            Bluetooth 58 mm.
+            Autentikasi terpisah khusus perangkat kasir/dapur yang terhubung ke printer thermal 58 mm.
           </p>
         </div>
 
@@ -71,9 +70,13 @@ export default function PrinterLoginPage() {
               <input
                 id="printerDeviceId"
                 type="text"
+                autoComplete="username"
                 value={deviceId}
-                onChange={(event) => setDeviceId(event.target.value)}
-                placeholder="Contoh: ANDROID-KASIR-01"
+                onChange={(event) => {
+                  setDeviceId(event.target.value);
+                  if (errorMessage) setErrorMessage('');
+                }}
+                placeholder="Masukkan ID perangkat printer..."
                 className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-stone-950 border border-stone-700 text-white font-mono text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-ambercrispy/40 focus:border-ambercrispy"
               />
             </div>
@@ -91,6 +94,7 @@ export default function PrinterLoginPage() {
               <input
                 id="printerAccessPin"
                 type="password"
+                autoComplete="current-password"
                 value={printerPin}
                 onChange={(event) => {
                   setPrinterPin(event.target.value);
@@ -113,26 +117,9 @@ export default function PrinterLoginPage() {
             disabled={isSubmitting}
             className="w-full py-3 rounded-xl bg-ambercrispy text-charcoal text-xs font-extrabold hover:bg-amber-400 transition cursor-pointer disabled:opacity-60"
           >
-            {isSubmitting ? 'Memverifikasi...' : 'Aktifkan Konsol Auto-Printing'}
+            {isSubmitting ? 'Memverifikasi...' : 'Masuk ke Mode Printer'}
           </button>
         </form>
-
-        {/* Catatan Kredensial Dev */}
-        {import.meta.env.DEV && (
-          <div className="p-3 rounded-xl bg-white/5 border border-white/10 text-[11px] text-stone-300 space-y-1">
-            <div className="font-bold text-white">Seed Backend (Dev):</div>
-            <div>
-              Device:{' '}
-              <code className="font-mono font-bold text-white bg-black/40 px-1.5 py-0.5 rounded">
-                ANDROID-KASIR-01
-              </code>{' '}
-              • Password:{' '}
-              <code className="font-mono font-bold text-ambercrispy bg-black/40 px-1.5 py-0.5 rounded">
-                printer-rawbt-58mm
-              </code>
-            </div>
-          </div>
-        )}
 
         <div className="pt-2 border-t border-white/10 text-center">
           <Link

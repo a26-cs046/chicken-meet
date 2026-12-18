@@ -1,8 +1,10 @@
 import os
 import time
 from concurrent.futures import ThreadPoolExecutor, TimeoutError as FuturesTimeoutError
+from pathlib import Path
 from typing import Optional
 
+from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 
@@ -11,7 +13,19 @@ from app.utils.preprocessing import preprocess_order_note
 from app.utils.fallback_regex import run_regex_fallback
 from app.prompts.nlp_prompts import SYSTEM_INSTRUCTION
 
-CANDIDATE_MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-flash-latest"]
+_base_dir = Path(__file__).resolve().parents[2]  # ai-service/
+_root_dir = _base_dir.parent                      # chicken-meet/
+load_dotenv(_base_dir / ".env", override=False)
+load_dotenv(_root_dir / ".env", override=False)
+
+_env_model = os.getenv("GEMINI_MODEL", "").strip()
+CANDIDATE_MODELS = [
+    *( [_env_model] if _env_model else [] ),
+    "gemini-2.5-flash-lite",
+    "gemini-2.5-flash",
+    "gemini-2.0-flash",
+    "gemini-flash-latest",
+]
 TIMEOUT_SEC = 4.0
 
 _api_key = os.getenv("GEMINI_API_KEY", "").strip()

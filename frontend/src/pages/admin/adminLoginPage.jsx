@@ -9,7 +9,7 @@ export default function AdminLoginPage() {
   const { isAdminAuthenticated, loginAdmin } = useAuthContext();
   const { showToast } = useOrderContext();
 
-  const [username, setUsername] = useState('Admin Warung');
+  const [username, setUsername] = useState('');
   const [accessToken, setAccessToken] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -70,9 +70,13 @@ export default function AdminLoginPage() {
             <input
               id="adminUsername"
               type="text"
+              autoComplete="username"
               value={username}
-              onChange={(event) => setUsername(event.target.value)}
-              placeholder="Contoh: Admin Warung"
+              onChange={(event) => {
+                setUsername(event.target.value);
+                if (errorMessage) setErrorMessage('');
+              }}
+              placeholder="Masukkan nama pengguna admin..."
               className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-mercon/30 focus:border-mercon"
             />
           </div>
@@ -89,6 +93,7 @@ export default function AdminLoginPage() {
               <input
                 id="adminAccessToken"
                 type="password"
+                autoComplete="current-password"
                 value={accessToken}
                 onChange={(event) => {
                   setAccessToken(event.target.value);
@@ -114,25 +119,6 @@ export default function AdminLoginPage() {
             {isSubmitting ? 'Memverifikasi...' : 'Masuk ke Dashboard Admin'}
           </button>
         </form>
-
-        {/* Catatan Kredensial Dev */}
-        {import.meta.env.DEV && (
-          <div className="p-3 rounded-xl bg-stone-50 border border-stone-200 text-[11px] text-stone-600 space-y-1">
-            <div>
-              <span className="font-bold text-charcoal">Seed Backend (Dev):</span>
-            </div>
-            <div>
-              Nama:{' '}
-              <code className="font-mono font-bold text-charcoal bg-stone-200/70 px-1.5 py-0.5 rounded">
-                Admin Warung
-              </code>{' '}
-              • Password:{' '}
-              <code className="font-mono font-bold text-mercon bg-red-50 px-1.5 py-0.5 rounded">
-                admin#123
-              </code>
-            </div>
-          </div>
-        )}
 
         <div className="pt-2 border-t border-stone-100 text-center">
           <Link
