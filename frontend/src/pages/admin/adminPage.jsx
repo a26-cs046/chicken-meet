@@ -94,9 +94,10 @@ export default function AdminPage() {
     const pendingCount = orders.filter(
       (order) => order.printStatus === 'PENDING' || order.printStatus === 'ERROR'
     ).length;
+    const printErrorCount = orders.filter((order) => order.printStatus === 'ERROR').length;
     const soldOutCount = catalogMenus.filter((menu) => menu.isAvailable === false).length;
 
-    return { totalOrders, activeCount, completedCount, pendingCount, soldOutCount };
+    return { totalOrders, activeCount, completedCount, pendingCount, printErrorCount, soldOutCount };
   }, [orders, catalogMenus]);
 
   const filterOptions = [
@@ -420,6 +421,29 @@ export default function AdminPage() {
         {/* BAGIAN 1: DAFTAR PESANAN MASUK (Fokus Utama) */}
         {activeSection === 'orders' ? (
           <div className="bg-white rounded-2xl border border-stone-200/80 shadow-card overflow-hidden">
+            {metrics.printErrorCount > 0 && (
+              <div
+                role="alert"
+                className="px-4 py-3 bg-red-50 border-b border-red-200 flex flex-col sm:flex-row sm:items-center gap-2"
+              >
+                <div className="flex items-start gap-2 flex-1 text-xs font-bold text-mercon">
+                  <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+                  <span>
+                    {metrics.printErrorCount} struk gagal dicetak setelah 3x percobaan. Cek printer
+                    (kertas, Bluetooth, HP), lalu tekan <strong>Cetak Ulang</strong>.
+                  </span>
+                </div>
+                {activeFilter !== 'PENDING_ERROR' && (
+                  <button
+                    type="button"
+                    onClick={() => setActiveFilter('PENDING_ERROR')}
+                    className="shrink-0 px-3 py-1.5 rounded-lg bg-mercon text-white text-xs font-extrabold hover:bg-red-700 transition cursor-pointer"
+                  >
+                    Lihat Struk Gagal
+                  </button>
+                )}
+              </div>
+            )}
             <div className="px-4 py-3 border-b border-stone-100 flex items-center gap-1.5 flex-wrap">
               {filterOptions.map((option) => (
                 <button

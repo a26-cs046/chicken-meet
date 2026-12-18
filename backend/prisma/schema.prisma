@@ -96,6 +96,7 @@ model PrintJob {
   errorMessage String?   @map("error_message")
   queuedAt      DateTime  @default(now()) @map("queued_at") @db.Timestamptz(3)
   printedAt     DateTime? @map("printed_at") @db.Timestamptz(3)
+  claimedAt     DateTime? @map("claimed_at") @db.Timestamptz(3)
 
   @@map("print_jobs")
 }

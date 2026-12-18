@@ -86,7 +86,6 @@ export default function PrinterModePage() {
   const {
     isAutoPrintEnabled,
     setIsAutoPrintEnabled,
-    keepScreenAwake,
     setKeepScreenAwake,
     transportMode,
     setTransportMode,
@@ -104,6 +103,7 @@ export default function PrinterModePage() {
     lastPollAt,
     pollerSource,
     lastError,
+    isSessionExpired,
     connectPrinter,
     reconnectPrinter,
     disconnectPrinter,
@@ -330,8 +330,17 @@ export default function PrinterModePage() {
               )}
 
               {lastError && (
-                <div className="p-3 rounded-xl bg-red-500/20 border border-red-400/40 text-xs font-bold text-red-100 relative z-10">
-                  ⚠ {lastError}
+                <div className="p-3 rounded-xl bg-red-500/20 border border-red-400/40 text-xs font-bold text-red-100 relative z-10 flex flex-col sm:flex-row sm:items-center gap-2">
+                  <span className="flex-1">⚠ {lastError}</span>
+                  {isSessionExpired && (
+                    <button
+                      type="button"
+                      onClick={handleLogout}
+                      className="shrink-0 px-3 py-1.5 rounded-lg bg-white text-mercon text-xs font-extrabold hover:bg-red-50 transition cursor-pointer"
+                    >
+                      Login Ulang
+                    </button>
+                  )}
                 </div>
               )}
             </div>

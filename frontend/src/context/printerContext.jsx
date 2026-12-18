@@ -92,17 +92,24 @@ export function PrinterProvider({ children }) {
     triggerReceiptFeedAnimation(false);
   }, [triggerReceiptFeedAnimation]);
 
-  const { isPollingNow, pollCount, lastPollAt, pollerSource, lastError, triggerManualPoll } =
-    useAutoPrintPoller({
-      enabled: shouldPollPrintJobs,
-      printerHardware,
-      transportMode,
-      wsUrl,
-      pollIntervalMs: 3000,
-      onOrderSynced: upsertSyncedOrder,
-      onJobPrinted: handleJobPrinted,
-      onToast: showToast
-    });
+  const {
+    isPollingNow,
+    pollCount,
+    lastPollAt,
+    pollerSource,
+    lastError,
+    isSessionExpired,
+    triggerManualPoll
+  } = useAutoPrintPoller({
+    enabled: shouldPollPrintJobs,
+    printerHardware,
+    transportMode,
+    wsUrl,
+    pollIntervalMs: 3000,
+    onOrderSynced: upsertSyncedOrder,
+    onJobPrinted: handleJobPrinted,
+    onToast: showToast
+  });
 
   const connectPrinter = useCallback(async () => {
     setIsConnectingBle(true);
@@ -298,6 +305,7 @@ export function PrinterProvider({ children }) {
       lastPollAt,
       pollerSource,
       lastError,
+      isSessionExpired,
       connectPrinter,
       reconnectPrinter,
       disconnectPrinter,
@@ -324,6 +332,7 @@ export function PrinterProvider({ children }) {
       lastPollAt,
       pollerSource,
       lastError,
+      isSessionExpired,
       connectPrinter,
       reconnectPrinter,
       disconnectPrinter,
