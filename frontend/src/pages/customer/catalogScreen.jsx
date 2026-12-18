@@ -18,7 +18,6 @@ export default function CatalogScreen({
   onQuickAddMenu
 }) {
   const trimmedQuery = searchQuery.trim();
-  const hasFuzzyMatch = filteredItems.some((item) => item.fuzzyMatched);
 
   return (
     <div className="pb-28 animateFade">
@@ -98,7 +97,7 @@ export default function CatalogScreen({
             </div>
           </div>
 
-          {/* Smart Search Bar */}
+          {/* Kotak Pencarian Menu */}
           <div className="mt-5 max-w-2xl">
             <div className="relative flex items-center">
               <Search
@@ -109,12 +108,9 @@ export default function CatalogScreen({
                 type="text"
                 value={searchQuery}
                 onChange={(event) => onSearchChange(event.target.value)}
-                placeholder="Cari menu (coba: syp, cekr, wngs)..."
-                className="w-full pl-10 sm:pl-12 pr-28 sm:pr-32 py-2.5 sm:py-3 rounded-xl bg-white text-charcoal text-xs sm:text-sm font-semibold placeholder:text-stone-400 shadow-md focus:outline-none focus:ring-2 focus:ring-ambercrispy"
+                placeholder="Cari menu (ceker, sayap, wings, minuman)..."
+                className="w-full pl-10 sm:pl-12 pr-4 py-2.5 sm:py-3 rounded-xl bg-white text-charcoal text-xs sm:text-sm font-semibold placeholder:text-stone-400 shadow-md focus:outline-none focus:ring-2 focus:ring-ambercrispy"
               />
-              <span className="absolute right-2 px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-[9px] sm:text-[10px] font-extrabold tracking-tight pointer-events-none">
-                ✨ Smart Search
-              </span>
             </div>
           </div>
         </div>
@@ -151,21 +147,6 @@ export default function CatalogScreen({
 
       {/* Konten Katalog Menu (Grid 1 Kolom Mobile, 2 Kolom Tablet, 3 Kolom Desktop) */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 space-y-4">
-        {trimmedQuery && hasFuzzyMatch && (
-          <div className="px-4 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-semibold flex items-center justify-between gap-2">
-            <span>
-              ✨ Smart Search mencocokkan kata <strong>&ldquo;{trimmedQuery}&rdquo;</strong>
-            </span>
-            <button
-              type="button"
-              onClick={onClearFilter}
-              className="underline font-bold text-amber-800 shrink-0 cursor-pointer"
-            >
-              Hapus
-            </button>
-          </div>
-        )}
-
         {isLoading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5 sm:gap-4">
             {Array.from({ length: 6 }).map((_, idx) => (
@@ -305,11 +286,6 @@ export default function CatalogScreen({
                         {item.hasSauce && (
                           <span className="px-1.5 py-0.5 rounded-md bg-stone-100 text-stone-700 text-[9px] font-bold">
                             {item.variants.length} Varian Saus
-                          </span>
-                        )}
-                        {item.fuzzyMatched && (
-                          <span className="px-1.5 py-0.5 rounded-md bg-purple-100 text-purple-800 text-[9px] font-bold">
-                            Fuzzy Match
                           </span>
                         )}
                       </div>

@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Download, Maximize2, Trash2, Upload } from 'lucide-react';
 import { riceAddonPrice } from '../../utils/menuCatalog';
 import { formatRupiah, generateIdempotencyKey } from '../../utils/formatUtils';
-import { extractNlpNote } from '../../utils/nlpExtractor';
 import {
   maxNoteLength,
   validateCheckoutForm,
@@ -47,7 +46,6 @@ export default function CheckoutScreen({
     };
   }, [proofPreviewUrl]);
 
-  const nlpPreviewTags = useMemo(() => extractNlpNote(formState.note), [formState.note]);
   const hasDrinkInCart = cart.some((item) => item.category === 'Minuman');
   const quickDrinkRecommendations = useMemo(() => {
     if (!hasSpicyOrChicken || hasDrinkInCart) return [];
@@ -428,30 +426,6 @@ export default function CheckoutScreen({
                 </button>
               </div>
             </div>
-
-            {formState.note.trim() && (
-              <div className="pt-2.5 border-t border-stone-100">
-                {nlpPreviewTags.length === 0 ? (
-                  <div className="text-[11px] text-stone-400 italic">
-                    Catatan tidak bermakna akan diabaikan otomatis.
-                  </div>
-                ) : (
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-[11px] font-extrabold text-sky-700">
-                      Ringkasan Dapur:
-                    </span>
-                    {nlpPreviewTags.map((tag, idx) => (
-                      <span
-                        key={`${tag.label}-${idx}`}
-                        className="px-2 py-0.5 rounded bg-charcoal text-ambercrispy font-mono text-[11px] font-bold"
-                      >
-                        [{tag.label}: {tag.value}]
-                      </span>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
           </div>
         </div>
 

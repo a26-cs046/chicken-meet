@@ -232,16 +232,6 @@ export default function MyOrdersPage() {
             )}
           </div>
         )}
-
-        {/* Info Status Sinkronisasi Database */}
-        <div className="p-3.5 rounded-xl bg-stone-100/80 border border-stone-200 text-[11px] text-stone-600 leading-relaxed">
-          <strong className="text-charcoal">
-            {ordersSource === 'api' ? 'Terhubung ke Database:' : 'Menunggu Endpoint Order Backend:'}
-          </strong>{' '}
-          {ordersSource === 'api'
-            ? 'Status pesanan diperbarui langsung dari database melalui GET /api/v1/orders/:id.'
-            : 'Frontend sudah memanggil GET /api/v1/orders/:id secara otomatis dan akan membaca data database penuh segera setelah endpoint pesanan tersedia di backend.'}
-        </div>
       </main>
     </div>
   );

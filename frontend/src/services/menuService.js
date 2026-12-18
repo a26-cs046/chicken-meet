@@ -129,14 +129,18 @@ export async function getCompanionRecommendations(cartItems = [], catalog = []) 
           });
 
         if (matched.length > 0) {
-          const aiReason =
+          const rawReason =
             data?.reason ||
             rawRecommendations.find((entry) => typeof entry?.reason === 'string' && entry.reason)
               ?.reason ||
-            'Cocok buat redain pedas Mercon 🧊';
+            '';
+          const cleanReason = rawReason
+            .replace(/\s*\([^)]*(confidence|lift)[^)]*\)/gi, '')
+            .replace(/\.+$/, '')
+            .trim();
           return {
             items: matched,
-            reason: aiReason,
+            reason: cleanReason || 'Cocok buat redain pedas Mercon 🧊',
             source: 'api'
           };
         }

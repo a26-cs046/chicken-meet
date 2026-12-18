@@ -10,15 +10,16 @@ import {
 const adminStorageKey = 'chickenMeetAdminSession';
 const printerStorageKey = 'chickenMeetPrinterSession';
 
-const fallbackAdminPassword =
-  import.meta.env.VITE_ADMIN_ACCESS_TOKEN || 'admin#123';
-const fallbackPrinterPassword =
-  import.meta.env.VITE_PRINTER_ACCESS_TOKEN || 'printer-rawbt-58mm';
-
 function readStoredSession(storageKey) {
   try {
     const raw = sessionStorage.getItem(storageKey);
-    return raw ? JSON.parse(raw) : null;
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed?.accessToken || parsed?.source === 'offline-dev') {
+      sessionStorage.removeItem(storageKey);
+      return null;
+    }
+    return parsed;
   } catch {
     return null;
   }
@@ -119,7 +120,7 @@ export function AuthProvider({ children }) {
       const data = res?.data || res;
       const role = String(data?.user?.role || '').toLowerCase();
 
-      if (role !== 'admin') {
+      if (role !== 'admin' || !data?.accessToken) {
         return { ok: false, message: 'Akun ini tidak memiliki hak akses Dashboard Admin.' };
       }
 
@@ -147,27 +148,9 @@ export function AuthProvider({ children }) {
         };
       }
 
-      // Fallback offline hanya jika server backend benar-benar tidak terjangkau
-      if (
-        cleanPassword === fallbackAdminPassword ||
-        cleanPassword === 'chicken-meet-dev-token'
-      ) {
-        const offlineSession = {
-          role: 'ADMIN',
-          username: cleanName,
-          accessToken: null,
-          refreshToken: null,
-          source: 'offline-dev',
-          loggedInAt: new Date().toISOString()
-        };
-        saveStoredSession(adminStorageKey, offlineSession);
-        setAdminSession(offlineSession);
-        return { ok: true, session: offlineSession };
-      }
-
       return {
         ok: false,
-        message: 'Gagal terhubung ke server autentikasi backend. Pastikan backend berjalan.'
+        message: 'Gagal terhubung ke server autentikasi. Pastikan backend aktif.'
       };
     }
   }, []);
@@ -202,7 +185,7 @@ export function AuthProvider({ children }) {
       const data = res?.data || res;
       const role = String(data?.user?.role || '').toLowerCase();
 
-      if (role !== 'printer' && role !== 'admin') {
+      if ((role !== 'printer' && role !== 'admin') || !data?.accessToken) {
         return { ok: false, message: 'Akun ini tidak memiliki hak akses Mode Printer.' };
       }
 
@@ -222,25 +205,6 @@ export function AuthProvider({ children }) {
       return { ok: true, session: sessionData };
     } catch (error) {
       const status = error?.response?.status;
-      // Catatan: saat seed backend memasukkan printer ke tabel `printers` bukan `users`,
-      // atau saat offline dev, izinkan fallback dengan password dev agar tes hardware tetap jalan
-      if (cleanPassword === fallbackPrinterPassword) {
-        const fallbackSession = {
-          role: 'PRINTER',
-          deviceId: cleanDeviceId,
-          accessToken: adminSessionRef.current?.accessToken || null,
-          refreshToken: null,
-          source: 'offline-dev',
-          loggedInAt: new Date().toISOString()
-        };
-        saveStoredSession(printerStorageKey, fallbackSession);
-        setPrinterSession(fallbackSession);
-        if (fallbackSession.accessToken) {
-          setAuthToken(fallbackSession.accessToken);
-        }
-        return { ok: true, session: fallbackSession };
-      }
-
       if (status === 401 || status === 403 || status === 400) {
         return {
           ok: false,
@@ -251,7 +215,7 @@ export function AuthProvider({ children }) {
 
       return {
         ok: false,
-        message: 'Gagal terhubung ke server autentikasi backend. Pastikan backend berjalan.'
+        message: 'Gagal terhubung ke server autentikasi. Pastikan backend aktif.'
       };
     }
   }, []);
