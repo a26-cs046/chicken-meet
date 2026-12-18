@@ -20,6 +20,7 @@ IP publik, atau mikrokontroler.
 |---|---|
 | [`README.md`](README.md) | Dokumen ini: arsitektur, keputusan desain, peta kode, hasil uji |
 | [`docs/manualGuide.md`](docs/manualGuide.md) | Manual Guide untuk karyawan & pemilik warung |
+| [`docs/panduanLengkapPrinter.html`](docs/panduanLengkapPrinter.html) | Panduan lengkap bergambar untuk pemilik warung: atur HP & izin Chrome, login Mode Printer, sambung printer, 4 status di layar, checklist "siap jualan", solusi masalah |
 | [`docs/caraSambungPrinter.html`](docs/caraSambungPrinter.html) | Lembar 1 halaman bergambar untuk pemilik warung (orang awam): 5 langkah sambung printer tiap pagi + kalau struk tidak keluar. Buka di browser → Ctrl+P untuk dicetak & ditempel di dekat printer |
 | [`docs/bluetoothSetup.md`](docs/bluetoothSetup.md) | Tutorial teknis menyambungkan WOYA WP58D lewat Chrome Bluetooth (cek BLE, HTTPS/`adb reverse`, arti pesan error) |
 | [`docs/testScenarios.md`](docs/testScenarios.md) | Skenario uji (otomatis + UAT di warung) dengan kolom hasil |

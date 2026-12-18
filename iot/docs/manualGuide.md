@@ -3,6 +3,10 @@
 Panduan untuk **karyawan & pemilik Warung Mercon & Chicken Meet**. Setelah langkah di bawah,
 setiap pesanan online akan langsung tercetak sendiri di printer, tanpa meneruskan chat WhatsApp.
 
+Versi bergambar untuk dibaca di HP / dicetak:
+[`panduanLengkapPrinter.html`](panduanLengkapPrinter.html) (lengkap, dari hari pertama) dan
+[`caraSambungPrinter.html`](caraSambungPrinter.html) (1 halaman, untuk ditempel dekat printer).
+
 ---
 
 ## 1. Perlengkapan
@@ -39,23 +43,31 @@ setiap pesanan online akan langsung tercetak sendiri di printer, tanpa meneruska
 ### 2.3 Login Mode Printer
 1. Isi **Nama / ID Perangkat Toko** (contoh: `ANDROID-KASIR-01`).
 2. Isi **Password / Token Perangkat Printer**.
-3. Tekan **Aktifkan Konsol Auto-Printing**.
+3. Tekan **Masuk ke Mode Printer**.
 
 ---
 
 ## 3. Setiap buka warung
 
 1. Nyalakan printer (lampu biru berkedip).
-2. Di HP, buka Mode Printer. Pastikan **Jalur Koneksi Printer** (bagian bawah halaman) terpilih
-   **Bluetooth Langsung**.
+2. Di HP, buka Mode Printer.
 3. Tekan **Hubungkan Printer**.
 4. Di jendela Chrome yang muncul, pilih **`RPP02N_939C`** → **Sambungkan / Pair**.
 5. Tunggu tulisan **Terhubung: RPP02N_939C** dan label **SIAP CETAK**. Lampu biru printer jadi menyala diam.
-6. Tekan **Tes Cetak Struk**. Satu struk contoh harus keluar.
-7. Pastikan **Layar Tetap Nyala: ON** (bagian bawah halaman). Colok HP ke charger.
-8. Lihat tombol **Cek Antrean (#… • jam)** di sebelahnya: angka `#` harus terus bertambah tiap
-   beberapa detik. Artinya HP sedang memeriksa pesanan baru.
-9. **Biarkan halaman Mode Printer tetap terbuka.** Pesanan baru akan tercetak sendiri.
+6. Tekan **Tes Cetak Struk**. Satu struk contoh harus keluar. Colok HP ke charger.
+7. **Biarkan halaman Mode Printer tetap terbuka.** Pesanan baru akan tercetak sendiri.
+
+### Menu "Pengaturan Lanjutan (Untuk Teknisi / RawBT)"
+
+Menu ini tertutup secara bawaan (di bagian bawah halaman, tekan judulnya untuk membuka). Isinya
+sudah benar dari awal, cukup dicek saat ada masalah:
+
+| Pengaturan | Harus | Keterangan |
+|---|---|---|
+| **Cetak Otomatis** | **ON** | Kalau OFF, pesanan tidak tercetak sendiri. Kembali ON setelah halaman dimuat ulang |
+| **Layar Tetap Nyala** | **ON** | Menjaga layar HP tidak mati |
+| **Jalur Koneksi Printer** | **Bluetooth Langsung** | Pilihan lain (RawBT / Simulasi) hanya untuk teknisi |
+| **Cek Antrean (#… • jam)** | angka `#` terus bertambah | Tanda HP tersambung ke server dan memeriksa pesanan baru tiap 3 detik |
 
 > Pagi pertama buka, server kadang masih "tidur". Kalau **Cek Antrean** masih tertulis **Idle**,
 > tunggu ±1 menit sampai angkanya mulai bertambah.
@@ -84,7 +96,8 @@ setiap pesanan online akan langsung tercetak sendiri di printer, tanpa meneruska
 | `RPP02N_939C` tidak muncul di daftar | Bluetooth/Lokasi HP mati, printer mati, atau sedang dipakai RawBT | Nyalakan Bluetooth & Lokasi, tutup RawBT, matikan-nyalakan printer, dekatkan HP (< 10 m) |
 | Halaman sempat di-*refresh* / Chrome ditutup | Aturan Chrome: izin Bluetooth hilang setelah halaman dimuat ulang | Tekan **Hubungkan Printer** lagi 1x |
 | Muncul **Sesi Mode Printer habis** | Login sudah kedaluwarsa | Tekan **Login Ulang**, login, lalu **Hubungkan Printer** lagi |
-| **Cek Antrean** tertulis **Idle** atau angkanya tidak bertambah | WiFi warung putus, atau server masih bangun dari "tidur" | Cek WiFi HP, tunggu ±1 menit. Kalau tetap Idle, tutup tab lalu buka lagi Mode Printer → **Hubungkan Printer** |
+| Tersambung tapi pesanan tidak tercetak | **Cetak Otomatis: OFF** | Buka **Pengaturan Lanjutan** → tekan sampai **Cetak Otomatis: ON** |
+| **Cek Antrean** (di Pengaturan Lanjutan) tertulis **Idle** atau angkanya tidak bertambah | WiFi warung putus, atau server masih bangun dari "tidur" | Cek WiFi HP, tunggu ±1 menit. Kalau tetap Idle, tutup tab lalu buka lagi Mode Printer → **Hubungkan Printer** |
 | Toast "Gagal cetak … percobaan 1/3" | Sambungan Bluetooth putus sebentar | Biarkan, sistem mencoba lagi otomatis sampai 3x |
 | Toast "Struk … sudah tercetak, tapi status belum terkirim ke server" | Internet putus tepat setelah struk keluar | Biarkan & **jangan refresh**. Dalam ±1 menit status dibetulkan otomatis, struk **tidak** dicetak dobel |
 | Struk tidak keluar, di admin muncul **struk gagal dicetak** | Sudah gagal 3x (printer mati / kertas habis) | Perbaiki printer → di dashboard admin tekan **Lihat Struk Gagal** → **Cetak Ulang** |

@@ -148,9 +148,11 @@ Buka alamat frontend `https://…` di Chrome HP. Selesai.
 
 ## 5. Langkah 2: sambungkan printer
 
-1. Login Mode Printer (`/printer-mode/login`). Saat `npm run dev`, kredensial seed ditampilkan
-   di bawah form login.
-2. Di halaman Mode Printer, bagian **Jalur Koneksi Printer** → pilih **Bluetooth Langsung**.
+1. Login Mode Printer (`/printer-mode/login`) → **Masuk ke Mode Printer**. Akun printer harus ada
+   di database backend (role `printer`). Untuk dev, akunnya dibuat oleh seed
+   ([`backend/src/config/seed.js`](../../backend/src/config/seed.js), `npm run prisma:seed`).
+   Tidak ada lagi login offline: backend harus aktif.
+2. Di halaman Mode Printer, buka **Pengaturan Lanjutan (Untuk Teknisi / RawBT)** → **Jalur Koneksi Printer** → pilih **Bluetooth Langsung**.
 3. Nyalakan printer (lampu biru **berkedip**) → tekan **Hubungkan Printer**.
 4. Jendela pemilih Chrome muncul → pilih **`RPP02N_939C`** → **Sambungkan / Pair**.
 5. Berhasil kalau muncul **Terhubung: RPP02N_939C** + **SIAP CETAK**, dan lampu biru printer
@@ -161,7 +163,7 @@ Buka alamat frontend `https://…` di Chrome HP. Selesai.
 
 ## 6. Langkah 3: uji auto-print tanpa sentuh HP
 
-1. Pastikan **Layar Tetap Nyala: ON** dan **Cek Antrean (#…)** terus bertambah.
+1. Pastikan **Layar Tetap Nyala: ON** dan **Cek Antrean (#…)** terus bertambah (keduanya di **Pengaturan Lanjutan**, juga **Cetak Otomatis: ON**).
 2. Dari laptop, buat pesanan uji dan ukur waktunya:
    ```bash
    node iot/tools/simulateOrders.mjs --api <URL_API> --watch

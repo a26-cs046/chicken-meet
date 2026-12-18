@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panduan lengkap printer struk</title>
+<meta name="claude:search" content="Panduan lengkap bergambar untuk pemilik warung yang awam teknologi: cara menyiapkan HP Android dan Chrome, login ke halaman Mode Printer, menyambungkan printer struk Bluetooth, dan cara memastikan printer sudah tersambung. Berisi persiapan hari pertama, langkah harian, penjelasan cara kerja, tanda-tanda status di layar, dan solusi masalah. Seperti buku petunjuk atau SOP kasir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#141416);--ink:light-dark(#18181b,#f4f4f5);--soft:light-dark(#52525b,#a1a1aa);
+  --panel:light-dark(#f4f4f5,#202024);--line:light-dark(#e4e4e7,#2e2e33);
+  --red:#dc2626;--amber:#f59e0b;--green:#059669;--blue:#2563eb;--dark:#18181b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}html{scroll-padding-top:16px}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,44px);padding-inline:max(5vw,16px)}
+.wrap{max-width:960px;margin:0 auto}
+h1,h2,h3{font-weight:800;line-height:1.12;margin:0}
+h1{font-size:clamp(32px,6vw,48px)}
+h2{font-size:clamp(25px,3.8vw,32px);margin-bottom:6px}
+h3{font-size:20px;margin-bottom:6px}
+p{margin:0}
+.lead{color:var(--soft);margin-bottom:20px}
+b{font-weight:800}
+code,.name{font-family:ui-monospace,Consolas,monospace;font-weight:700;background:var(--panel);border:2px solid var(--line);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+
+/* Kepala */
+.top{background:var(--red);color:#fff}
+.top p{font-size:19px;margin-top:12px;max-width:46ch;opacity:.95}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.nav a{background:#fff;color:var(--red);font-weight:800;text-decoration:none;padding:9px 14px;border-radius:999px;font-size:15px}
+.nav a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+/* Diagram cara kerja */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:8px}
+.flow div{background:var(--panel);border-radius:18px;padding:16px;position:relative}
+.flow div b{display:block;font-size:18px}
+.flow div span{color:var(--soft);font-size:15px}
+.flow .bt{background:var(--blue);color:#fff}.flow .bt span{color:#dbeafe}
+.flow .net{background:var(--dark);color:#fff}.flow .net span{color:#d4d4d8}
+.link{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:14px}
+.link div{border:3px solid var(--line);border-radius:16px;padding:14px}
+.link .b1{border-color:var(--dark)}.link .b2{border-color:var(--blue)}
+
+/* Langkah */
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.step{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;background:var(--panel);border-radius:18px;padding:18px;break-inside:avoid}
+.num{width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:24px;font-weight:800}
+.step ul{margin:8px 0 0;padding-left:20px;display:grid;gap:4px}
+.step .tip{margin-top:10px;font-size:15px;color:var(--soft)}
+.show{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+
+/* Tombol & label tiruan */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:14px;font-weight:800;font-size:15px;white-space:nowrap}
+.b-red{background:var(--red);color:#fff}.b-amber{background:var(--amber);color:#18181b}.b-green{background:var(--green);color:#fff}
+.b-dark{background:var(--dark);color:#fff}.b-grey{background:#e7e5e4;color:#18181b}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;font-weight:800;font-size:14px}
+.pill i{width:10px;height:10px;border-radius:50%}
+.p-ok{background:#064e3b;color:#6ee7b7;border:1px solid #10b981}.p-ok i{background:#34d399}
+.p-no{background:#3f3f46;color:#e4e4e7;border:1px solid #71717a}.p-no i{background:var(--amber)}
+.field{display:grid;gap:4px;background:#27272a;color:#fff;border-radius:12px;padding:10px 12px;width:min(100%,320px)}
+.field small{color:#a1a1aa;font-size:13px}
+.field span{background:#3f3f46;border-radius:8px;padding:8px 10px;font-family:ui-monospace,Consolas,monospace}
+
+/* Lampu */
+.led{display:inline-flex;align-items:center;gap:10px;font-weight:800}
+.dot{width:18px;height:18px;border-radius:50%;flex:none}
+.blue{background:var(--blue);box-shadow:0 0 0 5px color-mix(in srgb,var(--blue) 25%,transparent)}
+.redl{background:var(--red);box-shadow:0 0 0 5px color-mix(in srgb,var(--red) 25%,transparent)}
+.blink{animation:blink 1s steps(2,start) infinite}
+@keyframes blink{to{opacity:.15}}
+@media(prefers-reduced-motion:reduce){.blink{animation:none}}
+
+/* Status di layar Mode Printer */
+.states{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.state{border-radius:18px;overflow:hidden;border:3px solid var(--line);break-inside:avoid}
+.state .scr{background:var(--dark);color:#fff;padding:16px;display:grid;gap:8px}
+.state .scr b{font-size:18px}
+.state .scr small{color:#a1a1aa;font-size:13px}
+.state .say{padding:14px 16px}
+.state.good{border-color:var(--green)}
+.state.good .say{background:color-mix(in srgb,var(--green) 12%,var(--bg))}
+
+/* Checklist siap jualan */
+.check{background:var(--green);color:#fff;border-radius:20px;padding:22px}
+.check ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.check li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start}
+.check li::before{content:"";width:24px;height:24px;border:3px solid #fff;border-radius:6px;margin-top:2px}
+
+/* Tabel masalah */
+.fix{display:grid}
+.fix .r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px;align-items:center;border-bottom:2px solid var(--line);padding-block:14px;break-inside:avoid}
+.fix .r:last-child{border-bottom:0}
+.fix .see{font-weight:800}
+.note{margin-top:14px;background:var(--panel);border-radius:16px;padding:14px 18px}
+
+/* Isian */
+.fill{border:3px dashed var(--line);border-radius:18px;padding:18px;display:grid;gap:14px}
+.fill div{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.fill span{font-weight:700}
+.fill i{flex:1;min-width:160px;border-bottom:2px solid var(--soft);height:26px}
+.fill small{color:var(--soft);font-size:14px}
+footer{color:var(--soft);font-size:14px;text-align:center}
+
+@media(max-width:720px){
+  .flow,.states,.link{grid-template-columns:minmax(0,1fr)}
+  .step{grid-template-columns:40px minmax(0,1fr);padding:16px}
+  .num{width:40px;height:40px;font-size:20px}
+  .fix .r{grid-template-columns:minmax(0,1fr);gap:6px}
+}
+@media print{
+  :root{color-scheme:light}body{font-size:13px}.band{padding-block:14px}.nav{display:none}
+  .top,.check,.btn,.num,.pill,.blue,.redl,.flow .bt,.flow .net,.state .scr,.field{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .blink{animation:none}section{break-before:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="band top">
+  <div class="wrap">
+    <h1>Panduan lengkap printer struk</h1>
+    <p>Dari menyiapkan HP pertama kali, login, menyambungkan printer, sampai cara memastikan printer benar-benar sudah tersambung ke Chrome di HP.</p>
+    <nav class="nav" aria-label="Bagian panduan">
+      <a href="#cara-kerja">Cara kerja</a>
+      <a href="#hari-pertama">Hari pertama</a>
+      <a href="#tiap-hari">Tiap hari</a>
+      <a href="#tanda-tersambung">Tanda tersambung</a>
+      <a href="#masalah">Kalau bermasalah</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="band" id="cara-kerja">
+  <div class="wrap">
+    <h2>Cara kerjanya</h2>
+    <p class="lead">Tidak perlu aplikasi tambahan. HP warung cukup membuka satu halaman di Chrome, lalu halaman itu yang mengirim struk ke printer.</p>
+    <div class="flow">
+      <div><b>1. Pelanggan pesan</b><span>dari HP pelanggan lewat web Chicken Meet</span></div>
+      <div class="net"><b>2. Pesanan masuk server</b><span>tersimpan, tidak bisa hilang</span></div>
+      <div class="net"><b>3. HP warung mengecek</b><span>halaman Mode Printer di Chrome mengecek pesanan baru tiap 3 detik lewat internet</span></div>
+      <div class="bt"><b>4. Struk keluar</b><span>Chrome mengirim struk ke printer lewat Bluetooth</span></div>
+    </div>
+    <div class="link">
+      <div class="b1"><b>Sambungan 1: HP ↔ internet</b><p>Lewat WiFi warung. Kalau putus, pesanan baru tidak terbaca.</p></div>
+      <div class="b2"><b>Sambungan 2: HP ↔ printer</b><p>Lewat Bluetooth, langsung dari Chrome. Tidak perlu dipasangkan di Pengaturan Bluetooth HP.</p></div>
+    </div>
+    <p class="note">Aturan keamanan Chrome: printer hanya boleh disambungkan setelah ada <b>tap manusia</b> di tombol <b>Hubungkan Printer</b>. Karena itu tiap pagi perlu 1 tap. Setelah itu semua otomatis, selama halaman Mode Printer tetap terbuka.</p>
+  </div>
+</section>
+
+<section class="band" id="hari-pertama" style="padding-top:0">
+  <div class="wrap">
+    <h2>Hari pertama (cukup sekali, bersama tim)</h2>
+    <p class="lead">Nama menu di HP bisa sedikit berbeda tergantung merek HP. Cari yang paling mirip.</p>
+    <ol class="steps">
+      <li class="step"><div class="num">1</div><div>
+        <h3>Siapkan barang</h3>
+        <ul>
+          <li>Printer <b>WOYA WP58D</b> + adaptor 9V 2A</li>
+          <li>Kertas thermal <b>58 mm</b></li>
+          <li>HP Android yang selalu ada di warung, sudah terpasang <b>Google Chrome</b></li>
+          <li>WiFi warung yang menyala</li>
+          <li>Dari tim: <b>alamat web</b>, <b>nama perangkat</b>, dan <b>password</b> Mode Printer (tulis di bagian <a href="#catatan">Catatan</a>)</li>
+        </ul>
+      </div></li>
+
+      <li class="step"><div class="num">2</div><div>
+        <h3>Siapkan printer</h3>
+        <ul>
+          <li>Colok adaptor. Buka tutup printer, masukkan gulungan kertas, tarik ujungnya keluar sedikit, tutup sampai berbunyi klik.</li>
+          <li><b>Tes printer:</b> dalam keadaan mati, tahan tombol <b>FEED</b> lalu tekan tombol power. Printer mencetak halaman uji. Kalau kosong/tidak ada tulisan, gulungan kertas terbalik.</li>
+          <li>Kalau setelah mencetak kertas terus maju panjang, printer sedang di mode label: tekan <b>FEED 3 kali</b> supaya kembali ke mode struk.</li>
+        </ul>
+      </div></li>
+
+      <li class="step"><div class="num">3</div><div>
+        <h3>Atur HP</h3>
+        <ul>
+          <li><b>Bluetooth: nyala.</b> Geser layar dari atas ke bawah, tekan ikon Bluetooth.</li>
+          <li><b>Lokasi: nyala.</b> Di tempat yang sama, tekan ikon Lokasi. HP Android lama butuh ini untuk mencari printer.</li>
+          <li><b>Izin Chrome:</b> buka <b>Pengaturan → Aplikasi → Chrome → Izin</b>. Set <b>Perangkat di sekitar</b> = Izinkan, dan <b>Lokasi</b> = Izinkan saat aplikasi digunakan.</li>
+          <li><b>Update Chrome:</b> buka Play Store, cari Chrome, tekan <b>Update</b> kalau ada.</li>
+          <li><b>Hemat baterai: mati</b> selama warung buka, supaya Chrome tidak dihentikan HP.</li>
+          <li>Kalau aplikasi <b>RawBT</b> terpasang, jangan dibuka. Printer hanya bisa tersambung ke satu aplikasi.</li>
+        </ul>
+        <p class="tip">Printer <b>tidak perlu</b> dipasangkan (pairing) di menu Pengaturan Bluetooth HP. Chrome yang akan menyambungkannya sendiri.</p>
+      </div></li>
+
+      <li class="step"><div class="num">4</div><div>
+        <h3>Buka halaman login di Chrome</h3>
+        <p>Buka aplikasi <b>Chrome</b>, tekan kolom alamat di atas, ketik alamat web dari tim ditambah <code>/printer-mode/login</code>, lalu tekan Enter.</p>
+        <div class="show"><div class="field"><small>Kolom alamat Chrome</small><span>https://(alamat-web-warung)/printer-mode/login</span></div></div>
+        <p class="tip">Alamat <b>wajib diawali <code>https://</code></b> (ada ikon gembok). Kalau <code>http://</code> biasa, Bluetooth Chrome tidak mau jalan.</p>
+      </div></li>
+
+      <li class="step"><div class="num">5</div><div>
+        <h3>Login Mode Printer</h3>
+        <p>Isi dua kolom ini, lalu tekan tombol <b>Masuk ke Mode Printer</b>.</p>
+        <div class="show">
+          <div class="field"><small>Nama / ID Perangkat Toko</small><span>nama perangkat dari tim</span></div>
+          <div class="field"><small>Password / Token Perangkat Printer</small><span>••••••••</span></div>
+        </div>
+        <div class="show"><span class="btn b-amber">Masuk ke Mode Printer</span></div>
+        <p class="tip">Berhasil kalau pindah ke halaman berjudul <b>Printer Struk Warung</b>. Kalau muncul "Gagal terhubung ke server autentikasi", cek WiFi lalu coba lagi.</p>
+      </div></li>
+
+      <li class="step"><div class="num">6</div><div>
+        <h3>Pasang ikon di layar HP</h3>
+        <p>Di Chrome, tekan <b>⋮</b> (titik tiga, kanan atas) → <b>Tambahkan ke Layar utama</b> → beri nama <b>Mode Printer</b> → <b>Tambahkan</b>. Besok-besok cukup ketuk ikon ini.</p>
+      </div></li>
+
+      <li class="step"><div class="num">7</div><div>
+        <h3>Cek 3 pengaturan di halaman (sekali)</h3>
+        <p>Gulir ke bawah, tekan <b>Pengaturan Lanjutan (Untuk Teknisi / RawBT)</b> sampai terbuka. Pastikan:</p>
+        <div class="show">
+          <span class="btn b-grey">● Cetak Otomatis: ON</span>
+          <span class="btn b-grey">Layar Tetap Nyala: ON</span>
+          <span class="btn b-dark">Jalur: Bluetooth Langsung</span>
+        </div>
+        <p class="tip">Ketiganya sudah benar dari awal. Cukup dicek, lalu tutup lagi menu itu dengan menekan judulnya. Menu ini tidak perlu disentuh sehari-hari.</p>
+      </div></li>
+
+      <li class="step"><div class="num">8</div><div>
+        <h3>Sambungkan printer pertama kali</h3>
+        <p>Ikuti langkah <a href="#tiap-hari">Tiap hari</a> di bawah. Saat pertama kali, Chrome bisa menampilkan permintaan izin Bluetooth atau "perangkat di sekitar": tekan <b>Izinkan</b> / <b>Aktifkan</b>.</p>
+      </div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="tiap-hari" style="padding-top:0">
+  <div class="wrap">
+    <h2>Tiap pagi saat buka warung</h2>
+    <p class="lead">Sekitar 1 menit. Pastikan Bluetooth HP dan WiFi menyala.</p>
+    <ol class="steps">
+      <li class="step"><div class="num">1</div><div>
+        <h3>Nyalakan printer</h3><p>Tekan tombol power. Tunggu lampu biru berkedip (artinya printer menunggu disambungkan).</p>
+        <div class="show"><span class="led"><span class="dot blue blink"></span>Biru berkedip</span></div>
+      </div></li>
+      <li class="step"><div class="num">2</div><div>
+        <h3>Buka Mode Printer</h3><p>Ketuk ikon <b>Mode Printer</b> di layar HP. Halaman <b>Printer Struk Warung</b> terbuka.</p>
+        <p class="tip">Kalau diminta login lagi, ulangi langkah 5 di Hari pertama.</p>
+      </div></li>
+      <li class="step"><div class="num">3</div><div>
+        <h3>Tekan tombol merah</h3>
+        <div class="show"><span class="btn b-red">Hubungkan Printer</span></div>
+        <p style="margin-top:10px">Muncul kotak daftar perangkat Bluetooth dari Chrome. Tunggu sampai <span class="name">RPP02N_939C</span> muncul, ketuk namanya, lalu tekan tombol sambung di kotak itu (tulisannya bisa <b>Sambungkan</b>, <b>Pasangkan</b>, atau <b>Pair</b>).</p>
+        <p class="tip">Nama tidak muncul? Dekatkan HP ke printer, matikan lalu nyalakan printer, tunggu 10 detik.</p>
+      </div></li>
+      <li class="step"><div class="num">4</div><div>
+        <h3>Tunggu tanda hijau</h3>
+        <p>Judul berubah jadi <b>Terhubung: RPP02N_939C</b> dan muncul label hijau. Lampu biru printer berhenti berkedip.</p>
+        <div class="show"><span class="pill p-ok"><i></i>SIAP CETAK</span><span class="led"><span class="dot blue"></span>Biru menyala diam</span></div>
+      </div></li>
+      <li class="step"><div class="num">5</div><div>
+        <h3>Tes cetak</h3>
+        <div class="show"><span class="btn b-amber">Tes Cetak Struk</span></div>
+        <p style="margin-top:10px">Satu struk contoh keluar. Selesai. Colok HP ke charger, letakkan dekat printer (kurang dari 10 meter), dan <b>biarkan halaman ini terbuka</b> sampai warung tutup.</p>
+      </div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="tanda-tersambung" style="padding-top:0">
+  <div class="wrap">
+    <h2>Cara tahu printer sudah tersambung</h2>
+    <p class="lead">Lihat kotak hitam paling atas di halaman Mode Printer. Ada 4 kemungkinan tulisan:</p>
+    <div class="states">
+      <div class="state">
+        <div class="scr"><b>Hubungkan Printer Struk</b><span><span class="pill p-no"><i></i>BELUM TERHUBUNG</span></span></div>
+        <div class="say"><b>Belum tersambung.</b> Tekan tombol merah <b>Hubungkan Printer</b>.</div>
+      </div>
+      <div class="state">
+        <div class="scr"><b>Menyambung ke RPP02N_939C...</b><small>sedang mencoba otomatis</small></div>
+        <div class="say"><b>Sedang menyambung ulang sendiri.</b> Tunggu beberapa detik, jangan ditekan apa-apa.</div>
+      </div>
+      <div class="state">
+        <div class="scr"><b>Printer Siaga: RPP02N_939C</b><span><span class="pill p-no"><i></i>BELUM TERHUBUNG</span></span></div>
+        <div class="say"><b>Sambungan sempat putus.</b> Tekan tombol hijau <b>Sambungkan Ulang</b>, atau cetak berikutnya akan mencoba sendiri.</div>
+      </div>
+      <div class="state good">
+        <div class="scr"><b>Terhubung: RPP02N_939C</b><span><span class="pill p-ok"><i></i>SIAP CETAK</span></span></div>
+        <div class="say"><b>Tersambung, siap jualan.</b> Pesanan baru tercetak sendiri.</div>
+      </div>
+    </div>
+
+    <div class="check" style="margin-top:16px">
+      <h3>Siap jualan kalau 4 hal ini benar</h3>
+      <ul>
+        <li><span>Di layar: <b>Terhubung: RPP02N_939C</b> + label hijau <b>SIAP CETAK</b></span></li>
+        <li><span>Lampu biru printer <b>menyala diam</b> (tidak berkedip)</span></li>
+        <li><span>Tombol <b>Tes Cetak Struk</b> mengeluarkan struk</span></li>
+        <li><span>Sambungan internet hidup: di Pengaturan Lanjutan, angka pada <b>Cek Antrean (#…)</b> terus bertambah tiap beberapa detik</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="masalah" style="padding-top:0">
+  <div class="wrap">
+    <h2>Kalau ada masalah</h2>
+    <p class="lead">Pesanan tidak akan hilang. Selama printer bermasalah, pesanan tetap tersimpan dan bisa dicetak ulang.</p>
+    <div class="fix">
+      <div class="r"><div class="see">Tombol <b>Hubungkan Printer</b> tidak bisa ditekan, atau ada tulisan "Bluetooth langsung belum aktif"</div><p>Halaman tidak dibuka lewat <code>https://</code>, atau bukan di Chrome. Buka ulang lewat ikon Mode Printer / ketik alamat lengkap dengan <code>https://</code> di Chrome.</p></div>
+      <div class="r"><div class="see"><span class="name">RPP02N_939C</span> tidak muncul di daftar</div><p>Cek Bluetooth & Lokasi HP menyala, izin Chrome <b>Perangkat di sekitar</b> sudah diizinkan, RawBT tertutup. Matikan-nyalakan printer, dekatkan HP.</p></div>
+      <div class="r"><div class="see"><span class="led"><span class="dot blue blink"></span>Lampu biru berkedip lagi</span></div><p>Printer terputus. Tekan <b>Sambungkan Ulang</b> atau <b>Hubungkan Printer</b>.</p></div>
+      <div class="r"><div class="see"><span class="led"><span class="dot redl blink"></span>Lampu merah berkedip</span></div><p>Kertas habis, tutup belum rapat, atau printer terlalu panas. Isi kertas, tutup sampai klik, atau diamkan beberapa menit.</p></div>
+      <div class="r"><div class="see">Tulisan merah <b>Sesi Mode Printer habis</b></div><p>Tekan <b>Login Ulang</b>, login lagi (langkah 5 Hari pertama), lalu <b>Hubungkan Printer</b>.</p></div>
+      <div class="r"><div class="see">Halaman tidak sengaja dimuat ulang / Chrome tertutup</div><p>Buka lagi ikon Mode Printer, ulangi langkah Tiap pagi nomor 3 sampai 5. Ini normal (aturan Chrome).</p></div>
+      <div class="r"><div class="see">Tersambung, tapi pesanan tidak tercetak</div><p>Buka Pengaturan Lanjutan: pastikan <b>Cetak Otomatis: ON</b> dan angka <b>Cek Antrean</b> bertambah. Kalau angkanya diam, cek WiFi. Pagi pertama, server kadang perlu ±1 menit untuk "bangun".</p></div>
+      <div class="r"><div class="see">Muncul "Gagal cetak … percobaan 1/3"</div><p>Biarkan. Sistem mencoba lagi sendiri sampai 3 kali.</p></div>
+      <div class="r"><div class="see">Struk gagal 3 kali</div><p>Perbaiki printer dulu, lalu tekan <b>Kelola Pesanan</b> → <b>Lihat Struk Gagal</b> → <b>Cetak Ulang</b>.</p></div>
+    </div>
+    <p class="note"><b>Jangan:</b> menutup Chrome, menarik layar ke bawah (halaman jadi dimuat ulang), atau membuka aplikasi lain terlalu lama. Boleh pindah ke <b>Kelola Pesanan</b>: printer tetap tersambung.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px">
+    <div>
+      <h2>Saat tutup warung</h2>
+      <ol style="padding-left:22px;display:grid;gap:6px;margin:10px 0 0">
+        <li>Di Mode Printer tekan <b>Putuskan</b>.</li>
+        <li>Matikan printer.</li>
+        <li>Charge HP untuk besok.</li>
+        <li>Simpan kertas di tempat kering, jauh dari panas.</li>
+      </ol>
+    </div>
+    <div class="fill" id="catatan">
+      <h2 style="margin:0">Catatan</h2>
+      <div><span>Alamat web:</span><i></i></div>
+      <div><span>Nama perangkat:</span><i></i></div>
+      <div><span>Kontak tim (WA):</span><i></i></div>
+      <small>Password diberikan tim. Simpan oleh pemilik, jangan ditulis di kertas yang ditempel.</small>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band" style="padding-top:0">Chicken Meet Order · Printer WOYA WP58D (<span class="name">RPP02N_939C</span>)</footer>
+
+</body>
+</html>
