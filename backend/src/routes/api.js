@@ -1,5 +1,6 @@
 import express from 'express';
 import * as authController from '../controllers/auth.controller.js';
+import * as aiController from '../controllers/ai.controller.js';
 import * as menuController from '../controllers/menu.controller.js';
 import * as orderController from '../controllers/order.controller.js';
 import * as adminOrderController from '../controllers/admin-order.controller.js';
@@ -8,6 +9,7 @@ import { loginSchema, refreshSchema, logoutSchema } from '../validators/auth.val
 import { availabilityPayloadSchema, searchQuerySchema } from '../validators/menu.validation.js';
 import { checkoutPayloadSchema, recommendationPayloadSchema } from '../validators/order.validaton.js';
 import { updatePrintJobStatusSchema } from '../validators/print-job.validation.js';
+import { extractNoteSchema } from '../validators/ai.validation.js';
 import validateQuery from '../middleware/validate-query.js';
 import validate from '../middleware/validate.js';
 import { authenticate, authorize } from '../middleware/auth.js';
@@ -38,9 +40,10 @@ router.get('/orders/:orderId', orderController.get);
 router.post('/orders', validate(checkoutPayloadSchema), orderController.store);
 
 /**
- * Recommendations
+ * Recommendations and note extraction
  */
 router.post('/recommendations', validate(recommendationPayloadSchema), orderController.getRecommendations);
+router.post('/extract-note', validate(extractNoteSchema), aiController.extractOrderNote);
 
 /**
  * Admin protected routes

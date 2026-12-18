@@ -3,16 +3,12 @@ import InvariantError from '../errors/invariant.error.js';
 import NotFoundError from '../errors/not-found.error.js';
 import { generateQueueNumber } from '../utils/service.js';
 import { todayDate } from '../utils/time.js';
+import { extractNote, fetchRecommendations } from './ai.service.js';
 
 const riceAddonPrice = 5000;
 const maxNoteLength = 100;
 
-function resolveAiEndpoint (endpointPath) {
-  const cleanPath = String(endpointPath || '').replace(/^\/+/, '');
-  const base = String(process.env.AI_SERVICE_URL || 'http://127.0.0.1:8000').replace(/\/+$/, '');
-  if (base.endsWith('/api/v1')) return `${base}/${cleanPath}`;
-  return `${base}/api/v1/${cleanPath}`;
-}
+// ── Incoming schema helpers (from development) ──────────────────────────
 
 function formatReadableToken (rawToken) {
   return String(rawToken || '')
@@ -49,15 +45,10 @@ function normalizeAiExtractedNote (aiResponse) {
     parsedTags.length > 0
       ? parsedTags.map((tag) => `${tag.label}: ${tag.value}`)
       : hasCleanedNote
-        ? cleanedNote
-            .split('|')
-            .map((part) => part.trim())
-            .filter(Boolean)
+        ? cleanedNote.split('|').map((p) => p.trim()).filter(Boolean)
         : [];
 
-  if (receiptItems.length === 0 && !hasCleanedNote) {
-    return null;
-  }
+  if (receiptItems.length === 0 && !hasCleanedNote) return null;
 
   return {
     cleanedNote: hasCleanedNote ? cleanedNote : null,
@@ -69,41 +60,7 @@ function normalizeAiExtractedNote (aiResponse) {
   };
 }
 
-async function extractOrderNoteFromAi ({ orderId, itemName, quantity, rawNote }) {
-  if (!rawNote) return null;
-
-  const controller = new AbortController();
-  const timer = setTimeout(
-    () => controller.abort(),
-    Number(process.env.AI_TIMEOUT_MS) || 4500
-  );
-
-  try {
-    const res = await fetch(resolveAiEndpoint('extract-note'), {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        order_id: orderId,
-        item_name: itemName,
-        quantity: Math.max(1, Number(quantity) || 1),
-        raw_note: rawNote
-      }),
-      signal: controller.signal
-    });
-    clearTimeout(timer);
-
-    if (!res.ok) {
-      return null;
-    }
-
-    const aiData = await res.json();
-    return normalizeAiExtractedNote(aiData);
-  } catch (error) {
-    clearTimeout(timer);
-    console.warn('AI NLP extract-note fallback:', error?.message || error);
-    return null;
-  }
-}
+// ── End schema helpers ──────────────────────────────────────────────────
 
 export const createOrder = async (payload, idempotencyKey) => {
   const existing = await prisma.order.findUnique({
@@ -123,26 +80,16 @@ export const createOrder = async (payload, idempotencyKey) => {
   const paymentMethod = payload.paymentMethod;
   const paymentProofName = payload.paymentProofName || null;
   const trimmedNote = String(payload.rawNote || '').trim().slice(0, maxNoteLength);
-  const rawNote = trimmedNote && !/^[?\W]+$/.test(trimmedNote) ? trimmedNote : null;
+  const rawNote = /[\p{L}\p{N}]/u.test(trimmedNote) ? trimmedNote : null;
 
   let totalPrice = 0;
   const orderItemsData = payload.items.map((item) => {
     const menu = menuMap[item.menuId];
-    if (!menu) {
-      throw new NotFoundError(`Menu with ID ${item.menuId} not found`);
-    }
+    if (!menu) throw new NotFoundError(`Menu with ID ${item.menuId} not found`);
+    if (menu.isAvailable === false) throw new InvariantError(`Menu ${menu.name} sedang habis`);
+    if (!item.quantity || item.quantity <= 0) throw new InvariantError(`Invalid quantity for menu ID ${item.menuId}`);
 
-    if (menu.isAvailable === false) {
-      throw new InvariantError(`Menu ${menu.name} sedang habis`);
-    }
-
-    if (!item.quantity || item.quantity <= 0) {
-      throw new InvariantError(`Invalid quantity for menu ID ${item.menuId}`);
-    }
-
-    const requestedRice = Boolean(
-      item.selectedVariant?.addRice ?? item.selectedVariant?.add_rice
-    );
+    const requestedRice = Boolean(item.selectedVariant?.addRice ?? item.selectedVariant?.add_rice);
     const allowRiceAddon = Boolean(menu.variantsJson?.can_add_rice);
     const unitPrice = menu.price + (requestedRice && allowRiceAddon ? riceAddonPrice : 0);
     const subtotal = unitPrice * item.quantity;
@@ -161,17 +108,6 @@ export const createOrder = async (payload, idempotencyKey) => {
   const queueDate = todayDate();
   const queueNumber = await generateQueueNumber(prisma, queueDate);
 
-  const primaryItem = orderItemsData[0];
-  const totalQuantity = orderItemsData.reduce((sum, item) => sum + item.quantity, 0);
-  const extractedNoteJson = rawNote
-    ? await extractOrderNoteFromAi({
-        orderId: queueNumber,
-        itemName: primaryItem?.menuNameSnapshot || 'Pesanan Chicken Meet',
-        quantity: totalQuantity,
-        rawNote
-      })
-    : null;
-
   try {
     const newOrder = await prisma.order.create({
       data: {
@@ -185,7 +121,7 @@ export const createOrder = async (payload, idempotencyKey) => {
         paymentMethod,
         paymentProofName,
         rawNote,
-        extractedNoteJson,
+        extractedNoteJson: null,
         totalPrice,
         status: 'RECEIVED',
         orderItems: { create: orderItemsData },
@@ -194,15 +130,34 @@ export const createOrder = async (payload, idempotencyKey) => {
       include: { orderItems: true, printJob: true },
     });
 
+    // Fire-and-forget: normalize with incoming schema before persisting
+    if (rawNote) {
+      extractNote({
+        orderId: newOrder.id,
+        itemName: '',
+        quantity: 1,
+        rawNote,
+      })
+        .then((response) => {
+          const normalized = normalizeAiExtractedNote(response);
+          return prisma.order.update({
+            where: { id: newOrder.id },
+            data: { extractedNoteJson: normalized },
+          });
+        })
+        .catch((error) => {
+          console.error(`Failed to extract note for order ${newOrder.id}:`, error);
+        });
+    }
+
     return { order: newOrder, isCreated: true };
   } catch (error) {
     if (error.code === 'P2002') {
-      const winnerOrderInPayload = await prisma.order.findUnique({
+      const winner = await prisma.order.findUnique({
         where: { idempotencyKey },
         include: { orderItems: true, printJob: true },
       });
-
-      return { order: winnerOrderInPayload, isCreated: false };
+      return { order: winner, isCreated: false };
     }
     throw error;
   }
@@ -230,45 +185,7 @@ export const getOrderById = async (orderId) => {
   });
 };
 
-export const fetchRecommendations = async (cartItems) => {
-  try {
-    if (!cartItems?.length) {
-      return { data: [], fallback: false };
-    }
-
-    const payload = {
-      items: cartItems.map((m) => ({
-        menu: m.name,
-        varian: m.sauce ?? '-',
-        qty: m.qty,
-        notes: m.notes || m.rawNote || '',
-      })),
-      top_k: 3,
-    };
-
-    const controller = new AbortController();
-    const timer = setTimeout(
-      () => controller.abort(),
-      Number(process.env.AI_TIMEOUT_MS) || 5000
-    );
-
-    const res = await fetch(resolveAiEndpoint('recommend'), {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-      signal: controller.signal,
-    });
-    clearTimeout(timer);
-
-    if (!res.ok) {
-      throw new InvariantError(`AI service returned ${res.status}`);
-    }
-
-    const { recommendations = [] } = await res.json();
-
-    return { data: recommendations, fallback: false };
-  } catch (error) {
-    console.error('AI Recommendation error:', error);
-    return { data: [], fallback: true };
-  }
-};
+export const getRecommendedMenus = async (cartItems) => {
+  const { data, fallback } = await fetchRecommendations(cartItems);
+  return { recommendedMenus: data.recommendations, isFallback: fallback };
+};   
