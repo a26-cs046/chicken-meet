@@ -30,7 +30,7 @@ export default function errorHandler (error, req, res, next) {
     error instanceof ForbiddenError ||
     error instanceof ExternalServiceError
   ) {
-    return resError(res, error.statusCode, error.message);
+    return resError(res, error.statusCode, error.message, error.details);
   }
 
   console.error('Unknown   error:', error);
