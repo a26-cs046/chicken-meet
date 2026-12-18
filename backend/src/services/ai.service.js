@@ -97,3 +97,45 @@ export const fetchRecommendations = async (cartItems, top = 3) => {
     throw new ExternalServiceError(`AI service error: ${error.message}`, 500);
   }
 }
+
+export const extractNote = async ({ orderId, itemName, quantity, rawNote }) => {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), AI_TIMEOUT_MS);
+
+  try {
+    const response = await fetch(`${AI_SERVICE_URL}/extract-note`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        order_id: orderId,
+        item_name: itemName,
+        quantity,
+        raw_note: rawNote,
+      }),
+      signal: controller.signal,
+    });
+
+    if (!response.ok) {
+      const details = await response.text();
+      throw new ExternalServiceError(
+        'AI service failed to respond',
+        response.status,
+        details ? `: ${JSON.stringify(details)}` : ''
+      );
+    }
+
+    return await response.json();
+  } catch (error) {
+    if (error instanceof ExternalServiceError) {
+      throw error;
+    }
+    if (error.name === 'AbortError') {
+      throw new ExternalServiceError('AI service request timed out', 408);
+    }
+    throw new ExternalServiceError(`AI service error: ${error.message}`, 500);
+  } finally {
+    clearTimeout(timeout);
+  }
+};

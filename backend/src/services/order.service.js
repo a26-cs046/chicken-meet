@@ -3,7 +3,7 @@ import InvariantError from '../errors/invariant.error.js';
 import NotFoundError from '../errors/not-found.error.js';
 import { generateQueueNumber } from '../utils/service.js';
 import { todayDate } from '../utils/time.js';
-import { fetchRecommendations } from './ai.service.js';
+import { extractNote, fetchRecommendations } from './ai.service.js';
 
 const riceAddonPrice = 5000;
 const maxNoteLength = 100;
@@ -26,7 +26,7 @@ export const createOrder = async (payload, idempotencyKey) => {
   const paymentMethod = payload.paymentMethod;
   const paymentProofName = payload.paymentProofName || null;
   const trimmedNote = String(payload.rawNote || '').trim().slice(0, maxNoteLength);
-  const rawNote = trimmedNote && !/^[?\W]+$/.test(trimmedNote) ? trimmedNote : null;
+  const rawNote = /[\p{L}\p{N}]/u.test(trimmedNote) ? trimmedNote : null;
 
   let totalPrice = 0;
   const orderItemsData = payload.items.map((item) => {
@@ -84,6 +84,24 @@ export const createOrder = async (payload, idempotencyKey) => {
       },
       include: { orderItems: true, printJob: true },
     });
+
+    if (rawNote) {
+      extractNote({
+        orderId: newOrder.id,
+        itemName: '',
+        quantity: 1,
+        rawNote,
+      })
+        .then((response) =>
+          prisma.order.update({
+            where: { id: newOrder.id },
+            data: { extractedNoteJson: response },
+          })
+        )
+        .catch((error) => {
+          console.error(`Failed to extract note for order ${newOrder.id}:`, error);
+        });
+    }
 
     return { order: newOrder, isCreated: true };
   } catch (error) {
