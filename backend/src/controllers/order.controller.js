@@ -30,9 +30,9 @@ export const store = async (req, res, next) => {
 export const getRecommendations = async (req, res, next) => {
   try {
     const { cartItems } = req.validated;
-    const result = await orderService.fetchRecommendations(cartItems);
+    const result = await orderService.getRecommendedMenus(cartItems);
     
-    resSuccess(res, result?.data, result.fallback ? 'AI unavailable' : 'OK')
+    resSuccess(res, result?.recommendedMenus, result.isFallback ? 'AI unavailable' : 'OK')
   } catch (err) {
     next(err);
   }
