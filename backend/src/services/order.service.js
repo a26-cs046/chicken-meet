@@ -3,15 +3,10 @@ import InvariantError from '../errors/invariant.error.js';
 import NotFoundError from '../errors/not-found.error.js';
 import { generateQueueNumber } from '../utils/service.js';
 import { todayDate } from '../utils/time.js';
+import { fetchRecommendations } from './ai.service.js';
 
 const riceAddonPrice = 5000;
 const maxNoteLength = 100;
-
-function resolveAiRecommendUrl () {
-  const base = String(process.env.AI_SERVICE_URL || 'http://127.0.0.1:8000').replace(/\/+$/, '');
-  if (base.endsWith('/api/ai')) return `${base}/recommend`;
-  return `${base}/api/ai/recommend`;
-}
 
 export const createOrder = async (payload, idempotencyKey) => {
   const existing = await prisma.order.findUnique({
@@ -126,45 +121,9 @@ export const getOrderById = async (orderId) => {
   });
 };
 
-export const fetchRecommendations = async (cartItems) => {
-  try {
-    if (!cartItems?.length) {
-      return { data: [], fallback: false };
-    }
+export const getRecommendedMenus = async (cartItems) => {
+  const { data, fallback } = await fetchRecommendations(cartItems);
 
-    const payload = {
-      items: cartItems.map((m) => ({
-        menu: m.name,
-        varian: m.sauce ?? '-',
-        qty: m.qty,
-        notes: m.notes || m.rawNote || '',
-      })),
-      top_k: 3,
-    };
+  return { recommendedMenus: data.recommendations, isFallback: fallback };
+}
 
-    const controller = new AbortController();
-    const timer = setTimeout(
-      () => controller.abort(),
-      Number(process.env.AI_TIMEOUT_MS) || 5000
-    );
-
-    const res = await fetch(resolveAiRecommendUrl(), {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-      signal: controller.signal,
-    });
-    clearTimeout(timer);
-
-    if (!res.ok) {
-      throw new InvariantError(`AI service returned ${res.status}`);
-    }
-
-    const { recommendations = [] } = await res.json();
-
-    return { data: recommendations, fallback: false };
-  } catch (error) {
-    console.error('AI Recommendation error:', error);
-    return { data: [], fallback: true };
-  }
-};
