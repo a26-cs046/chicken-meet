@@ -40,10 +40,10 @@ class ExtractResponse(BaseModel):
 class OrderItemRequest(BaseModel):
     item_name: str = Field(..., example="Paket Ceker Mercon + Nasi")
     quantity: int = Field(
-        default=3,
+        default=100,
         ge=1,
-        description="Jumlah porsi per menu (default 3 pcs; ubah ke 1 untuk pemakaian umum).",
-        example=3,
+        description="Jumlah porsi per menu (default 100 pcs; ubah ke 1 untuk pemakaian umum).",
+        example=100,
     )
     raw_note: str = Field(
         default="",
@@ -57,8 +57,8 @@ class BatchExtractRequest(BaseModel):
     items: List[OrderItemRequest] = Field(
         ...,
         min_length=1,
-        max_length=10,
-        description="Daftar item menu dalam satu pesanan (1 sampai 10 macam menu).",
+        max_length=100,
+        description="Daftar item menu dalam satu pesanan (1 sampai 100 macam menu).",
     )
 
 
