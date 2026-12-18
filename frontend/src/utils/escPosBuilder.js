@@ -14,6 +14,36 @@ export const escPosCmd = {
 };
 
 const receiptWidth = 32;
+
+const unicodeLookalikes = [
+  [/[\u2018\u2019\u201A\u2032]/g, "'"],
+  [/[\u201C\u201D\u201E\u2033]/g, '"'],
+  [/[\u2010-\u2015\u2212]/g, '-'],
+  [/\u2026/g, '...'],
+  [/\u00A0/g, ' ']
+];
+
+/**
+ * Membersihkan teks dari pelanggan/menu sebelum masuk struk ESC/POS:
+ * - Byte kontrol (0x00-0x1F, 0x7F) dibuang, jadi nama/catatan tidak bisa menyisipkan
+ *   perintah printer (ESC/GS: potong kertas, ubah ukuran font, buka laci kas, dll.)
+ * - Huruf beraksen jadi huruf biasa (é → e), tanda kutip/strip Unicode jadi ASCII
+ * - Emoji & karakter non-ASCII lain dibuang (printer 58mm hanya paham ASCII, sisanya jadi sampah)
+ * - Enter/tab jadi spasi, spasi ganda dirapikan
+ */
+export function sanitizeReceiptText(value, maxLength = Infinity) {
+  if (value === null || value === undefined) return '';
+  let text = String(value).normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
+  for (const [pattern, replacement] of unicodeLookalikes) {
+    text = text.replace(pattern, replacement);
+  }
+  return text
+    .replace(/[\t\n\r\v\f]+/g, ' ')
+    .replace(/[^\x20-\x7E]/g, '')
+    .replace(/ {2,}/g, ' ')
+    .trim()
+    .slice(0, maxLength);
+}
 const buildLine = (char = '-') => `${char.repeat(receiptWidth)}\n`;
 
 function formatRow(leftText, rightText) {
@@ -52,20 +82,21 @@ function formatCreatedAtLabel(order) {
 export function normalizeReceiptOrder(order) {
   if (!order) return null;
 
-  const rawQueue = String(order.queueNumber || order.queue_number || order.id || '')
-    .trim()
+  const rawQueue = sanitizeReceiptText(order.queueNumber || order.queue_number || order.id || '')
     .replace(/^#/, '');
 
-  const rawId = String(order.id || rawQueue || '')
-    .trim()
+  const rawId = sanitizeReceiptText(order.id || rawQueue || '')
     .replace(/^#/, '');
 
   const orderType = order.orderType || order.order_type || 'TAKE_AWAY';
-  const tableNumber = order.tableNumber ?? order.table_number ?? null;
+  const rawTableNumber = order.tableNumber ?? order.table_number ?? null;
+  const tableNumber = rawTableNumber === null ? null : sanitizeReceiptText(rawTableNumber) || null;
   const paymentMethod = order.paymentMethod || order.payment_method || 'QRIS';
 
   const normalizedItems = (order.items || order.orderItems || []).map((item) => {
-    const explicitAddons = Array.isArray(item.addons) ? item.addons.filter(Boolean) : [];
+    const explicitAddons = Array.isArray(item.addons)
+      ? item.addons.map((addon) => sanitizeReceiptText(addon)).filter(Boolean)
+      : [];
     const addons =
       explicitAddons.length > 0
         ? explicitAddons
@@ -74,27 +105,29 @@ export function normalizeReceiptOrder(order) {
           : [];
 
     return {
-      name: item.name || item.menuNameSnapshot || 'Menu',
+      name: sanitizeReceiptText(item.name || item.menuNameSnapshot) || 'Menu',
       quantity: Number(item.quantity ?? item.qty ?? 1),
-      sauce: item.sauce || null,
+      sauce: sanitizeReceiptText(item.sauce) || null,
       addons,
       subtotal: Number(item.subtotal || 0)
     };
   });
 
-  const extractedItems = Array.isArray(order.extracted_note_json?.items)
-    ? order.extracted_note_json.items
-    : Array.isArray(order.extractedNoteJson?.items)
-      ? order.extractedNoteJson.items
-      : Array.isArray(order.nlpTags) && order.nlpTags.length > 0
-        ? order.nlpTags.map((tag) =>
-            typeof tag === 'string' ? tag : `${tag.label}: ${tag.value}`
-          )
-        : [];
+  const extractedItems = (
+    Array.isArray(order.extracted_note_json?.items)
+      ? order.extracted_note_json.items
+      : Array.isArray(order.extractedNoteJson?.items)
+        ? order.extractedNoteJson.items
+        : Array.isArray(order.nlpTags) && order.nlpTags.length > 0
+          ? order.nlpTags.map((tag) =>
+              typeof tag === 'string' ? tag : `${tag.label}: ${tag.value}`
+            )
+          : []
+  )
+    .map((note) => sanitizeReceiptText(note))
+    .filter(Boolean);
 
-  const rawNote = String(order.rawNote ?? order.raw_note ?? '')
-    .trim()
-    .slice(0, 100);
+  const rawNote = sanitizeReceiptText(order.rawNote ?? order.raw_note ?? '', 100);
 
   const hasValidRawNote = Boolean(rawNote) && !/^[?\W]+$/.test(rawNote);
 
@@ -112,10 +145,12 @@ export function normalizeReceiptOrder(order) {
     orderType,
     orderTypeLabel,
     tableNumber,
-    createdAtFormatted: formatCreatedAtLabel(order),
-    cashierName: order.cashierName || order.cashier_name || 'Kiki',
-    customerName: order.customerName || order.customer_name || '-',
-    whatsappNumber: order.whatsapp || order.whatsappNumber || order.whatsapp_number || '',
+    createdAtFormatted: sanitizeReceiptText(formatCreatedAtLabel(order)),
+    cashierName: sanitizeReceiptText(order.cashierName || order.cashier_name) || 'Kiki',
+    customerName: sanitizeReceiptText(order.customerName || order.customer_name) || '-',
+    whatsappNumber: sanitizeReceiptText(
+      order.whatsapp || order.whatsappNumber || order.whatsapp_number
+    ),
     items: normalizedItems,
     extractedNotes: extractedItems,
     rawNote: hasValidRawNote ? rawNote : '',
