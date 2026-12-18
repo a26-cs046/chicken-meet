@@ -91,14 +91,17 @@ export async function getCompanionRecommendations(cartItems = [], catalog = []) 
         qty: item.qty
       }));
       const response = await fetchRecommendations(normalizedCartItems);
-      const data = response?.data || response;
-      const rawRecommendations = Array.isArray(data?.recommendations)
-        ? data.recommendations
-        : Array.isArray(data?.recommended_menu_ids || data?.recommendedMenuIds)
-          ? data.recommended_menu_ids || data.recommendedMenuIds
-          : [];
+      const data = response?.data ?? response;
+      const rawRecommendations = Array.isArray(data)
+        ? data
+        : Array.isArray(data?.recommendations)
+          ? data.recommendations
+          : Array.isArray(data?.recommended_menu_ids || data?.recommendedMenuIds)
+            ? data.recommended_menu_ids || data.recommendedMenuIds
+            : [];
 
       if (rawRecommendations.length > 0) {
+        const seenIds = new Set();
         const matched = rawRecommendations
           .map((entry) => {
             if (typeof entry === 'string') {
@@ -114,15 +117,26 @@ export async function getCompanionRecommendations(cartItems = [], catalog = []) 
               (item) =>
                 item.isAvailable !== false &&
                 ((candidateId && item.id === candidateId) ||
-                  (candidateName && item.name.toLowerCase().includes(candidateName)))
+                  (candidateName &&
+                    (item.name.toLowerCase() === candidateName ||
+                      item.name.toLowerCase().includes(candidateName))))
             );
           })
-          .filter(Boolean);
+          .filter((item) => {
+            if (!item || seenIds.has(item.id)) return false;
+            seenIds.add(item.id);
+            return true;
+          });
 
         if (matched.length > 0) {
+          const aiReason =
+            data?.reason ||
+            rawRecommendations.find((entry) => typeof entry?.reason === 'string' && entry.reason)
+              ?.reason ||
+            'Cocok buat redain pedas Mercon 🧊';
           return {
             items: matched,
-            reason: data?.reason || 'Cocok buat redain pedas Mercon 🧊',
+            reason: aiReason,
             source: 'api'
           };
         }

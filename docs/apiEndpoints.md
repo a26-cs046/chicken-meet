@@ -46,13 +46,17 @@ INTERNAL ENDPOINTS — AI SERVICE (Khusus Backend, Tidak Publik):
 HEALTH:
 GET    /health                                  → Cek status layanan AI Service
 
-RECOMMENDATIONS & SMART LOGIC (Prefix: /api/ai):
-GET    /api/ai/catalog                          → Ambil katalog referensi & bestsellers AI Engine
-POST   /api/ai/recommend                        → Bangkitkan rekomendasi Top-K menu pendamping berdasarkan isi keranjang
-POST   /api/ai/analyze                          → Validasi Smart Logic (keputusan auto-print) + rekomendasi menu sekaligus
+RECOMMENDATIONS, SMART SEARCH & SMART LOGIC (Prefix: /api/v1):
+GET    /api/v1/catalog                          → Ambil katalog referensi & bestsellers AI Engine
+POST   /api/v1/recommend                        → Bangkitkan rekomendasi Top-K menu pendamping berdasarkan isi keranjang
+POST   /api/v1/analyze                          → Validasi Smart Logic (keputusan auto-print) + rekomendasi menu sekaligus
+POST   /api/v1/search                           → Smart Search toleran typo (RapidFuzz + TF-IDF) terintegrasi rekomendasi
 
-NLP (Rencana / Belum Ter-merge di main.py):
-POST   /nlp/extract                             → Ekstrak catatan pelanggan (maks. 100 karakter) menjadi tag terstruktur
+NLP ORDER EXTRACTION (Prefix: /api/v1):
+POST   /api/v1/extract-note                     → Ekstrak catatan pelanggan (Gemini API + fallback Regex) menjadi tag terstruktur
+
+WHATSAPP NOTIFICATION (Prefix: /api/v1):
+POST   /api/v1/notify-order-ready               → Bangkitkan tautan wa.me notifikasi pesanan siap diambil
 
 TIPS:
 • Seluruh rute pelanggan (/, /orders, /order/:orderId) menggunakan PUBLIC ENDPOINTS (Guest Mode tanpa login)

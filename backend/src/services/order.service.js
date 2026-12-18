@@ -7,10 +7,102 @@ import { todayDate } from '../utils/time.js';
 const riceAddonPrice = 5000;
 const maxNoteLength = 100;
 
-function resolveAiRecommendUrl () {
+function resolveAiEndpoint (endpointPath) {
+  const cleanPath = String(endpointPath || '').replace(/^\/+/, '');
   const base = String(process.env.AI_SERVICE_URL || 'http://127.0.0.1:8000').replace(/\/+$/, '');
-  if (base.endsWith('/api/ai')) return `${base}/recommend`;
-  return `${base}/api/ai/recommend`;
+  if (base.endsWith('/api/v1')) return `${base}/${cleanPath}`;
+  return `${base}/api/v1/${cleanPath}`;
+}
+
+function formatReadableToken (rawToken) {
+  return String(rawToken || '')
+    .trim()
+    .replace(/_/g, ' ')
+    .toLowerCase()
+    .replace(/\b\w/g, (ch) => ch.toUpperCase());
+}
+
+function normalizeAiExtractedNote (aiResponse) {
+  const result = aiResponse?.result || aiResponse;
+  if (!result) return null;
+
+  const rawTags = Array.isArray(result.extracted_tags) ? result.extracted_tags : [];
+  const parsedTags = rawTags
+    .map((entry) => {
+      const text = String(entry || '').trim();
+      if (!text) return null;
+      const colonIdx = text.indexOf(':');
+      if (colonIdx > 0) {
+        const label = formatReadableToken(text.slice(0, colonIdx));
+        const value = formatReadableToken(text.slice(colonIdx + 1));
+        return label && value ? { label, value } : null;
+      }
+      return { label: 'Catatan', value: formatReadableToken(text) };
+    })
+    .filter(Boolean);
+
+  const cleanedNote = String(result.cleaned_note || '').trim();
+  const hasCleanedNote =
+    Boolean(cleanedNote) && cleanedNote.toUpperCase() !== 'TIDAK ADA CATATAN';
+
+  const receiptItems =
+    parsedTags.length > 0
+      ? parsedTags.map((tag) => `${tag.label}: ${tag.value}`)
+      : hasCleanedNote
+        ? cleanedNote
+            .split('|')
+            .map((part) => part.trim())
+            .filter(Boolean)
+        : [];
+
+  if (receiptItems.length === 0 && !hasCleanedNote) {
+    return null;
+  }
+
+  return {
+    cleanedNote: hasCleanedNote ? cleanedNote : null,
+    items: receiptItems,
+    tags: parsedTags,
+    extracted_tags: rawTags,
+    sourceEngine: aiResponse?.source_engine || 'ai-service',
+    isFallback: Boolean(result.is_fallback)
+  };
+}
+
+async function extractOrderNoteFromAi ({ orderId, itemName, quantity, rawNote }) {
+  if (!rawNote) return null;
+
+  const controller = new AbortController();
+  const timer = setTimeout(
+    () => controller.abort(),
+    Number(process.env.AI_TIMEOUT_MS) || 4500
+  );
+
+  try {
+    const res = await fetch(resolveAiEndpoint('extract-note'), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        order_id: orderId,
+        item_name: itemName,
+        quantity: Math.max(1, Number(quantity) || 1),
+        raw_note: rawNote
+      }),
+      signal: controller.signal
+    });
+    clearTimeout(timer);
+
+    if (!res.ok) {
+      return null;
+    }
+
+    const aiData = await res.json();
+    return normalizeAiExtractedNote(aiData);
+  } catch (error) {
+    clearTimeout(timer);
+    console.warn('AI NLP extract-note fallback:', error?.message || error);
+    return null;
+  }
 }
 
 export const createOrder = async (payload, idempotencyKey) => {
@@ -69,6 +161,17 @@ export const createOrder = async (payload, idempotencyKey) => {
   const queueDate = todayDate();
   const queueNumber = await generateQueueNumber(prisma, queueDate);
 
+  const primaryItem = orderItemsData[0];
+  const totalQuantity = orderItemsData.reduce((sum, item) => sum + item.quantity, 0);
+  const extractedNoteJson = rawNote
+    ? await extractOrderNoteFromAi({
+        orderId: queueNumber,
+        itemName: primaryItem?.menuNameSnapshot || 'Pesanan Chicken Meet',
+        quantity: totalQuantity,
+        rawNote
+      })
+    : null;
+
   try {
     const newOrder = await prisma.order.create({
       data: {
@@ -82,6 +185,7 @@ export const createOrder = async (payload, idempotencyKey) => {
         paymentMethod,
         paymentProofName,
         rawNote,
+        extractedNoteJson,
         totalPrice,
         status: 'RECEIVED',
         orderItems: { create: orderItemsData },
@@ -148,7 +252,7 @@ export const fetchRecommendations = async (cartItems) => {
       Number(process.env.AI_TIMEOUT_MS) || 5000
     );
 
-    const res = await fetch(resolveAiRecommendUrl(), {
+    const res = await fetch(resolveAiEndpoint('recommend'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
