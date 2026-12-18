@@ -2,7 +2,6 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.routes.nlp_routes import router as nlp_router
 from app.routes.recommendation_route import router as recommendation_router
-from app.routes.wa_routes import router as wa_router
 
 app = FastAPI(
     title="Chicken Meet AI Service",
@@ -24,7 +23,6 @@ app.add_middleware(
 # Daftarkan semua router AI
 app.include_router(nlp_router)
 app.include_router(recommendation_router)
-app.include_router(wa_router)
 
 
 @app.get("/health", tags=["System"])
@@ -35,6 +33,5 @@ def health_check():
         "modules": [
             "nlp-extractor",
             "recommendation-smart-logic",
-            "whatsapp-notification",
         ],
     }

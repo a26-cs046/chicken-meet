@@ -55,9 +55,6 @@ POST   /api/v1/search                           → Smart Search toleran typo (R
 NLP ORDER EXTRACTION (Prefix: /api/v1):
 POST   /api/v1/extract-note                     → Ekstrak catatan pelanggan (Gemini API + fallback Regex) menjadi tag terstruktur
 
-WHATSAPP NOTIFICATION (Prefix: /api/v1):
-POST   /api/v1/notify-order-ready               → Bangkitkan tautan wa.me notifikasi pesanan siap diambil
-
 TIPS:
 • Seluruh rute pelanggan (/, /orders, /order/:orderId) menggunakan PUBLIC ENDPOINTS (Guest Mode tanpa login)
 • POST /api/v1/orders WAJIB menyertakan header: Idempotency-Key: <uniqueKey> dan payload camelCase (tableNumber hanya boleh dikirim saat DINE_IN + CASH)
