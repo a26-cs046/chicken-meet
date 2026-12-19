@@ -206,12 +206,12 @@ export function buildEscPosReceipt(order) {
   receipt.items.forEach((item) => {
     out += formatRow(`${item.quantity}x ${item.name}`, formatReceiptNumber(item.subtotal));
     if (item.sauce) {
-      out += `   + Saus : ${item.sauce}\n`;
+      out += `   + ${item.sauce}\n`;
     }
     if (item.addons.length > 0) {
       out += escPosCmd.boldOn;
       item.addons.forEach((addon) => {
-        out += `   + [+] ${String(addon).toUpperCase()}\n`;
+        out += `   + ${String(addon).toUpperCase()}\n`;
       });
       out += escPosCmd.boldOff;
     }

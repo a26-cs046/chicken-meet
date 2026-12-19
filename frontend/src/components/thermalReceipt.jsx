@@ -68,12 +68,12 @@ export default function ThermalReceipt({ order, animateKey = 0 }) {
                 <span className="shrink-0">{formatReceiptNumber(item.subtotal)}</span>
               </div>
               {item.sauce && (
-                <div className="pl-3 text-[11px]">+ Saus : {item.sauce}</div>
+                <div className="pl-3 text-[11px]">+ {item.sauce}</div>
               )}
               {item.addons.length > 0 && (
                 <div className="pl-3 font-extrabold text-[11px]">
                   {item.addons.map((addon, addonIdx) => (
-                    <div key={`${addon}-${addonIdx}`}>+ [+] {String(addon).toUpperCase()}</div>
+                    <div key={`${addon}-${addonIdx}`}>+ {String(addon).toUpperCase()}</div>
                   ))}
                 </div>
               )}

@@ -103,7 +103,7 @@ function buildDrawCommands(receipt) {
     if (item.sauce) {
       cmds.push({
         type: 'text',
-        text: `   + Saus : ${item.sauce}`,
+        text: `   + ${item.sauce}`,
         align: 'left',
         size: 15,
         weight: 600,
@@ -115,7 +115,7 @@ function buildDrawCommands(receipt) {
       item.addons.forEach((addon) => {
         cmds.push({
           type: 'text',
-          text: `   + [+] ${String(addon).toUpperCase()}`,
+          text: `   + ${String(addon).toUpperCase()}`,
           align: 'left',
           size: 15,
           weight: 800,
