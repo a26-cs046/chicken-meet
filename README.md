@@ -49,9 +49,7 @@ HP Warung (/admin | /printer-mode) ◄── Polling PrintJob (3 dtk)
 | **Backend (`backend/`)** | Express.js, Joi, JWT + bcrypt, Prisma ORM, Neon PostgreSQL |
 | **AI Service (`ai-service/`)** | Python 3.11, FastAPI, Google Gemini API (+ Regex Fallback), RapidFuzz, Scikit-learn, Pandas |
 | **IoT & Hardware (`iot/`)** | Web Bluetooth BLE (20-byte chunking + auto-reconnect), RawBT fallback, Simulator Order |
-| **Data Science (`data-science/`)** | Python, Jupyter Notebook, Analisis Order Lead Time & Order Accuracy |
-
----
+| **Data Science (`data-science/`)** | Python, Jupyter Notebook/Google Colab, Google Sheets, Looker Studio, Analisis Order Lead Time & Order Accuracy
 
 ## Struktur Repository
 
