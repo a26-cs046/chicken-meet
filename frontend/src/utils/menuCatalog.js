@@ -116,28 +116,28 @@ const rawMenuItems = [
     name: 'Ceker Mix Sayap',
     category: 'Ceker',
     price: 30000,
-    desc: 'Kombinasi ceker empuk dan sayap ayam bumbu mercon dalam satu porsi puas.',
+    desc: 'Kombinasi ceker empuk dan sayap ayam dengan pilihan Sambal Mercon atau Sambal Woku.',
     badges: ['Pedas'],
-    variants: [],
-    hasSauce: false,
+    variants: [...merconSauceOptions],
+    hasSauce: true,
     canAddRice: true,
     emoji: '🍗',
     gradient: 'from-red-600 to-orange-600',
-    keywords: ['ceker', 'mix', 'sayap', 'mercon', 'kombo', 'pedas', 'm03']
+    keywords: ['ceker', 'mix', 'sayap', 'mercon', 'woku', 'kombo', 'pedas', 'm03']
   },
   {
     id: 'M37',
     name: 'Ceker Mix Bakso Mercon',
     category: 'Ceker',
     price: 20000,
-    desc: 'Perpaduan ceker lembut dan bakso sapi kenyal dalam bumbu sambal mercon.',
+    desc: 'Perpaduan ceker lembut dan bakso sapi kenyal dengan pilihan Sambal Mercon atau Sambal Woku.',
     badges: ['Pedas'],
-    variants: [],
-    hasSauce: false,
+    variants: [...merconSauceOptions],
+    hasSauce: true,
     canAddRice: true,
     emoji: '🥘',
     gradient: 'from-red-600 to-rose-500',
-    keywords: ['ceker', 'mix', 'bakso', 'baso', 'mercon', 'pedas', 'm37']
+    keywords: ['ceker', 'mix', 'bakso', 'baso', 'mercon', 'woku', 'pedas', 'm37']
   },
   {
     id: 'M04',

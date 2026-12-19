@@ -11,8 +11,8 @@ const riceVariants = ['Nasi Putih', 'Nasi Daun Jeruk'];
 const menuRows = [
   ['M01', 'Ceker Mercon', 'Ceker', 17000, merconSauces, true, false],
   ['M02', 'Dakbal Mercon', 'Ceker', 25000, [], true, false],
-  ['M03', 'Ceker Mix Sayap', 'Ceker', 30000, [], true, false],
-  ['M37', 'Ceker Mix Bakso Mercon', 'Ceker', 20000, [], true, false],
+  ['M03', 'Ceker Mix Sayap', 'Ceker', 30000, merconSauces, true, false],
+  ['M37', 'Ceker Mix Bakso Mercon', 'Ceker', 20000, merconSauces, true, false],
   ['M04', 'Bakso Mercon', 'Bakso Mercon', 15000, [], true, false],
   ['M05', 'Sayap Mercon (2 Sayap)', 'Sayap Mercon', 17000, merconSauces, true, false],
   ['M06', 'Sayap Mercon (3 Sayap)', 'Sayap Mercon', 24000, merconSauces, true, false],
