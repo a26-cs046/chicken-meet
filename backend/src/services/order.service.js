@@ -3,6 +3,7 @@ import InvariantError from '../errors/invariant.error.js';
 import NotFoundError from '../errors/not-found.error.js';
 import { generateQueueNumber } from '../utils/service.js';
 import { todayDate } from '../utils/time.js';
+import storageService from './storage.service.js';
 import { extractNote, fetchRecommendations } from './ai.service.js';
 
 const riceAddonPrice = 5000;
@@ -145,3 +146,15 @@ export const getRecommendedMenus = async (cartItems) => {
   return { recommendedMenus: data.recommendations, isFallback: fallback };
 }
 
+export const uploadPaymentProof = (file) => storageService.writeFile(file);
+
+export const getPaymentProofUrl = async (orderId) => {
+  const order = await prisma.order.findUnique({
+    where: { id: orderId },
+    select: { paymentProofName: true },
+  });
+  if (!order) throw new NotFoundError('Order not found');
+  if (!order.paymentProofName) throw new NotFoundError('Payment proof not found');
+
+  return storageService.createViewLink({ key: order.paymentProofName });
+};
