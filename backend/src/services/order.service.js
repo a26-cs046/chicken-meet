@@ -1,6 +1,8 @@
 import { prisma } from '../config/prisma.js';
+import ClientError from '../errors/client.error.js';
 import InvariantError from '../errors/invariant.error.js';
 import NotFoundError from '../errors/not-found.error.js';
+import { getStoreStatus } from './store.service.js';
 import { generateQueueNumber } from '../utils/service.js';
 import { todayDate } from '../utils/time.js';
 import { extractNote, fetchRecommendations } from './ai.service.js';
@@ -68,6 +70,15 @@ export const createOrder = async (payload, idempotencyKey) => {
     include: { orderItems: true, printJob: true },
   });
   if (existing) return { order: existing, isCreated: false };
+
+  const storeStatus = await getStoreStatus();
+  if (!storeStatus.isOpen) {
+    throw new ClientError(
+      storeStatus.closedMessage ||
+        'Maaf, Warung Mercon & Chicken Meet sedang tutup. Pemesanan sementara dinonaktifkan.',
+      403
+    );
+  }
 
   const menuIds = payload.items.map((i) => i.menuId);
   const menus = await prisma.menu.findMany({ where: { id: { in: menuIds } } });

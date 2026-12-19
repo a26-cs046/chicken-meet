@@ -87,6 +87,19 @@ export async function logoutAuth(refreshToken) {
   return response.data;
 }
 
+// --- STORE STATUS (BUKA / TUTUP WARUNG) ---
+export async function fetchStoreStatus() {
+  const response = await apiClient.get('/store/status');
+  return response.data;
+}
+
+export async function updateStoreStatusApi(isOpen) {
+  const response = await apiClient.patch('/admin/store/status', {
+    isOpen: Boolean(isOpen)
+  });
+  return response.data;
+}
+
 // --- MENUS ---
 export async function fetchMenus() {
   const response = await apiClient.get('/menus');

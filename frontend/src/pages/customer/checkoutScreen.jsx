@@ -22,6 +22,7 @@ const initialFormState = {
 export default function CheckoutScreen({
   cart,
   catalogMenus = [],
+  isStoreOpen = true,
   totalPrice,
   hasSpicyOrChicken = false,
   onQuickAddRecommendation,
@@ -171,6 +172,12 @@ export default function CheckoutScreen({
   };
 
   const handleSubmitOrder = async () => {
+    if (!isStoreOpen) {
+      if (onShowToast) {
+        onShowToast('Maaf, warung sedang tutup. Pemesanan sementara dinonaktifkan.', 'warning');
+      }
+      return;
+    }
     if (submittingLockRef.current || isSubmitting) {
       onShowToast(
         'Pesanan sedang diproses, mohon tunggu sebentar agar tidak terjadi duplikasi.',
@@ -274,7 +281,12 @@ export default function CheckoutScreen({
                         )}
                         {item.addRice && (
                           <span className="px-1.5 py-0.5 rounded bg-amber-50 text-amber-900 text-[10px] font-bold">
-                            + Nasi
+                            + {item.riceType || 'Nasi'}
+                          </span>
+                        )}
+                        {!item.addRice && item.riceType && (
+                          <span className="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-800 text-[10px] font-bold">
+                            {item.riceType}
                           </span>
                         )}
                       </div>
@@ -615,10 +627,17 @@ export default function CheckoutScreen({
             {/* Tombol Kirim Pesanan */}
             <button
               type="button"
+              disabled={!isStoreOpen || isSubmitting}
               onClick={handleSubmitOrder}
-              className="w-full py-3.5 px-4 rounded-xl bg-mercon text-white text-xs sm:text-sm font-extrabold shadow-lg shadow-mercon/30 hover:bg-red-700 transition flex items-center justify-center gap-2 cursor-pointer"
+              className={`w-full py-3.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 ${
+                !isStoreOpen
+                  ? 'bg-stone-200 text-stone-500 cursor-not-allowed'
+                  : 'bg-mercon text-white shadow-lg shadow-mercon/30 hover:bg-red-700 cursor-pointer disabled:opacity-60'
+              }`}
             >
-              {isSubmitting ? (
+              {!isStoreOpen ? (
+                <span>🔴 Warung Sedang Tutup</span>
+              ) : isSubmitting ? (
                 <>
                   <span className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" />
                   <span>Memproses Pesanan...</span>

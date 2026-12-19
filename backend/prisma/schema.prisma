@@ -100,3 +100,12 @@ model PrintJob {
 
   @@map("print_jobs")
 }
+
+model StoreSetting {
+  id            String   @id @default("default")
+  isOpen        Boolean  @default(true) @map("is_open")
+  closedMessage String?  @map("closed_message")
+  updatedAt     DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@map("store_settings")
+}

@@ -71,15 +71,31 @@ export function mapMenuFromApi(apiMenu) {
   const uiMeta = menuUiMetaById.get(apiMenu.id) || {};
   const variantObj = apiMenu.variantsJson || apiMenu.variants_json || null;
 
-  const variants = Array.isArray(variantObj?.sauces)
-    ? variantObj.sauces
-    : Array.isArray(apiMenu.variants)
-      ? apiMenu.variants
-      : [];
+  const variants =
+    Array.isArray(variantObj?.sauces) && variantObj.sauces.length > 0
+      ? variantObj.sauces
+      : Array.isArray(apiMenu.variants) && apiMenu.variants.length > 0
+        ? apiMenu.variants
+        : uiMeta.variants || [];
 
   const canAddRice = Boolean(
-    variantObj?.can_add_rice ?? variantObj?.canAddRice ?? apiMenu.canAddRice ?? false
+    variantObj?.can_add_rice ?? variantObj?.canAddRice ?? apiMenu.canAddRice ?? uiMeta.canAddRice ?? false
   );
+
+  const hasRiceVariant = Boolean(
+    variantObj?.has_rice_variant ??
+      variantObj?.hasRiceVariant ??
+      apiMenu.hasRiceVariant ??
+      uiMeta.hasRiceVariant ??
+      false
+  );
+
+  const riceOpts =
+    Array.isArray(variantObj?.rice_options) && variantObj.rice_options.length > 0
+      ? variantObj.rice_options
+      : Array.isArray(variantObj?.riceOptions) && variantObj.riceOptions.length > 0
+        ? variantObj.riceOptions
+        : uiMeta.riceOptions || [];
 
   return {
     id: apiMenu.id,
@@ -91,6 +107,8 @@ export function mapMenuFromApi(apiMenu) {
     variants,
     hasSauce: variants.length > 0,
     canAddRice,
+    hasRiceVariant,
+    riceOptions: riceOpts,
     isAvailable: apiMenu.isAvailable ?? apiMenu.is_available ?? true,
     imageUrl: apiMenu.imageUrl || apiMenu.image_url || uiMeta.imageUrl || null,
     variantImages: uiMeta.variantImages || null,
@@ -127,7 +145,8 @@ export function mapOrderToCreatePayload(checkoutPayload, cartItems) {
       quantity: item.qty,
       selectedVariant: {
         sauce: item.sauce || null,
-        addRice: Boolean(item.addRice)
+        addRice: Boolean(item.addRice),
+        ...(item.riceType ? { riceType: item.riceType } : {})
       }
     }))
   };
@@ -192,6 +211,7 @@ export function mapOrderFromApi(apiOrder) {
         qty: Number(item.quantity ?? item.qty ?? 1),
         sauce: variant?.sauce ?? item.sauce ?? null,
         addRice: Boolean(variant?.add_rice ?? variant?.addRice ?? item.addRice),
+        riceType: variant?.riceType ?? variant?.rice_type ?? item.riceType ?? null,
         subtotal: Number(item.subtotal || 0)
       };
     }),

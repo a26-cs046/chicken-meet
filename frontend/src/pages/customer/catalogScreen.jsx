@@ -11,6 +11,7 @@ export default function CatalogScreen({
   onClearFilter,
   filteredItems,
   isLoading = false,
+  isStoreOpen = true,
   totalQty,
   activeOrderCount = 0,
   onOpenCart,
@@ -43,8 +44,14 @@ export default function CatalogScreen({
               />
               <div className="min-w-0">
                 <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/25 backdrop-blur-sm text-[10px] sm:text-[11px] font-bold mb-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  <span>Buka • Pesan Tanpa Login</span>
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full ${
+                      isStoreOpen ? 'bg-emerald-400 animate-pulse' : 'bg-red-400'
+                    }`}
+                  />
+                  <span>
+                    {isStoreOpen ? 'Buka • Pesan Tanpa Login' : 'Warung Sedang Tutup'}
+                  </span>
                 </div>
                 <h1 className="text-base sm:text-2xl lg:text-3xl font-extrabold leading-tight tracking-tight">
                   Warung Mercon &amp; Chicken Meet
@@ -147,6 +154,20 @@ export default function CatalogScreen({
 
       {/* Konten Katalog Menu (Grid 1 Kolom Mobile, 2 Kolom Tablet, 3 Kolom Desktop) */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 space-y-4">
+        {!isStoreOpen && (
+          <div className="p-4 rounded-2xl bg-red-50 border border-red-200 text-center sm:text-left flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-xs">
+            <div>
+              <div className="text-sm font-extrabold text-mercon">
+                🔴 Warung Sedang Tutup
+              </div>
+              <p className="text-xs text-stone-600 mt-0.5">
+                Kamu tetap bisa melihat daftar menu, namun pemesanan sementara dinonaktifkan sampai
+                warung buka kembali.
+              </p>
+            </div>
+          </div>
+        )}
+
         {isLoading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5 sm:gap-4">
             {Array.from({ length: 6 }).map((_, idx) => (
@@ -189,24 +210,25 @@ export default function CatalogScreen({
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5 sm:gap-4">
             {filteredItems.map((item) => {
               const isSoldOut = item.isAvailable === false;
+              const isDisabled = isSoldOut || !isStoreOpen;
               return (
                 <div
                   key={item.id}
                   role="button"
-                  tabIndex={isSoldOut ? -1 : 0}
-                  aria-disabled={isSoldOut}
+                  tabIndex={isDisabled ? -1 : 0}
+                  aria-disabled={isDisabled}
                   onClick={() => {
-                    if (!isSoldOut) onSelectMenu(item);
+                    if (!isDisabled) onSelectMenu(item);
                   }}
                   onKeyDown={(event) => {
-                    if (!isSoldOut && (event.key === 'Enter' || event.key === ' ')) {
+                    if (!isDisabled && (event.key === 'Enter' || event.key === ' ')) {
                       event.preventDefault();
                       onSelectMenu(item);
                     }
                   }}
                   className={`bg-white rounded-2xl p-3.5 sm:p-4 border border-stone-200/80 shadow-card transition flex items-center gap-3.5 ${
-                    isSoldOut
-                      ? 'opacity-60 grayscale-[35%] cursor-not-allowed'
+                    isDisabled
+                      ? 'opacity-65 grayscale-[25%] cursor-not-allowed'
                       : 'hover:border-mercon/45 hover:shadow-md cursor-pointer active:scale-[0.99]'
                   }`}
                 >
@@ -285,7 +307,12 @@ export default function CatalogScreen({
                         })}
                         {item.hasSauce && (
                           <span className="px-1.5 py-0.5 rounded-md bg-stone-100 text-stone-700 text-[9px] font-bold">
-                            {item.variants.length} Varian Saus
+                            {item.variants.length} Varian Bumbu
+                          </span>
+                        )}
+                        {item.hasRiceVariant && (
+                          <span className="px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[9px] font-bold">
+                            Bisa Nasi Daun Jeruk
                           </span>
                         )}
                       </div>
@@ -306,6 +333,14 @@ export default function CatalogScreen({
                         <span className="inline-flex items-center px-3 py-1.5 rounded-lg bg-stone-100 text-stone-400 text-[11px] sm:text-xs font-extrabold border border-stone-200">
                           Habis
                         </span>
+                      ) : !isStoreOpen ? (
+                        <button
+                          type="button"
+                          disabled
+                          className="inline-flex items-center px-3 py-1.5 rounded-lg bg-stone-100 text-stone-400 text-[11px] sm:text-xs font-extrabold border border-stone-200 cursor-not-allowed"
+                        >
+                          Tutup
+                        </button>
                       ) : (
                         <button
                           type="button"

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Trash2 } from 'lucide-react';
-import { riceAddonPrice, sauceOptions } from '../../utils/menuCatalog';
+import { riceAddonPrice, riceOptions, sauceOptions } from '../../utils/menuCatalog';
 import { formatRupiah } from '../../utils/formatUtils';
 import { getCompanionRecommendations } from '../../services/menuService';
 
@@ -8,6 +8,7 @@ export default function CartScreen({
   cart,
   cartStats,
   catalogMenus = [],
+  isStoreOpen = true,
   onBackToCatalog,
   onProceedToCheckout,
   onUpdateQty,
@@ -143,8 +144,13 @@ export default function CartScreen({
           {cart.map((item) => {
             const menuDef = catalogMenus.find((menu) => menu.id === item.menuId);
             const availableSauces = menuDef?.variants?.length ? menuDef.variants : sauceOptions;
+            const availableRiceOptions = menuDef?.riceOptions?.length
+              ? menuDef.riceOptions
+              : riceOptions;
             const canSelectSauce = Boolean(menuDef?.hasSauce || item.sauce);
             const canToggleRice = Boolean(menuDef?.canAddRice || item.addRice);
+            const canSelectRiceType = Boolean(menuDef?.hasRiceVariant || item.addRice);
+            const activeRiceType = item.riceType || 'Nasi Putih';
             const unitPrice = item.basePrice + (item.addRice ? riceAddonPrice : 0);
             const subtotal = unitPrice * item.qty;
 
@@ -180,7 +186,12 @@ export default function CartScreen({
                         )}
                         {item.addRice && (
                           <span className="px-2 py-0.5 rounded-md bg-amber-50 text-amber-900 text-[11px] font-bold border border-amber-200">
-                            + Nasi
+                            + {activeRiceType}
+                          </span>
+                        )}
+                        {!item.addRice && menuDef?.hasRiceVariant && (
+                          <span className="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 text-[11px] font-bold border border-emerald-200">
+                            {activeRiceType}
                           </span>
                         )}
                       </div>
@@ -197,8 +208,8 @@ export default function CartScreen({
                   </button>
                 </div>
 
-                {/* Kustomisasi Varian Saus & Tambahan Nasi langsung di Keranjang */}
-                {(canSelectSauce || canToggleRice) && onUpdateItemOptions && (
+                {/* Kustomisasi Varian Saus, Jenis Nasi & Tambahan Nasi langsung di Keranjang */}
+                {(canSelectSauce || canToggleRice || canSelectRiceType) && onUpdateItemOptions && (
                   <div className="mt-3 pt-3 border-t border-stone-100 space-y-2.5">
                     {canSelectSauce && (
                       <div>
@@ -257,6 +268,35 @@ export default function CartScreen({
                           />
                         </div>
                       </button>
+                    )}
+
+                    {canSelectRiceType && (
+                      <div>
+                        <div className="text-[10px] font-extrabold uppercase tracking-wide text-stone-400 mb-1.5">
+                          Pilihan Jenis Nasi
+                        </div>
+                        <div className="flex flex-wrap gap-1.5">
+                          {availableRiceOptions.map((riceOption) => {
+                            const isSelected = activeRiceType === riceOption;
+                            return (
+                              <button
+                                key={riceOption}
+                                type="button"
+                                onClick={() =>
+                                  onUpdateItemOptions(item.uid, { riceType: riceOption })
+                                }
+                                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition cursor-pointer ${
+                                  isSelected
+                                    ? 'bg-emerald-50 border-emerald-600 text-emerald-900'
+                                    : 'bg-white border-stone-200 text-stone-600 hover:border-stone-300'
+                                }`}
+                              >
+                                {riceOption}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
                     )}
                   </div>
                 )}
@@ -375,10 +415,15 @@ export default function CartScreen({
             </div>
             <button
               type="button"
+              disabled={!isStoreOpen}
               onClick={onProceedToCheckout}
-              className="w-full py-3.5 rounded-xl bg-mercon text-white text-sm font-extrabold shadow-md shadow-mercon/30 hover:bg-red-700 transition cursor-pointer"
+              className={`w-full py-3.5 rounded-xl text-sm font-extrabold transition ${
+                isStoreOpen
+                  ? 'bg-mercon text-white shadow-md shadow-mercon/30 hover:bg-red-700 cursor-pointer'
+                  : 'bg-stone-200 text-stone-500 cursor-not-allowed'
+              }`}
             >
-              Lanjut ke Checkout →
+              {isStoreOpen ? 'Lanjut ke Checkout →' : 'Warung Sedang Tutup'}
             </button>
           </div>
         </div>
@@ -394,10 +439,15 @@ export default function CartScreen({
         </div>
         <button
           type="button"
+          disabled={!isStoreOpen}
           onClick={onProceedToCheckout}
-          className="w-full py-3.5 rounded-xl bg-mercon text-white text-xs font-extrabold shadow-md shadow-mercon/30 hover:bg-red-700 transition cursor-pointer"
+          className={`w-full py-3.5 rounded-xl text-xs font-extrabold transition ${
+            isStoreOpen
+              ? 'bg-mercon text-white shadow-md shadow-mercon/30 hover:bg-red-700 cursor-pointer'
+              : 'bg-stone-200 text-stone-500 cursor-not-allowed'
+          }`}
         >
-          Lanjut ke Checkout →
+          {isStoreOpen ? 'Lanjut ke Checkout →' : 'Warung Sedang Tutup'}
         </button>
       </div>
     </div>

@@ -1,18 +1,22 @@
 import { useEffect, useState } from 'react';
-import { riceAddonPrice, sauceOptions } from '../utils/menuCatalog';
+import { riceAddonPrice, riceOptions, sauceOptions } from '../utils/menuCatalog';
 import { formatRupiah } from '../utils/formatUtils';
 
 export default function VariantBottomSheet({ item, onClose, onConfirmAdd, onOrderNow }) {
   const availableVariants = item?.variants?.length ? item.variants : sauceOptions;
+  const availableRiceOptions = item?.riceOptions?.length ? item.riceOptions : riceOptions;
   const [selectedSauce, setSelectedSauce] = useState(availableVariants[0]);
   const [addRice, setAddRice] = useState(false);
+  const [selectedRiceType, setSelectedRiceType] = useState(availableRiceOptions[0]);
   const [qty, setQty] = useState(1);
 
   useEffect(() => {
     if (item) {
       const variants = item.variants?.length ? item.variants : sauceOptions;
+      const riceOpts = item.riceOptions?.length ? item.riceOptions : riceOptions;
       setSelectedSauce(item.hasSauce ? variants[0] : null);
       setAddRice(false);
+      setSelectedRiceType(riceOpts[0]);
       setQty(1);
     }
   }, [item]);
@@ -111,10 +115,48 @@ export default function VariantBottomSheet({ item, onClose, onConfirmAdd, onOrde
           </div>
         )}
 
-        {/* Tambahan Nasi Daun Jeruk */}
-        {item.canAddRice && (
+        {/* Pilihan Jenis Nasi (Untuk Paket Nasi & Nasi Satuan) */}
+        {item.hasRiceVariant && (
           <div className="py-4 border-b border-stone-100">
-            <div className="flex items-center justify-between mb-2">
+            <div className="flex items-center justify-between mb-2.5">
+              <span className="text-xs font-extrabold text-charcoal">Pilih Jenis Nasi</span>
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700">
+                Wajib Pilih 1
+              </span>
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              {availableRiceOptions.map((riceOption) => {
+                const isSelected = selectedRiceType === riceOption;
+                return (
+                  <button
+                    key={riceOption}
+                    type="button"
+                    onClick={() => setSelectedRiceType(riceOption)}
+                    className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl border text-xs font-bold transition cursor-pointer ${
+                      isSelected
+                        ? 'bg-emerald-50 border-emerald-600 text-emerald-900'
+                        : 'bg-white border-stone-200 text-charcoal hover:border-stone-300'
+                    }`}
+                  >
+                    <span>{riceOption}</span>
+                    <span
+                      className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                        isSelected ? 'border-emerald-600' : 'border-stone-300'
+                      }`}
+                    >
+                      {isSelected && <span className="w-2 h-2 rounded-full bg-emerald-600" />}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* Tambahan Nasi (Bisa pilih Nasi Putih atau Nasi Daun Jeruk) */}
+        {item.canAddRice && (
+          <div className="py-4 border-b border-stone-100 space-y-2.5">
+            <div className="flex items-center justify-between">
               <span className="text-xs font-extrabold text-charcoal">Tambahan Pelengkap</span>
               <span className="text-[10px] font-semibold text-stone-400">Opsional</span>
             </div>
@@ -145,6 +187,28 @@ export default function VariantBottomSheet({ item, onClose, onConfirmAdd, onOrde
                 />
               </div>
             </button>
+
+            {addRice && (
+              <div className="grid grid-cols-2 gap-2 pt-0.5">
+                {availableRiceOptions.map((riceOption) => {
+                  const isSelected = selectedRiceType === riceOption;
+                  return (
+                    <button
+                      key={riceOption}
+                      type="button"
+                      onClick={() => setSelectedRiceType(riceOption)}
+                      className={`px-3 py-2 rounded-xl border text-xs font-bold transition cursor-pointer ${
+                        isSelected
+                          ? 'bg-emerald-50 border-emerald-600 text-emerald-900'
+                          : 'bg-white border-stone-200 text-stone-600 hover:border-stone-300'
+                      }`}
+                    >
+                      {riceOption}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
         )}
 
@@ -188,6 +252,7 @@ export default function VariantBottomSheet({ item, onClose, onConfirmAdd, onOrde
                 onConfirmAdd(item, {
                   sauce: item.hasSauce ? selectedSauce : null,
                   addRice: item.canAddRice ? addRice : false,
+                  riceType: item.hasRiceVariant || (item.canAddRice && addRice) ? selectedRiceType : null,
                   qty
                 })
               }
@@ -202,6 +267,7 @@ export default function VariantBottomSheet({ item, onClose, onConfirmAdd, onOrde
                 const payload = {
                   sauce: item.hasSauce ? selectedSauce : null,
                   addRice: item.canAddRice ? addRice : false,
+                  riceType: item.hasRiceVariant || (item.canAddRice && addRice) ? selectedRiceType : null,
                   qty
                 };
                 if (onOrderNow) {

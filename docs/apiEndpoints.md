@@ -8,6 +8,7 @@ PUBLIC ENDPOINTS (Tanpa Autentikasi):
 
 ROOT:
 GET    /api/v1/                                 → Cek status layanan Backend API
+GET    /api/v1/store/status                     → Cek status buka/tutup warung (isOpen, closedMessage)
 
 MENUS:
 GET    /api/v1/menus                            → Ambil daftar katalog menu aktif beserta varian & harga (data.listMenu)
@@ -32,8 +33,9 @@ ADMIN ORDERS (Role: admin):
 GET    /api/v1/admin/orders                     → Ambil daftar seluruh pesanan & status cetak real-time (query: status, date, printFilter, search)
 PATCH  /api/v1/admin/orders/:orderId/status     → Perbarui status pesanan (RECEIVED / PREPARING / COMPLETED / CANCELLED)
 
-ADMIN MENUS (Role: admin):
+ADMIN MENUS & STORE (Role: admin):
 PATCH  /api/v1/admin/menus/:menuId/availability → Ubah ketersediaan stok menu dengan body { isAvailable }
+PATCH  /api/v1/admin/store/status               → Buka / tutup warung dengan body { isOpen, closedMessage? }
 
 PRINT JOBS (Role: printer / admin):
 GET    /api/v1/print-jobs?status=PENDING        → Polling antrean cetak oleh HP Android (/printer-mode) → data.listPrintJob

@@ -5,6 +5,7 @@ import * as menuController from '../controllers/menu.controller.js';
 import * as orderController from '../controllers/order.controller.js';
 import * as adminOrderController from '../controllers/admin-order.controller.js';
 import * as printJobController from '../controllers/print-job.controller.js';
+import * as storeController from '../controllers/store.controller.js';
 import { loginSchema, refreshSchema, logoutSchema } from '../validators/auth.validation.js';
 import { availabilityPayloadSchema, searchQuerySchema } from '../validators/menu.validation.js';
 import { checkoutPayloadSchema, recommendationPayloadSchema } from '../validators/order.validaton.js';
@@ -26,6 +27,11 @@ router.get('/', (_, res) => {
 router.post('/auth/login', validate(loginSchema), authController.login);
 router.put('/auth/refresh', validate(refreshSchema), authController.refresh);
 router.delete('/auth/logout', validate(logoutSchema), authController.logout);
+
+/**
+ * Store Status (Buka / Tutup Warung)
+ */
+router.get('/store/status', storeController.getStatus);
 
 /**
  * Menu
@@ -52,6 +58,7 @@ router.post('/extract-note', validate(extractNoteSchema), aiController.extractOr
 router.get('/admin/orders', authenticate, authorize('admin'), adminOrderController.index);
 router.patch('/admin/orders/:orderId/status', authenticate, authorize('admin'), adminOrderController.updateStatus);
 router.patch('/admin/menus/:menuId/availability', authenticate, authorize('admin'), validate(availabilityPayloadSchema), menuController.updateMenuAvailability);
+router.patch('/admin/store/status', authenticate, authorize('admin'), storeController.updateStatus);
 
 /**
  * Printer
