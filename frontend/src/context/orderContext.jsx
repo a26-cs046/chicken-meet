@@ -50,15 +50,15 @@ export function OrderProvider({ children }) {
   const [catalogError, setCatalogError] = useState(null);
 
   const [orders, setOrders] = useState(initialOrders);
-  const [ordersSource, setOrdersSource] = useState('fallback'); // 'api' | 'fallback'
+  const [ordersSource, setOrdersSource] = useState('api'); // 'api' | 'fallback'
   const [customerOrderIds, setCustomerOrderIds] = useState(() => getSavedCustomerOrderIds());
   const [printerHardware, setPrinterHardware] = useState('NORMAL');
-  const [latestOrderId, setLatestOrderId] = useState(initialOrders[0]?.id || 'A004');
-  const [selectedReceiptId, setSelectedReceiptId] = useState(initialOrders[0]?.id || 'A004');
+  const [latestOrderId, setLatestOrderId] = useState(null);
+  const [selectedReceiptId, setSelectedReceiptId] = useState(null);
   const [printAnimationTick, setPrintAnimationTick] = useState(0);
   const [toasts, setToasts] = useState([]);
 
-  const nextQueueNumRef = useRef(5);
+  const nextQueueNumRef = useRef(1);
   const printerHardwareRef = useRef('NORMAL');
   const ordersRef = useRef(orders);
   const catalogMenusRef = useRef(catalogMenus);
