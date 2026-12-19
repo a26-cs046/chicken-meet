@@ -14,6 +14,7 @@ import { extractNoteSchema } from '../validators/ai.validation.js';
 import validateQuery from '../middleware/validate-query.js';
 import validate from '../middleware/validate.js';
 import { authenticate, authorize } from '../middleware/auth.js';
+import { upload } from '../config/multer.js';
 
 const router = express.Router();
 
@@ -44,6 +45,12 @@ router.get('/menus/search', validateQuery(searchQuerySchema), menuController.sea
  */
 router.get('/orders/:orderId', orderController.get);
 router.post('/orders', validate(checkoutPayloadSchema), orderController.store);
+router.get('/orders/:orderId/payment-proof', authenticate, authorize('admin'), orderController.getProofment);
+
+/**
+ * Upload proof
+ */
+router.post('/image/proofment', upload.single('proof'), orderController.uploadProofment);
 
 /**
  * Recommendations and note extraction
