@@ -60,8 +60,10 @@ POST   /api/v1/extract-note                     → Ekstrak catatan pelanggan (G
 TIPS:
 • Seluruh rute pelanggan (/, /orders, /order/:orderId) menggunakan PUBLIC ENDPOINTS (Guest Mode tanpa login)
 • POST /api/v1/orders WAJIB menyertakan header: Idempotency-Key: <uniqueKey> dan payload camelCase (tableNumber hanya boleh dikirim saat DINE_IN + CASH)
+• POST /api/v1/orders otomatis ditolak (403) ketika status warung ditutup (isOpen = false via PATCH /api/v1/admin/store/status)
 • Protected endpoints memerlukan header: Authorization: Bearer <accessToken>
 • Rute /admin/* khusus untuk role admin; rute /print-jobs/* digunakan oleh role printer & admin (reprint khusus admin)
 • Frontend DILARANG memanggil AI Service secara langsung — seluruh permintaan AI wajib lewat Backend (/api/v1/*)
+• Catatan: penyimpanan berkas gambar bukti pembayaran QRIS (payment proof storage) sedang dilengkapi di sisi backend (saat ini menyimpan paymentProofName)
 • Format respons standar Backend: { status, success, message, data }
 ```
