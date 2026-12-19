@@ -3,6 +3,28 @@ import { menuItems as staticMenuMetadata } from '../utils/menuCatalog.js';
 
 const menuUiMetaById = new Map(staticMenuMetadata.map((item) => [item.id, item]));
 
+function parseRawExtractedTag(tag) {
+  if (!tag) return null;
+  if (typeof tag !== 'string') return tag;
+  const trimmed = tag.trim();
+  if (!trimmed) return null;
+
+  const colonIdx = trimmed.indexOf(':');
+  if (colonIdx > 0) {
+    const formatToken = (token) =>
+      token
+        .trim()
+        .replace(/_/g, ' ')
+        .toLowerCase()
+        .replace(/\b\w/g, (ch) => ch.toUpperCase());
+    const label = formatToken(trimmed.slice(0, colonIdx));
+    const value = formatToken(trimmed.slice(colonIdx + 1));
+    if (label && value) return { label, value };
+  }
+
+  return { label: 'Catatan', value: trimmed };
+}
+
 function formatClockIfIso(value) {
   if (!value) return null;
   const text = String(value);
@@ -131,17 +153,13 @@ export function mapOrderFromApi(apiOrder) {
   const rawExtracted = apiOrder.extractedNoteJson || apiOrder.extracted_note_json || null;
 
   const extractedTags = Array.isArray(rawExtracted?.tags)
-    ? rawExtracted.tags
+    ? rawExtracted.tags.map(parseRawExtractedTag).filter(Boolean)
     : Array.isArray(rawExtracted?.items)
-      ? rawExtracted.items.map((tag) =>
-          typeof tag === 'string' ? { label: 'Catatan', value: tag } : tag
-        )
+      ? rawExtracted.items.map(parseRawExtractedTag).filter(Boolean)
       : Array.isArray(rawExtracted?.extracted_tags)
-        ? rawExtracted.extracted_tags.map((tag) =>
-            typeof tag === 'string' ? { label: 'Catatan', value: tag } : tag
-          )
+        ? rawExtracted.extracted_tags.map(parseRawExtractedTag).filter(Boolean)
         : Array.isArray(apiOrder.nlpTags)
-          ? apiOrder.nlpTags
+          ? apiOrder.nlpTags.map(parseRawExtractedTag).filter(Boolean)
           : [];
 
   const createdAtRaw = apiOrder.createdAt || apiOrder.created_at || '';

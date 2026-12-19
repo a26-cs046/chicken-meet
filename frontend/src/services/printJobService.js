@@ -52,6 +52,7 @@ export async function fetchPendingPrintJobsWithAdapter() {
     return {
       jobs: [],
       source: 'fallback',
+      unauthorized: status === 401,
       endpointMissing: status === 404 || status === 501 || !status,
       errorMessage: error?.response?.data?.message || error?.message || null
     };

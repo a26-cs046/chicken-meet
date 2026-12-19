@@ -20,7 +20,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Daftarkan kedua router AI
+# Daftarkan semua router AI
 app.include_router(nlp_router)
 app.include_router(recommendation_router)
 
@@ -30,5 +30,8 @@ def health_check():
     return {
         "status": "ok",
         "service": "chicken-meet-ai-service",
-        "modules": ["nlp-extractor", "recommendation-smart-logic"],
+        "modules": [
+            "nlp-extractor",
+            "recommendation-smart-logic",
+        ],
     }

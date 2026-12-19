@@ -9,6 +9,60 @@ import { extractNote, fetchRecommendations } from './ai.service.js';
 const riceAddonPrice = 5000;
 const maxNoteLength = 100;
 
+// ── Incoming schema helpers (from development) ──────────────────────────
+
+function formatReadableToken (rawToken) {
+  return String(rawToken || '')
+    .trim()
+    .replace(/_/g, ' ')
+    .toLowerCase()
+    .replace(/\b\w/g, (ch) => ch.toUpperCase());
+}
+
+function normalizeAiExtractedNote (aiResponse) {
+  const result = aiResponse?.result || aiResponse;
+  if (!result) return null;
+
+  const rawTags = Array.isArray(result.extracted_tags) ? result.extracted_tags : [];
+  const parsedTags = rawTags
+    .map((entry) => {
+      const text = String(entry || '').trim();
+      if (!text) return null;
+      const colonIdx = text.indexOf(':');
+      if (colonIdx > 0) {
+        const label = formatReadableToken(text.slice(0, colonIdx));
+        const value = formatReadableToken(text.slice(colonIdx + 1));
+        return label && value ? { label, value } : null;
+      }
+      return { label: 'Catatan', value: formatReadableToken(text) };
+    })
+    .filter(Boolean);
+
+  const cleanedNote = String(result.cleaned_note || '').trim();
+  const hasCleanedNote =
+    Boolean(cleanedNote) && cleanedNote.toUpperCase() !== 'TIDAK ADA CATATAN';
+
+  const receiptItems =
+    parsedTags.length > 0
+      ? parsedTags.map((tag) => `${tag.label}: ${tag.value}`)
+      : hasCleanedNote
+        ? cleanedNote.split('|').map((p) => p.trim()).filter(Boolean)
+        : [];
+
+  if (receiptItems.length === 0 && !hasCleanedNote) return null;
+
+  return {
+    cleanedNote: hasCleanedNote ? cleanedNote : null,
+    items: receiptItems,
+    tags: parsedTags,
+    extracted_tags: rawTags,
+    sourceEngine: aiResponse?.source_engine || 'ai-service',
+    isFallback: Boolean(result.is_fallback)
+  };
+}
+
+// ── End schema helpers ──────────────────────────────────────────────────
+
 export const createOrder = async (payload, idempotencyKey) => {
   const existing = await prisma.order.findUnique({
     where: { idempotencyKey },
@@ -32,21 +86,11 @@ export const createOrder = async (payload, idempotencyKey) => {
   let totalPrice = 0;
   const orderItemsData = payload.items.map((item) => {
     const menu = menuMap[item.menuId];
-    if (!menu) {
-      throw new NotFoundError(`Menu with ID ${item.menuId} not found`);
-    }
+    if (!menu) throw new NotFoundError(`Menu with ID ${item.menuId} not found`);
+    if (menu.isAvailable === false) throw new InvariantError(`Menu ${menu.name} sedang habis`);
+    if (!item.quantity || item.quantity <= 0) throw new InvariantError(`Invalid quantity for menu ID ${item.menuId}`);
 
-    if (menu.isAvailable === false) {
-      throw new InvariantError(`Menu ${menu.name} sedang habis`);
-    }
-
-    if (!item.quantity || item.quantity <= 0) {
-      throw new InvariantError(`Invalid quantity for menu ID ${item.menuId}`);
-    }
-
-    const requestedRice = Boolean(
-      item.selectedVariant?.addRice ?? item.selectedVariant?.add_rice
-    );
+    const requestedRice = Boolean(item.selectedVariant?.addRice ?? item.selectedVariant?.add_rice);
     const allowRiceAddon = Boolean(menu.variantsJson?.can_add_rice);
     const unitPrice = menu.price + (requestedRice && allowRiceAddon ? riceAddonPrice : 0);
     const subtotal = unitPrice * item.quantity;
@@ -78,6 +122,7 @@ export const createOrder = async (payload, idempotencyKey) => {
         paymentMethod,
         paymentProofName,
         rawNote,
+        extractedNoteJson: null,
         totalPrice,
         status: 'RECEIVED',
         orderItems: { create: orderItemsData },
@@ -86,6 +131,7 @@ export const createOrder = async (payload, idempotencyKey) => {
       include: { orderItems: true, printJob: true },
     });
 
+    // Fire-and-forget: normalize with incoming schema before persisting
     if (rawNote) {
       extractNote({
         orderId: newOrder.id,
@@ -93,12 +139,13 @@ export const createOrder = async (payload, idempotencyKey) => {
         quantity: 1,
         rawNote,
       })
-        .then((response) =>
-          prisma.order.update({
+        .then((response) => {
+          const normalized = normalizeAiExtractedNote(response);
+          return prisma.order.update({
             where: { id: newOrder.id },
-            data: { extractedNoteJson: response },
-          })
-        )
+            data: { extractedNoteJson: normalized },
+          });
+        })
         .catch((error) => {
           console.error(`Failed to extract note for order ${newOrder.id}:`, error);
         });
@@ -107,12 +154,11 @@ export const createOrder = async (payload, idempotencyKey) => {
     return { order: newOrder, isCreated: true };
   } catch (error) {
     if (error.code === 'P2002') {
-      const winnerOrderInPayload = await prisma.order.findUnique({
+      const winner = await prisma.order.findUnique({
         where: { idempotencyKey },
         include: { orderItems: true, printJob: true },
       });
-
-      return { order: winnerOrderInPayload, isCreated: false };
+      return { order: winner, isCreated: false };
     }
     throw error;
   }
@@ -142,9 +188,8 @@ export const getOrderById = async (orderId) => {
 
 export const getRecommendedMenus = async (cartItems) => {
   const { data, fallback } = await fetchRecommendations(cartItems);
-
   return { recommendedMenus: data.recommendations, isFallback: fallback };
-}
+};   
 
 export const uploadPaymentProof = (file) => storageService.writeFile(file);
 
