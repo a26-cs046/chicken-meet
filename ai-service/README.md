@@ -1,196 +1,154 @@
-ChickenMeet AI Service — Modul NLP Order Extraction & Smart Logic
+# Chicken Meet AI Service (`ai-service/`)
 
-Layanan kecerdasan buatan (microservice berbasis FastAPI) untuk sistem manajemen operasional & auto-printing UMKM Warung Mercon & Chicken Meet (Tim Capstone A26-CS046).
+Microservice kecerdasan buatan berbasis **Python FastAPI** untuk sistem pemesanan & *auto-printing* **Warung Mercon & Chicken Meet** (Tim Capstone **A26-CS046**).
 
-Modul NLP Order Extraction bertugas mengubah catatan pesanan pelanggan yang tidak terstruktur (singkatan, bahasa gaul, typo, tanda baca berlebih) menjadi instruksi dapur yang baku dan siap cetak pada thermal printer, sekaligus menghasilkan tag preferensi terstruktur yang terintegrasi dengan mesin rekomendasi menu (Menu Recommender Bridge).
+Layanan ini menyediakan 3 kapabilitas utama yang diakses secara internal oleh Backend REST API:
+1. **NLP Order Extraction (`/api/v1/extract-note`)** — Mengubah catatan pelanggan tidak terstruktur (singkatan, bahasa gaul, *typo*) menjadi instruksi dapur terstruktur menggunakan **Google Gemini API** dengan **Regex Fallback** deterministik (< 5 ms, *zero-downtime*).
+2. **Recommendation Engine & Smart Logic (`/api/v1/recommend`, `/api/v1/analyze`)** — Rekomendasi menu pendamping berbasis *Association Rules* (*Support, Confidence, Lift*) + validasi anomali pesanan sebelum cetak.
+3. **Smart Search (`/api/v1/search`)** — Pencarian menu hybrid berbasis **RapidFuzz + TF-IDF** yang toleran terhadap *typo* dan sinonim lokal.
 
-1. Arsitektur & Alur Pemrosesan NLP
+---
 
+## Alur Pemrosesan NLP
+
+```text
 [Catatan Pelanggan Mentah]
         │
         ▼
-┌───────────────────────────────────────────┐
-│ 1. Text Preprocessing (preprocessing.py)  │
-│    - Normalisasi Unicode NFKC             │
-│    - Pembersihan karakter kontrol & spasi │
-│    - Deteksi catatan kosong (skip-empty)  │
-└───────────────────────────────────────────┘
+1. Text Preprocessing (app/utils/preprocessing.py)
+   - Normalisasi Unicode NFKC, pembersihan karakter kontrol, & skip catatan kosong
         │
         ▼
-┌───────────────────────────────────────────┐
-│ 2. Primary Engine: Google Gemini API      │
-│    - Model: gemini-3.5-flash-lite         │
-│    - Structured Output (Pydantic Schema)  │
-│    - Batas Timeout: 4.0 detik             │
-└───────────────────────────────────────────┘
-        │ (Jika offline / timeout / kuota habis)
+2. Primary Engine: Google Gemini API (app/services/nlp_extractor.py)
+   - Urutan kandidat model: GEMINI_MODEL (env) → gemini-2.5-flash-lite → gemini-2.5-flash → gemini-2.0-flash
+   - Structured Output (Pydantic Schema) dengan timeout 4.0 detik
+        │ (Jika API key kosong / offline / timeout)
         ▼
-┌───────────────────────────────────────────┐
-│ 3. Fallback Engine: Deterministic Regex   │
-│    - Modul: fallback_regex.py             │
-│    - Latensi < 5 ms (100% Zero-Downtime)  │
-└───────────────────────────────────────────┘
-        │
-        ▼
-┌───────────────────────────────────────────┐
-│ 4. Receipt Formatting & Menu Recommender  │
-│    - Struk siap cetak (receipt_preview)   │
-│    - Saran menu pelengkap berdasarkan tag │
-└───────────────────────────────────────────┘
+3. Fallback Engine: Deterministic Regex (app/utils/fallback_regex.py)
+   - Latensi < 5 ms, 100% tersedia tanpa internet
+```
 
+---
 
-Komponen Fitur Tambahan (Eksperimen & Notebook)
+## Struktur Direktori
 
-Ekstraksi Catatan Pesanan (Produksi REST API): Mengekstrak tingkat kepedasan, porsi, pemisahan sambal/bumbu, hingga penghilangan bahan tertentu (allergen/preference).
-
-Verifikasi Pembayaran QRIS Statis (Notebook Eksperimen): Parsing notifikasi dana masuk dari berbagai e-wallet dan mobile banking (GoPay, DANA, OVO, ShopeePay, BCA, BRI, Mandiri) untuk rekonsiliasi otomatis dengan kode unik pesanan UNPAID.
-
-2. Struktur Direktori (ai-service/)
-
+```text
 ai-service/
 ├── app/
-│   ├── main.py                       # Entrypoint FastAPI, CORS & registrasi router
-│   ├── nlp_extractor.py              # Orkestrator Gemini API + Timeout + Regex Fallback
-│   ├── preprocessing.py              # Pembersihan teks & deteksi catatan kosong
-│   ├── fallback_regex.py             # Ekstraktor deterministik berbasis aturan (offline)
-│   ├── prompts.py                    # System instruction & aturan baku dapur UMKM
-│   ├── menu_recommender_bridge.py    # Penghubung tag NLP ke rekomendasi menu pelengkap
+│   ├── main.py                         # Entrypoint FastAPI, CORS, /health, & registrasi router
+│   ├── prompts/
+│   │   └── nlp_prompts.py              # System instruction & aturan dapur UMKM
 │   ├── routes/
-│   │   ├── nlp_routes.py             # Endpoint REST API /api/v1/extract-note
-│   │   └── recommendation_route.py   # Endpoint Recommendation Engine
-│   └── schemas/
-│       ├── __init__.py
-│       └── nlp_schema.py             # Skema validasi request & response (Pydantic)
+│   │   ├── nlp_routes.py               # POST /api/v1/extract-note
+│   │   └── recommendation_route.py     # GET /api/v1/catalog, POST /recommend, /analyze, /search
+│   ├── schemas/
+│   │   ├── nlp_schema.py               # Skema Pydantic NLP Extraction
+│   │   └── recommendation_schema.py    # Skema Pydantic Recommender & Smart Search
+│   ├── services/
+│   │   ├── nlp_extractor.py            # Orkestrator Gemini API + timeout + Regex fallback
+│   │   ├── ai_engine.py                # Association Rules Recommender & Smart Logic
+│   │   └── smart_search.py             # Hybrid RapidFuzz + TF-IDF Smart Search
+│   └── utils/
+│       ├── preprocessing.py            # Normalisasi teks catatan
+│       └── fallback_regex.py           # Ekstraktor aturan cadangan (offline)
+├── data/
+│   └── items_reference_clean_new.csv   # Dataset referensi menu & pola pembelian
+├── notebooks/
+│   └── Smart_Logic_Recommender.ipynb   # Eksperimen & evaluasi recommender
+├── scripts/
+│   └── evaluate_models.py              # Skrip evaluasi perbandingan 2 model (Smart Search & Recommender)
 ├── tests/
-│   └── test_integrated_nlp_api.py    # Pengujian otomatis endpoint terintegrasi (Pytest)
-├── requirements.txt                  # Daftar dependensi Python
-└── README.md                         # Dokumentasi teknis modul
+│   └── test_ai_api.py                  # Pengujian endpoint AI (Pytest)
+├── Dockerfile                          # Container produksi (uvicorn ${PORT:-8000})
+└── requirements.txt                    # Dependensi Python
+```
 
+---
 
-3. Instalasi & Menjalankan Server Lokal
+## Instalasi & Menjalankan Server
 
-Prasyarat
+### Opsi 1 — Docker (Paling Cepat)
+Dari folder root repository:
+```bash
+docker compose up --build ai-service
+```
 
-Python 3.10+
-
-API Key Google Gemini (GEMINI_API_KEY)
-
-Langkah Setup
-
-Masuk ke direktori ai-service dan buat virtual environment:
-
+### Opsi 2 — Python Virtual Environment
+Prasyarat: **Python 3.11+**.
+```bash
 cd ai-service
 python -m venv .venv
-
-
-Aktifkan virtual environment:
-
-Git Bash (Windows):
-
-source .venv/Scripts/activate
-
-
-PowerShell / CMD (Windows):
-
-.venv\Scripts\activate
-
-
-Linux / macOS:
-
-source .venv/bin/activate
-
-
-Instal seluruh dependensi:
-
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+# Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
-
-
-Konfigurasi Environment Variable:
-Buat file .env di dalam folder ai-service/ dan isi kunci API Anda:
-
+```
+Buat file `.env` di `ai-service/` (opsional; jika `GEMINI_API_KEY` tidak diisi, NLP otomatis menggunakan Regex fallback):
+```env
 GEMINI_API_KEY=your_google_gemini_api_key_here
+GEMINI_MODEL=gemini-2.5-flash-lite
+```
+Jalankan server:
+```bash
+uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+```
+Swagger UI tersedia di `http://127.0.0.1:8000/docs`.
 
+---
 
-Jalankan server FastAPI:
+## Ringkasan Endpoint REST API
 
-uvicorn app.main:app --reload --port 8000
+| Method & Endpoint | Fungsi |
+| :--- | :--- |
+| `GET /health` | Cek status layanan & modul aktif (`nlp-extractor`, `recommendation-smart-logic`) |
+| `GET /api/v1/catalog` | Daftar katalog referensi & *bestsellers* AI Engine |
+| `POST /api/v1/extract-note` | Ekstraksi catatan pelanggan (`order_id`, `item_name`, `quantity`, `raw_note`) menjadi `cleaned_note` & `extracted_tags` |
+| `POST /api/v1/recommend` | Rekomendasi Top-K menu pendamping berdasarkan isi keranjang |
+| `POST /api/v1/analyze` | Validasi *Smart Logic* (`can_auto_print`, `validation_alerts`) + rekomendasi |
+| `POST /api/v1/search` | Pencarian menu hybrid toleran *typo* + rekomendasi pelengkap |
 
+---
 
-Akses dokumentasi interaktif Swagger UI melalui http://127.0.0.1:8000/docs.
+## Evaluasi Model & Metrik
 
-4. Dokumentasi REST API
+Evaluasi perbandingan minimal dua model dilakukan secara *offline* melalui [`scripts/evaluate_models.py`](scripts/evaluate_models.py) menggunakan metrik ranking Top-3 (**Hit Rate@3**, **Precision@3**, **Recall@3**, **MRR@3**) serta rata-rata latensi (**Avg Latency**).
 
-A. Health Check
+```bash
+cd ai-service
+python scripts/evaluate_models.py
+```
 
-Endpoint: GET /health
+### 1. Evaluasi Smart Search (n = 23 skenario uji)
 
-Respons (200 OK):
+Skenario uji mencakup campuran *exact match*, *typo* pelanggan (mis. `"cekr pedes"`, `"nutrisri"`), pencarian varian, dan pencarian berbasis *intent* rasa (mis. `"minum seger"`, `"ngemil goreng kering"`).
 
-{
-  "status": "ok",
-  "service": "chicken-meet-ai-service",
-  "modules": ["recommendation", "nlp-order-extraction"]
-}
+| Model | Hit Rate@3 | Precision@3 | Recall@3 | MRR@3 | Avg Latency |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Model A: TF-IDF Baseline** | 56.5% | 0.246 | 0.565 | 0.536 | 2.79 ms |
+| **Model B: Hybrid (TF-IDF + Fuzzy + Tag)** | **100.0%** | **0.536** | **0.922** | **1.000** | 3.20 ms |
 
+- **Analisis:** Model A gagal menangani *typo* dan sinonim lokal (Hit Rate@3 56.5%), sedangkan Model B meningkatkan Hit Rate@3 sebesar **+43.5%** hingga **100.0%** dengan **MRR@3 = 1.000** dan tambahan latensi hanya ~0.41 ms.
 
-B. Ekstraksi Catatan Pesanan & Rekomendasi Menu
+### 2. Evaluasi Product Recommendation — 80/20 Split (n = 169 skenario uji)
 
-Endpoint: POST /api/v1/extract-note
+Evaluasi menggunakan *train/test split* 80/20 pada transaksi valid (`data/items_reference_clean_new.csv`) dengan metode *leave-one-out* pada setiap `order_id` yang memiliki minimal 2 menu berbeda.
 
-Contoh Request Body:
+| Model | Hit Rate@3 | Precision@3 | Recall@3 | MRR@3 | Avg Latency |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Model A: Popularity Baseline** | **52.1%** | **0.174** | **0.521** | **0.404** | 0.00 ms |
+| **Model B: Association Rules Hybrid** | 48.5% | 0.162 | 0.485 | 0.384 | 10.00 ms |
 
-{
-  "order_id": "ORD-301",
-  "item_name": "Paket Ayam Geprek Mercon",
-  "quantity": 1,
-  "raw_note": "bang nasinya stgh aja,, sambel dipisahin ya!! yg 1 ga pake bwg",
-  "current_items": ["Paket Ayam Geprek Mercon"]
-}
+- **Analisis:** Pada katalog yang ringkas, *Popularity Baseline* unggul tipis (+3.6%) karena tingginya *popularity bias* pada menu pokok (*Nasi*), sedangkan *Association Rules Hybrid* (`0.7 * confidence + 0.3 * normalized_lift`) memberi variasi *cross-selling* yang kontekstual terhadap isi keranjang.
 
+### Keputusan Model Produksi
+- **Smart Search:** Menggunakan **Model B (Hybrid TF-IDF + Fuzzy + Tag)** sebagai *default* produksi.
+- **Product Recommendation:** Menggunakan **Model B (Association Rules Hybrid)** dengan *fallback* ke *Popularity Baseline* ketika keranjang kosong atau pasangan belum memenuhi batas minimum (*pair count*).
+- **NLP Order Extraction:** Menggunakan **Google Gemini API** sebagai model utama dengan **Deterministic Regex** sebagai konfigurasi cadangan (*fallback* < 5 ms).
 
-Contoh Response (200 OK):
+---
 
-{
-  "order_id": "ORD-301",
-  "item_name": "Paket Ayam Geprek Mercon",
-  "quantity": 1,
-  "source_engine": "gemini-3.5-flash-lite",
-  "latency_ms": 642.15,
-  "normalized_input": "bang nasinya stgh aja,, sambel dipisahin ya!! yg 1 ga pake bwg",
-  "result": {
-    "cleaned_note": "PORSI NASI SETENGAH | SAMBAL DIPISAH | TANPA BAWANG",
-    "extracted_tags": [
-      "PORSI:SETENGAH",
-      "SAMBAL:PISAH",
-      "TANPA:BAWANG"
-    ],
-    "is_fallback": false
-  },
-  "receipt_preview": "1x Paket Ayam Geprek Mercon\n   * PORSI NASI SETENGAH\n   * SAMBAL DIPISAH\n   * TANPA BAWANG",
-  "recommended_menus": [
-    {
-      "menu_name": "Kulit Ayam Crispy",
-      "reason": "Menu pendamping favorit pelanggan",
-      "matched_tag": "DEFAULT"
-    },
-    {
-      "menu_name": "Tahu / Tempe Goreng",
-      "reason": "Pelengkap ringan untuk pesanan porsi setengah",
-      "matched_tag": "PORSI:SETENGAH"
-    }
-  ]
-}
+## Pengujian Otomatis
 
-
-5. Pengujian Otomatis (Pytest) & Benchmark Notebook
-
-Untuk menjalankan skenario pengujian integrasi API (uji catatan informal, uji preferensi tidak pedas ke rekomendasi menu, uji catatan kosong, dan uji ketahanan offline regex fallback):
-
-pytest -v tests/test_integrated_nlp_api.py
-
-
-Bukti Eksperimen & Evaluasi Notebook
-
-Notebook Benchmark Ekstraksi Catatan: data-science/NLP_Order_Extraction_Benchmark_ChickenMeet_A26-CS046.ipynb
-
-Notebook Verifikasi Pembayaran QRIS Statis: data-science/NLP_QRIS_Payment_Verification_ChickenMeet_A26-CS046.ipynb
+```bash
+cd ai-service
+pytest -v
+```

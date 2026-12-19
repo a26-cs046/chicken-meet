@@ -34,7 +34,11 @@ export default function AdminPage() {
   const {
     orders,
     catalogMenus,
+    isStoreOpen,
+    isUpdatingStoreStatus,
     refreshAdminOrders,
+    refreshStoreStatus,
+    toggleStoreOpen,
     adminReprintOrder,
     toggleOrderComplete,
     toggleMenuAvailability,
@@ -55,11 +59,12 @@ export default function AdminPage() {
 
   useEffect(() => {
     refreshAdminOrders();
+    refreshStoreStatus();
     const pollInterval = window.setInterval(() => {
       refreshAdminOrders();
     }, 5000);
     return () => window.clearInterval(pollInterval);
-  }, [refreshAdminOrders]);
+  }, [refreshAdminOrders, refreshStoreStatus]);
 
   const [activeSection, setActiveSection] = useState('orders'); // 'orders' | 'menus'
   const [activeFilter, setActiveFilter] = useState('ALL');
@@ -199,6 +204,35 @@ export default function AdminPage() {
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
+              onClick={toggleStoreOpen}
+              disabled={isUpdatingStoreStatus}
+              title={
+                isStoreOpen
+                  ? 'Tutup warung (nonaktifkan tombol order pelanggan)'
+                  : 'Buka warung kembali agar pelanggan bisa memesan'
+              }
+              className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-extrabold transition cursor-pointer disabled:opacity-60 ${
+                isStoreOpen
+                  ? 'bg-emerald-50 border-emerald-300 text-emerald-800 hover:bg-red-50 hover:border-red-300 hover:text-mercon'
+                  : 'bg-mercon border-mercon text-white hover:bg-emerald-600 hover:border-emerald-600 shadow-sm'
+              }`}
+            >
+              <span
+                className={`w-2 h-2 rounded-full ${
+                  isStoreOpen ? 'bg-emerald-500 animate-pulse' : 'bg-white'
+                }`}
+              />
+              <span>
+                {isUpdatingStoreStatus
+                  ? 'Menyimpan...'
+                  : isStoreOpen
+                    ? 'Tutup Warung'
+                    : 'Warung Tutup • Buka'}
+              </span>
+            </button>
+
+            <button
+              type="button"
               onClick={handleToggleSound}
               title={soundEnabled ? 'Matikan suara notifikasi' : 'Aktifkan suara notifikasi'}
               className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl border text-xs font-bold transition cursor-pointer ${
@@ -257,6 +291,29 @@ export default function AdminPage() {
       </header>
 
       <main className="max-w-5xl mx-auto px-3.5 sm:px-6 py-4 sm:py-5 space-y-4 animateFade">
+        {/* Banner Pengingat saat Warung Sedang Tutup */}
+        {!isStoreOpen && (
+          <div className="rounded-2xl px-4 py-3.5 bg-red-600 text-white shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <Store className="w-5 h-5 shrink-0" />
+              <div>
+                <div className="text-sm font-extrabold">Warung Sedang Tutup</div>
+                <p className="text-xs text-red-100">
+                  Tombol pesan pada halaman pelanggan sedang dinonaktifkan sementara.
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={toggleStoreOpen}
+              disabled={isUpdatingStoreStatus}
+              className="shrink-0 px-4 py-2 rounded-xl bg-white text-mercon text-xs font-extrabold hover:bg-red-50 transition cursor-pointer disabled:opacity-60"
+            >
+              {isUpdatingStoreStatus ? 'Membuka...' : 'Buka Warung Kembali'}
+            </button>
+          </div>
+        )}
+
         {/* Bar Kontrol Printer Ringkas 1-Klik */}
         <div
           className={`rounded-2xl px-4 py-3 border shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition ${
@@ -513,7 +570,16 @@ export default function AdminPage() {
                                 {item.qty}x {item.name}
                               </strong>
                               {item.addRice && (
-                                <span className="text-flame font-bold"> + Nasi</span>
+                                <span className="text-flame font-bold">
+                                  {' '}
+                                  + {item.riceType || 'Nasi'}
+                                </span>
+                              )}
+                              {!item.addRice && item.riceType && (
+                                <span className="text-emerald-700 font-bold">
+                                  {' '}
+                                  • {item.riceType}
+                                </span>
                               )}
                               {item.sauce && (
                                 <span className="text-stone-500"> ({item.sauce})</span>

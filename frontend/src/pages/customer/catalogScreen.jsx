@@ -11,6 +11,7 @@ export default function CatalogScreen({
   onClearFilter,
   filteredItems,
   isLoading = false,
+  isStoreOpen = true,
   totalQty,
   activeOrderCount = 0,
   onOpenCart,
@@ -32,38 +33,101 @@ export default function CatalogScreen({
         <div className="absolute inset-0 bg-gradient-to-r from-charcoal/90 via-charcoal/70 to-charcoal/45 sm:from-charcoal/85 sm:via-charcoal/55 sm:to-charcoal/20 pointer-events-none" />
         <div className="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-transparent to-mercon/15 pointer-events-none" />
 
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-6 sm:py-9 relative z-10">
-          {/* Baris Atas: Brand & Aksi (Admin + Keranjang) */}
-          <div className="flex items-start justify-between gap-4">
-            <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-6 sm:py-9 relative z-10">
+          {/* Baris Atas: Logo + Aksi di mobile (judul & deskripsi full-width di bawahnya), sejajar di desktop */}
+          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 sm:gap-4">
+            {/* Mobile Top Bar: Logo + Status di kiri, Tombol Aksi di kanan */}
+            <div className="flex items-center justify-between gap-2 sm:hidden">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <img
+                  src="/images/chickenMeetLogo.jpg"
+                  alt="Logo Warung Mercon Chicken Meet"
+                  className="w-11 h-11 rounded-full object-cover bg-white p-0.5 shadow-md ring-2 ring-white/40 shrink-0"
+                />
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/30 backdrop-blur-sm text-[10px] font-bold truncate">
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                      isStoreOpen ? 'bg-emerald-400 animate-pulse' : 'bg-red-400'
+                    }`}
+                  />
+                  <span className="truncate">
+                    {isStoreOpen ? 'Buka • Tanpa Login' : 'Warung Tutup'}
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-1.5 shrink-0">
+                <Link
+                  to="/orders"
+                  aria-label="Pesanan Saya"
+                  className="relative inline-flex items-center justify-center w-9 h-9 rounded-xl bg-black/25 hover:bg-black/35 backdrop-blur-sm border border-white/20 text-white transition"
+                >
+                  <ClipboardList className="w-4 h-4 shrink-0" />
+                  {activeOrderCount > 0 && (
+                    <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-ambercrispy text-charcoal font-mono text-[10px] font-extrabold flex items-center justify-center">
+                      {activeOrderCount}
+                    </span>
+                  )}
+                </Link>
+
+                <Link
+                  to="/admin"
+                  aria-label="Portal Admin"
+                  className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-black/25 hover:bg-black/35 backdrop-blur-sm border border-white/20 text-white transition"
+                >
+                  <ShieldCheck className="w-4 h-4 shrink-0" />
+                </Link>
+
+                <button
+                  type="button"
+                  onClick={onOpenCart}
+                  aria-label="Buka Keranjang"
+                  className="relative w-9 h-9 rounded-xl bg-white/20 backdrop-blur-sm border border-white/25 flex items-center justify-center hover:bg-white/30 transition cursor-pointer"
+                >
+                  <ShoppingCart className="w-4 h-4 text-white" strokeWidth={2.2} />
+                  <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-charcoal text-ambercrispy font-mono text-[10px] font-extrabold flex items-center justify-center border border-white/20">
+                    {totalQty}
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            {/* Brand Info: Full-width ke samping di mobile, berdampingan dengan logo di desktop */}
+            <div className="flex items-center gap-4 min-w-0 w-full sm:w-auto">
               <img
                 src="/images/chickenMeetLogo.jpg"
                 alt="Logo Warung Mercon Chicken Meet"
-                className="w-12 h-12 sm:w-16 sm:h-16 rounded-full object-cover bg-white p-0.5 shadow-md ring-2 ring-white/40 shrink-0"
+                className="hidden sm:block w-16 h-16 rounded-full object-cover bg-white p-0.5 shadow-md ring-2 ring-white/40 shrink-0"
               />
-              <div className="min-w-0">
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/25 backdrop-blur-sm text-[10px] sm:text-[11px] font-bold mb-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  <span>Buka • Pesan Tanpa Login</span>
+              <div className="min-w-0 w-full">
+                <div className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/25 backdrop-blur-sm text-[11px] font-bold mb-1.5">
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full ${
+                      isStoreOpen ? 'bg-emerald-400 animate-pulse' : 'bg-red-400'
+                    }`}
+                  />
+                  <span>
+                    {isStoreOpen ? 'Buka • Pesan Tanpa Login' : 'Warung Sedang Tutup'}
+                  </span>
                 </div>
-                <h1 className="text-base sm:text-2xl lg:text-3xl font-extrabold leading-tight tracking-tight">
+                <h1 className="text-xl sm:text-2xl lg:text-3xl font-extrabold leading-tight tracking-tight">
                   Warung Mercon &amp; Chicken Meet
                 </h1>
-                <p className="text-xs sm:text-sm text-white/90 mt-1">
+                <p className="text-xs sm:text-sm text-white/90 mt-1 leading-relaxed">
                   Pedas nampol, pesan langsung dari meja atau bungkus — struk otomatis masuk dapur!
                 </p>
               </div>
             </div>
 
-            {/* Tombol Pesanan Saya, Admin & Keranjang */}
-            <div className="flex items-center gap-2 shrink-0">
+            {/* Desktop Action Buttons */}
+            <div className="hidden sm:flex items-center gap-2 shrink-0">
               <Link
                 to="/orders"
                 aria-label="Pesanan Saya"
-                className="relative inline-flex items-center gap-1.5 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl bg-black/20 hover:bg-black/30 backdrop-blur-sm border border-white/20 text-white text-[11px] sm:text-xs font-extrabold transition"
+                className="relative inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-black/20 hover:bg-black/30 backdrop-blur-sm border border-white/20 text-white text-xs font-extrabold transition"
               >
                 <ClipboardList className="w-4 h-4 shrink-0" />
-                <span className="hidden sm:inline">Pesanan Saya</span>
+                <span>Pesanan Saya</span>
                 {activeOrderCount > 0 && (
                   <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-ambercrispy text-charcoal font-mono text-[10px] font-extrabold flex items-center justify-center">
                     {activeOrderCount}
@@ -74,7 +138,7 @@ export default function CatalogScreen({
               <Link
                 to="/admin"
                 aria-label="Portal Admin"
-                className="inline-flex items-center gap-1.5 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl bg-black/20 hover:bg-black/30 backdrop-blur-sm border border-white/20 text-white text-[11px] sm:text-xs font-extrabold transition"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-black/20 hover:bg-black/30 backdrop-blur-sm border border-white/20 text-white text-xs font-extrabold transition"
               >
                 <ShieldCheck className="w-4 h-4 shrink-0" />
                 <span className="hidden md:inline">Admin</span>
@@ -84,7 +148,7 @@ export default function CatalogScreen({
                 type="button"
                 onClick={onOpenCart}
                 aria-label="Buka Keranjang"
-                className="relative h-10 px-3 sm:h-11 sm:px-4 rounded-xl bg-white/20 backdrop-blur-sm border border-white/25 flex items-center justify-center gap-2 hover:bg-white/30 transition cursor-pointer"
+                className="relative h-11 px-4 rounded-xl bg-white/20 backdrop-blur-sm border border-white/25 flex items-center justify-center gap-2 hover:bg-white/30 transition cursor-pointer"
               >
                 <ShoppingCart className="w-5 h-5 text-white" strokeWidth={2.2} />
                 <span className="hidden md:inline text-xs font-extrabold text-white">
@@ -147,6 +211,20 @@ export default function CatalogScreen({
 
       {/* Konten Katalog Menu (Grid 1 Kolom Mobile, 2 Kolom Tablet, 3 Kolom Desktop) */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 space-y-4">
+        {!isStoreOpen && (
+          <div className="p-4 rounded-2xl bg-red-50 border border-red-200 text-center sm:text-left flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-xs">
+            <div>
+              <div className="text-sm font-extrabold text-mercon">
+                🔴 Warung Sedang Tutup
+              </div>
+              <p className="text-xs text-stone-600 mt-0.5">
+                Kamu tetap bisa melihat daftar menu, namun pemesanan sementara dinonaktifkan sampai
+                warung buka kembali.
+              </p>
+            </div>
+          </div>
+        )}
+
         {isLoading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5 sm:gap-4">
             {Array.from({ length: 6 }).map((_, idx) => (
@@ -189,24 +267,25 @@ export default function CatalogScreen({
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5 sm:gap-4">
             {filteredItems.map((item) => {
               const isSoldOut = item.isAvailable === false;
+              const isDisabled = isSoldOut || !isStoreOpen;
               return (
                 <div
                   key={item.id}
                   role="button"
-                  tabIndex={isSoldOut ? -1 : 0}
-                  aria-disabled={isSoldOut}
+                  tabIndex={isDisabled ? -1 : 0}
+                  aria-disabled={isDisabled}
                   onClick={() => {
-                    if (!isSoldOut) onSelectMenu(item);
+                    if (!isDisabled) onSelectMenu(item);
                   }}
                   onKeyDown={(event) => {
-                    if (!isSoldOut && (event.key === 'Enter' || event.key === ' ')) {
+                    if (!isDisabled && (event.key === 'Enter' || event.key === ' ')) {
                       event.preventDefault();
                       onSelectMenu(item);
                     }
                   }}
                   className={`bg-white rounded-2xl p-3.5 sm:p-4 border border-stone-200/80 shadow-card transition flex items-center gap-3.5 ${
-                    isSoldOut
-                      ? 'opacity-60 grayscale-[35%] cursor-not-allowed'
+                    isDisabled
+                      ? 'opacity-65 grayscale-[25%] cursor-not-allowed'
                       : 'hover:border-mercon/45 hover:shadow-md cursor-pointer active:scale-[0.99]'
                   }`}
                 >
@@ -285,7 +364,12 @@ export default function CatalogScreen({
                         })}
                         {item.hasSauce && (
                           <span className="px-1.5 py-0.5 rounded-md bg-stone-100 text-stone-700 text-[9px] font-bold">
-                            {item.variants.length} Varian Saus
+                            {item.variants.length} Varian Bumbu
+                          </span>
+                        )}
+                        {item.hasRiceVariant && (
+                          <span className="px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[9px] font-bold">
+                            Bisa Nasi Daun Jeruk
                           </span>
                         )}
                       </div>
@@ -306,6 +390,14 @@ export default function CatalogScreen({
                         <span className="inline-flex items-center px-3 py-1.5 rounded-lg bg-stone-100 text-stone-400 text-[11px] sm:text-xs font-extrabold border border-stone-200">
                           Habis
                         </span>
+                      ) : !isStoreOpen ? (
+                        <button
+                          type="button"
+                          disabled
+                          className="inline-flex items-center px-3 py-1.5 rounded-lg bg-stone-100 text-stone-400 text-[11px] sm:text-xs font-extrabold border border-stone-200 cursor-not-allowed"
+                        >
+                          Tutup
+                        </button>
                       ) : (
                         <button
                           type="button"

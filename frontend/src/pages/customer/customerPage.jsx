@@ -16,6 +16,7 @@ export default function CustomerPage() {
     cart,
     cartStats,
     catalogMenus,
+    isStoreOpen,
     isCatalogLoading,
     activeCustomerOrderCount,
     addCartItem,
@@ -71,19 +72,34 @@ export default function CustomerPage() {
   };
 
   const handleQuickAddMenu = (menuItem) => {
+    if (!isStoreOpen) {
+      showToast('Maaf, warung sedang tutup. Pemesanan sementara dinonaktifkan.', 'warning');
+      return;
+    }
     addCartItem(menuItem, {
       sauce: menuItem.hasSauce ? menuItem.variants?.[0] || 'Saus' : null,
       addRice: false,
+      riceType: menuItem.hasRiceVariant ? menuItem.riceOptions?.[0] || 'Nasi Putih' : null,
       qty: 1
     });
   };
 
   const handleConfirmAddVariant = (menuItem, options) => {
+    if (!isStoreOpen) {
+      showToast('Maaf, warung sedang tutup. Pemesanan sementara dinonaktifkan.', 'warning');
+      setActiveVariantItem(null);
+      return;
+    }
     addCartItem(menuItem, options);
     setActiveVariantItem(null);
   };
 
   const handleOrderNow = (menuItem, options) => {
+    if (!isStoreOpen) {
+      showToast('Maaf, warung sedang tutup. Pemesanan sementara dinonaktifkan.', 'warning');
+      setActiveVariantItem(null);
+      return;
+    }
     addCartItem(menuItem, options);
     setActiveVariantItem(null);
     navigateScreen('checkout');
@@ -109,10 +125,14 @@ export default function CustomerPage() {
             onClearFilter={handleClearFilter}
             filteredItems={filteredItems}
             isLoading={isCatalogLoading || isSearching}
+            isStoreOpen={isStoreOpen}
             totalQty={cartStats.totalQty}
             activeOrderCount={activeCustomerOrderCount}
             onOpenCart={() => navigateScreen('cart')}
-            onSelectMenu={(item) => setActiveVariantItem(item)}
+            onSelectMenu={(item) => {
+              if (!isStoreOpen) return;
+              setActiveVariantItem(item);
+            }}
             onQuickAddMenu={handleQuickAddMenu}
           />
         )}
@@ -122,8 +142,15 @@ export default function CustomerPage() {
             cart={cart}
             cartStats={cartStats}
             catalogMenus={catalogMenus}
+            isStoreOpen={isStoreOpen}
             onBackToCatalog={() => navigateScreen('catalog')}
-            onProceedToCheckout={() => navigateScreen('checkout')}
+            onProceedToCheckout={() => {
+              if (!isStoreOpen) {
+                showToast('Maaf, warung sedang tutup. Pemesanan sementara dinonaktifkan.', 'warning');
+                return;
+              }
+              navigateScreen('checkout');
+            }}
             onUpdateQty={updateCartQty}
             onUpdateItemOptions={updateCartItemOptions}
             onRemoveItem={removeCartItem}
@@ -136,6 +163,7 @@ export default function CustomerPage() {
           <CheckoutScreen
             cart={cart}
             catalogMenus={catalogMenus}
+            isStoreOpen={isStoreOpen}
             totalPrice={cartStats.totalPrice}
             hasSpicyOrChicken={cartStats.hasSpicyOrChicken}
             onQuickAddRecommendation={quickAddRecommendation}
@@ -196,10 +224,15 @@ export default function CustomerPage() {
               </button>
               <button
                 type="button"
+                disabled={!isStoreOpen}
                 onClick={() => navigateScreen('checkout')}
-                className="px-3.5 py-2.5 rounded-xl bg-mercon hover:bg-red-700 text-xs sm:text-sm font-extrabold text-white shadow-sm transition cursor-pointer"
+                className={`px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold shadow-sm transition ${
+                  isStoreOpen
+                    ? 'bg-mercon hover:bg-red-700 text-white cursor-pointer'
+                    : 'bg-stone-600 text-stone-300 cursor-not-allowed'
+                }`}
               >
-                Checkout →
+                {isStoreOpen ? 'Checkout →' : 'Warung Tutup'}
               </button>
             </div>
           </div>

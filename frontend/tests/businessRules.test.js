@@ -299,8 +299,10 @@ test('ESC/POS 58mm menghasilkan perintah biner dan layout struk sesuai standar 3
   assert.match(payload, /\*\* TAKE AWAY \*\*/);
   assert.match(payload, /Kasir : Kiki/);
   assert.match(payload, /PESANAN:/);
-  assert.match(payload, /\+ Saus : Sambal Mercon/);
-  assert.match(payload, /\+ \[\+\] NASI/);
+  assert.match(payload, /\+ Sambal Mercon/);
+  assert.doesNotMatch(payload, /Saus :/);
+  assert.match(payload, /\+ NASI/);
+  assert.doesNotMatch(payload, /\[\+\]/);
   assert.match(payload, /\*\*\* CATATAN KHUSUS \*\*\*/);
   assert.doesNotMatch(payload, /\(NLP\)/);
   assert.match(payload, /- Ayam: Dipisah/);

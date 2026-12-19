@@ -183,7 +183,13 @@ export default function OrderDetailPage() {
                         {item.addRice && (
                           <>
                             {' '}
-                            • <strong className="text-flame">+ Nasi</strong>
+                            • <strong className="text-flame">+ {item.riceType || 'Nasi'}</strong>
+                          </>
+                        )}
+                        {!item.addRice && item.riceType && (
+                          <>
+                            {' '}
+                            • <strong className="text-emerald-700">{item.riceType}</strong>
                           </>
                         )}
                       </div>

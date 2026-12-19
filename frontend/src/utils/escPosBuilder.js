@@ -97,12 +97,18 @@ export function normalizeReceiptOrder(order) {
     const explicitAddons = Array.isArray(item.addons)
       ? item.addons.map((addon) => sanitizeReceiptText(addon)).filter(Boolean)
       : [];
-    const addons =
-      explicitAddons.length > 0
-        ? explicitAddons
-        : item.addRice
-          ? ['Nasi']
-          : [];
+    const riceType = sanitizeReceiptText(
+      item.riceType || item.rice_type || item.selectedVariantJson?.riceType || ''
+    );
+    const derivedAddons = [];
+    if (item.addRice) {
+      derivedAddons.push(
+        riceType && riceType.toLowerCase() !== 'nasi putih' ? riceType : 'Nasi'
+      );
+    } else if (riceType && riceType.toLowerCase() !== 'nasi putih') {
+      derivedAddons.push(riceType);
+    }
+    const addons = explicitAddons.length > 0 ? explicitAddons : derivedAddons;
 
     return {
       name: sanitizeReceiptText(item.name || item.menuNameSnapshot) || 'Menu',
@@ -200,12 +206,12 @@ export function buildEscPosReceipt(order) {
   receipt.items.forEach((item) => {
     out += formatRow(`${item.quantity}x ${item.name}`, formatReceiptNumber(item.subtotal));
     if (item.sauce) {
-      out += `   + Saus : ${item.sauce}\n`;
+      out += `   + ${item.sauce}\n`;
     }
     if (item.addons.length > 0) {
       out += escPosCmd.boldOn;
       item.addons.forEach((addon) => {
-        out += `   + [+] ${String(addon).toUpperCase()}\n`;
+        out += `   + ${String(addon).toUpperCase()}\n`;
       });
       out += escPosCmd.boldOff;
     }

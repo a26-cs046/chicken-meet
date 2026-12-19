@@ -3,6 +3,7 @@ import { initialOrders, menuItems as fallbackMenuItems, riceAddonPrice } from '.
 import { formatDurationLabel, formatTimeNow } from '../utils/formatUtils';
 import { extractNlpNote } from '../utils/nlpExtractor';
 import { loadCatalogMenus } from '../services/menuService';
+import { fetchStoreStatus, updateStoreStatusApi } from '../services/apiClient';
 import {
   createOrderWithAdapter,
   fetchAdminOrdersWithAdapter,
@@ -18,25 +19,46 @@ import {
 } from '../services/orderTrackingService';
 import { detectTimestampAnomaly } from '../utils/orderValidation';
 
+const storeOpenStorageKey = 'chickenMeetStoreOpen';
 const OrderContext = createContext(null);
+
+function readLocalStoreOpen() {
+  try {
+    const raw = window.localStorage.getItem(storeOpenStorageKey);
+    if (raw === 'false') return false;
+    return true;
+  } catch {
+    return true;
+  }
+}
+
+function saveLocalStoreOpen(isOpen) {
+  try {
+    window.localStorage.setItem(storeOpenStorageKey, isOpen ? 'true' : 'false');
+  } catch {
+    // Abaikan error localStorage
+  }
+}
 
 export function OrderProvider({ children }) {
   const [cart, setCart] = useState([]);
+  const [isStoreOpen, setIsStoreOpen] = useState(() => readLocalStoreOpen());
+  const [isUpdatingStoreStatus, setIsUpdatingStoreStatus] = useState(false);
   const [catalogMenus, setCatalogMenus] = useState([]);
   const [isCatalogLoading, setIsCatalogLoading] = useState(true);
   const [catalogSource, setCatalogSource] = useState('loading'); // 'loading' | 'api' | 'fallback'
   const [catalogError, setCatalogError] = useState(null);
 
   const [orders, setOrders] = useState(initialOrders);
-  const [ordersSource, setOrdersSource] = useState('fallback'); // 'api' | 'fallback'
+  const [ordersSource, setOrdersSource] = useState('api'); // 'api' | 'fallback'
   const [customerOrderIds, setCustomerOrderIds] = useState(() => getSavedCustomerOrderIds());
   const [printerHardware, setPrinterHardware] = useState('NORMAL');
-  const [latestOrderId, setLatestOrderId] = useState(initialOrders[0]?.id || 'A004');
-  const [selectedReceiptId, setSelectedReceiptId] = useState(initialOrders[0]?.id || 'A004');
+  const [latestOrderId, setLatestOrderId] = useState(null);
+  const [selectedReceiptId, setSelectedReceiptId] = useState(null);
   const [printAnimationTick, setPrintAnimationTick] = useState(0);
   const [toasts, setToasts] = useState([]);
 
-  const nextQueueNumRef = useRef(5);
+  const nextQueueNumRef = useRef(1);
   const printerHardwareRef = useRef('NORMAL');
   const ordersRef = useRef(orders);
   const catalogMenusRef = useRef(catalogMenus);
@@ -68,9 +90,66 @@ export function OrderProvider({ children }) {
     return result;
   }, []);
 
+  const refreshStoreStatus = useCallback(async () => {
+    try {
+      const response = await fetchStoreStatus();
+      const data = response?.data ?? response;
+      if (typeof data?.isOpen === 'boolean') {
+        setIsStoreOpen(data.isOpen);
+        saveLocalStoreOpen(data.isOpen);
+        return data.isOpen;
+      }
+    } catch {
+      // Gunakan state lokal jika backend belum menyediakan /store/status
+    }
+    return readLocalStoreOpen();
+  }, []);
+
+  const toggleStoreOpen = useCallback(async () => {
+    const nextIsOpen = !isStoreOpen;
+    setIsUpdatingStoreStatus(true);
+    try {
+      const response = await updateStoreStatusApi(nextIsOpen);
+      const data = response?.data ?? response;
+      const confirmedOpen = typeof data?.isOpen === 'boolean' ? data.isOpen : nextIsOpen;
+      setIsStoreOpen(confirmedOpen);
+      saveLocalStoreOpen(confirmedOpen);
+      showToast(
+        confirmedOpen
+          ? '🟢 Warung dibuka kembali — pelanggan sudah bisa memesan.'
+          : '🔴 Warung ditutup — tombol pesan pada halaman pelanggan dinonaktifkan.',
+        confirmedOpen ? 'success' : 'warning'
+      );
+      return confirmedOpen;
+    } catch (error) {
+      const status = error?.response?.status;
+      if (status === 401 || status === 403) {
+        showToast('Sesi admin habis, silakan login ulang.', 'error');
+        return isStoreOpen;
+      }
+      // Fallback lokal jika endpoint /admin/store/status belum dideploy di server backend
+      setIsStoreOpen(nextIsOpen);
+      saveLocalStoreOpen(nextIsOpen);
+      showToast(
+        nextIsOpen
+          ? '🟢 Warung dibuka (mode lokal — pastikan backend sudah diperbarui).'
+          : '🔴 Warung ditutup (mode lokal — pastikan backend sudah diperbarui).',
+        'warning'
+      );
+      return nextIsOpen;
+    } finally {
+      setIsUpdatingStoreStatus(false);
+    }
+  }, [isStoreOpen, showToast]);
+
   useEffect(() => {
     refreshCatalogMenus();
-  }, [refreshCatalogMenus]);
+    refreshStoreStatus();
+    const statusInterval = window.setInterval(() => {
+      refreshStoreStatus();
+    }, 15000);
+    return () => window.clearInterval(statusInterval);
+  }, [refreshCatalogMenus, refreshStoreStatus]);
 
   const refreshAdminOrders = useCallback(async () => {
     const result = await fetchAdminOrdersWithAdapter();
@@ -257,12 +336,18 @@ export function OrderProvider({ children }) {
   );
 
   const addCartItem = useCallback(
-    (menuItem, { sauce = null, addRice = false, qty = 1 }) => {
+    (menuItem, { sauce = null, addRice = false, riceType = null, qty = 1 }) => {
+      if (!isStoreOpen) {
+        showToast('Maaf, warung sedang tutup. Pemesanan sementara dinonaktifkan.', 'warning');
+        return;
+      }
       if (menuItem.isAvailable === false) {
         showToast(`${menuItem.name} sedang habis, silakan pilih menu lain.`, 'warning');
         return;
       }
-      const uid = `${menuItem.id}|${sauce || ''}|${addRice ? 'rice' : 'norice'}`;
+      const resolvedRiceType =
+        addRice || menuItem.hasRiceVariant ? riceType || 'Nasi Putih' : null;
+      const uid = `${menuItem.id}|${sauce || ''}|${addRice ? 'rice' : 'norice'}|${resolvedRiceType || ''}`;
       setCart((prev) => {
         const existingIndex = prev.findIndex((item) => item.uid === uid);
         if (existingIndex !== -1) {
@@ -280,20 +365,26 @@ export function OrderProvider({ children }) {
             basePrice: menuItem.price,
             sauce,
             addRice,
+            riceType: resolvedRiceType,
             qty
           }
         ];
       });
       showToast(`${menuItem.name} ditambahkan ke keranjang!`, 'success');
     },
-    [showToast]
+    [isStoreOpen, showToast]
   );
 
   const quickAddRecommendation = useCallback(
     (menuId) => {
+      if (!isStoreOpen) {
+        showToast('Maaf, warung sedang tutup. Pemesanan sementara dinonaktifkan.', 'warning');
+        return;
+      }
       const drink = catalogMenusRef.current.find((item) => item.id === menuId);
       if (!drink || drink.isAvailable === false) return;
-      const uid = `${drink.id}||norice`;
+      const resolvedRiceType = drink.hasRiceVariant ? 'Nasi Putih' : null;
+      const uid = `${drink.id}||norice|${resolvedRiceType || ''}`;
       setCart((prev) => {
         const existingIndex = prev.findIndex((item) => item.uid === uid);
         if (existingIndex !== -1) {
@@ -311,13 +402,14 @@ export function OrderProvider({ children }) {
             basePrice: drink.price,
             sauce: null,
             addRice: false,
+            riceType: resolvedRiceType,
             qty: 1
           }
         ];
       });
-      showToast(`✨ ${drink.name} ditambahkan dari Rekomendasi AI!`, 'success');
+      showToast(`${drink.name} ditambahkan ke keranjang!`, 'success');
     },
-    [showToast]
+    [isStoreOpen, showToast]
   );
 
   const updateCartQty = useCallback((uid, delta) => {
@@ -328,15 +420,22 @@ export function OrderProvider({ children }) {
     );
   }, []);
 
-  const updateCartItemOptions = useCallback((uid, { sauce, addRice }) => {
+  const updateCartItemOptions = useCallback((uid, { sauce, addRice, riceType }) => {
     setCart((prev) => {
       const targetIndex = prev.findIndex((item) => item.uid === uid);
       if (targetIndex === -1) return prev;
 
       const targetItem = prev[targetIndex];
+      const menuDef = catalogMenusRef.current.find((menu) => menu.id === targetItem.menuId);
       const nextSauce = sauce !== undefined ? sauce : targetItem.sauce;
       const nextAddRice = addRice !== undefined ? Boolean(addRice) : targetItem.addRice;
-      const nextUid = `${targetItem.menuId}|${nextSauce || ''}|${nextAddRice ? 'rice' : 'norice'}`;
+      const needsRiceType = nextAddRice || Boolean(menuDef?.hasRiceVariant);
+      const nextRiceType = needsRiceType
+        ? riceType !== undefined
+          ? riceType || 'Nasi Putih'
+          : targetItem.riceType || 'Nasi Putih'
+        : null;
+      const nextUid = `${targetItem.menuId}|${nextSauce || ''}|${nextAddRice ? 'rice' : 'norice'}|${nextRiceType || ''}`;
 
       if (nextUid === uid) return prev;
 
@@ -354,7 +453,13 @@ export function OrderProvider({ children }) {
 
       return prev.map((item, idx) =>
         idx === targetIndex
-          ? { ...item, uid: nextUid, sauce: nextSauce, addRice: nextAddRice }
+          ? {
+              ...item,
+              uid: nextUid,
+              sauce: nextSauce,
+              addRice: nextAddRice,
+              riceType: nextRiceType
+            }
           : item
       );
     });
@@ -402,6 +507,7 @@ export function OrderProvider({ children }) {
         qty: item.qty,
         sauce: item.sauce,
         addRice: item.addRice,
+        riceType: item.riceType || null,
         subtotal: (item.basePrice + (item.addRice ? riceAddonPrice : 0)) * item.qty
       }));
 
@@ -654,6 +760,8 @@ export function OrderProvider({ children }) {
       cart,
       cartStats,
       catalogMenus,
+      isStoreOpen,
+      isUpdatingStoreStatus,
       isCatalogLoading,
       catalogSource,
       catalogError,
@@ -668,6 +776,8 @@ export function OrderProvider({ children }) {
       toasts,
       setSelectedReceiptId,
       refreshCatalogMenus,
+      refreshStoreStatus,
+      toggleStoreOpen,
       refreshAdminOrders,
       refreshCustomerOrders,
       addCartItem,
@@ -695,6 +805,8 @@ export function OrderProvider({ children }) {
       cart,
       cartStats,
       catalogMenus,
+      isStoreOpen,
+      isUpdatingStoreStatus,
       isCatalogLoading,
       catalogSource,
       catalogError,
@@ -708,6 +820,8 @@ export function OrderProvider({ children }) {
       printAnimationTick,
       toasts,
       refreshCatalogMenus,
+      refreshStoreStatus,
+      toggleStoreOpen,
       refreshAdminOrders,
       refreshCustomerOrders,
       addCartItem,

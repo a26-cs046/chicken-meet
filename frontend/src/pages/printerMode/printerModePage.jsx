@@ -620,7 +620,13 @@ export default function PrinterModePage() {
               </div>
 
               <div className="w-full max-w-[310px] pt-2 pb-5 px-1 overflow-hidden">
-                <ThermalReceipt order={selectedOrder} animateKey={printAnimationTick} />
+                {selectedOrder ? (
+                  <ThermalReceipt order={selectedOrder} animateKey={printAnimationTick} />
+                ) : (
+                  <div className="bg-white rounded-b-xl border border-stone-200 px-5 py-10 text-center text-xs font-semibold text-stone-400">
+                    Belum ada struk pesanan untuk ditampilkan.
+                  </div>
+                )}
               </div>
 
               <div className="w-full max-w-[310px] mt-1 flex flex-col items-center gap-2">
@@ -635,7 +641,8 @@ export default function PrinterModePage() {
                 <button
                   type="button"
                   onClick={handleSaveReceiptImage}
-                  className="w-full py-2.5 px-4 rounded-xl bg-white border border-stone-300 text-charcoal text-xs font-extrabold hover:border-mercon hover:text-mercon transition flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+                  disabled={!selectedOrder}
+                  className="w-full py-2.5 px-4 rounded-xl bg-white border border-stone-300 text-charcoal text-xs font-extrabold hover:border-mercon hover:text-mercon transition flex items-center justify-center gap-2 shadow-sm cursor-pointer disabled:opacity-50"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Simpan Gambar (PNG)</span>

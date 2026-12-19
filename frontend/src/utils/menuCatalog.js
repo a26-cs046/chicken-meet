@@ -2,6 +2,10 @@ export const riceAddonPrice = 5000;
 
 export const sauceOptions = ['Saus', 'Sambal Mercon', 'Sambal Matah', 'Bumbu Woku'];
 
+export const merconSauceOptions = ['Sambal Mercon', 'Sambal Woku'];
+
+export const riceOptions = ['Nasi Putih', 'Nasi Daun Jeruk'];
+
 export const categoryOptions = [
   'Semua',
   'Ceker',
@@ -50,7 +54,7 @@ export const menuImageById = {
   M32: '/images/menus/goodDay.webp',
   M33: '/images/menus/chocolatos.jpg',
   M34: '/images/menus/tehPucuk.webp',
-  M35: '/images/menus/floridina.webp',
+  M35: '/images/menus/drinkBengBeng.jpg',
   M36: '/images/menus/sanqua.webp',
   M37: '/images/menus/cekerMixBaksoMercon.jpg',
   M38: '/images/menus/indomieGoreng.jpg',
@@ -58,11 +62,21 @@ export const menuImageById = {
 };
 
 export const variantImagesById = {
+  M05: { 'Sambal Woku': '/images/menus/sayapWoku.jpg' },
+  M06: { 'Sambal Woku': '/images/menus/sayapWoku.jpg' },
+  M07: { 'Sambal Woku': '/images/menus/sayapWoku.jpg' },
+  M08: { 'Sambal Woku': '/images/menus/sayapWoku.jpg' },
+  M09: { 'Sambal Woku': '/images/menus/sayapWoku.jpg' },
+  M10: { 'Sambal Woku': '/images/menus/sayapWoku.jpg' },
+  M11: { 'Sambal Woku': '/images/menus/sayapWoku.jpg' },
   M12: { 'Bumbu Woku': '/images/menus/sayapWoku.jpg' },
   M13: { 'Bumbu Woku': '/images/menus/sayapWoku.jpg' },
   M14: { 'Bumbu Woku': '/images/menus/sayapWoku.jpg' },
   M15: { 'Bumbu Woku': '/images/menus/sayapWoku.jpg' },
   M16: { 'Bumbu Woku': '/images/menus/sayapWoku.jpg' },
+  M21: { 'Sambal Woku': '/images/menus/sayapWoku.jpg' },
+  M22: { 'Sambal Woku': '/images/menus/sayapWoku.jpg' },
+  M23: { 'Sambal Woku': '/images/menus/sayapWoku.jpg' },
   M24: { 'Bumbu Woku': '/images/menus/sayapWoku.jpg' },
   M25: { 'Bumbu Woku': '/images/menus/sayapWoku.jpg' },
   M26: { 'Bumbu Woku': '/images/menus/sayapWoku.jpg' }
@@ -74,14 +88,14 @@ const rawMenuItems = [
     name: 'Ceker Mercon',
     category: 'Ceker',
     price: 17000,
-    desc: 'Ceker empuk dimasak bumbu sambal mercon pedas gurih yang meresap.',
+    desc: 'Ceker empuk dengan pilihan bumbu sambal mercon pedas gurih atau sambal woku harum.',
     badges: ['Best Seller', 'Pedas'],
-    variants: [],
-    hasSauce: false,
+    variants: [...merconSauceOptions],
+    hasSauce: true,
     canAddRice: true,
     emoji: '🔥',
     gradient: 'from-red-700 to-red-500',
-    keywords: ['ceker', 'mercon', 'pedas', 'kaki', 'm01']
+    keywords: ['ceker', 'mercon', 'woku', 'pedas', 'kaki', 'm01']
   },
   {
     id: 'M02',
@@ -102,28 +116,28 @@ const rawMenuItems = [
     name: 'Ceker Mix Sayap',
     category: 'Ceker',
     price: 30000,
-    desc: 'Kombinasi ceker empuk dan sayap ayam bumbu mercon dalam satu porsi puas.',
+    desc: 'Kombinasi ceker empuk dan sayap ayam dengan pilihan Sambal Mercon atau Sambal Woku.',
     badges: ['Pedas'],
-    variants: [],
-    hasSauce: false,
+    variants: [...merconSauceOptions],
+    hasSauce: true,
     canAddRice: true,
     emoji: '🍗',
     gradient: 'from-red-600 to-orange-600',
-    keywords: ['ceker', 'mix', 'sayap', 'mercon', 'kombo', 'pedas', 'm03']
+    keywords: ['ceker', 'mix', 'sayap', 'mercon', 'woku', 'kombo', 'pedas', 'm03']
   },
   {
     id: 'M37',
     name: 'Ceker Mix Bakso Mercon',
     category: 'Ceker',
     price: 20000,
-    desc: 'Perpaduan ceker lembut dan bakso sapi kenyal dalam bumbu sambal mercon.',
+    desc: 'Perpaduan ceker lembut dan bakso sapi kenyal dengan pilihan Sambal Mercon atau Sambal Woku.',
     badges: ['Pedas'],
-    variants: [],
-    hasSauce: false,
+    variants: [...merconSauceOptions],
+    hasSauce: true,
     canAddRice: true,
     emoji: '🥘',
     gradient: 'from-red-600 to-rose-500',
-    keywords: ['ceker', 'mix', 'bakso', 'baso', 'mercon', 'pedas', 'm37']
+    keywords: ['ceker', 'mix', 'bakso', 'baso', 'mercon', 'woku', 'pedas', 'm37']
   },
   {
     id: 'M04',
@@ -144,98 +158,98 @@ const rawMenuItems = [
     name: 'Sayap Mercon (2 Sayap)',
     category: 'Sayap Mercon',
     price: 17000,
-    desc: '2 potong sayap ayam bumbu mercon pedas nampol meresap sampai ke tulang.',
+    desc: '2 potong sayap ayam pedas nampol dengan pilihan Sambal Mercon atau Sambal Woku.',
     badges: ['Pedas'],
-    variants: [],
-    hasSauce: false,
+    variants: [...merconSauceOptions],
+    hasSauce: true,
     canAddRice: true,
     emoji: '🍗',
     gradient: 'from-red-600 to-orange-500',
-    keywords: ['sayap', 'mercon', '2 sayap', 'ayam', 'pedas', 'wings', 'm05']
+    keywords: ['sayap', 'mercon', 'woku', '2 sayap', 'ayam', 'pedas', 'wings', 'm05']
   },
   {
     id: 'M06',
     name: 'Sayap Mercon (3 Sayap)',
     category: 'Sayap Mercon',
     price: 24000,
-    desc: '3 potong sayap ayam bumbu mercon pedas gurih, porsi favorit pelanggan.',
+    desc: '3 potong sayap ayam porsi favorit dengan pilihan Sambal Mercon atau Sambal Woku.',
     badges: ['Best Seller', 'Pedas'],
-    variants: [],
-    hasSauce: false,
+    variants: [...merconSauceOptions],
+    hasSauce: true,
     canAddRice: true,
     emoji: '🍗',
     gradient: 'from-red-600 to-orange-500',
-    keywords: ['sayap', 'mercon', '3 sayap', 'ayam', 'pedas', 'wings', 'm06']
+    keywords: ['sayap', 'mercon', 'woku', '3 sayap', 'ayam', 'pedas', 'wings', 'm06']
   },
   {
     id: 'M07',
     name: 'Sayap Mercon (4 Sayap)',
     category: 'Sayap Mercon',
     price: 30000,
-    desc: '4 potong sayap ayam bumbu mercon pedas mantap untuk porsi lebih puas.',
+    desc: '4 potong sayap ayam porsi puas dengan pilihan Sambal Mercon atau Sambal Woku.',
     badges: ['Pedas'],
-    variants: [],
-    hasSauce: false,
+    variants: [...merconSauceOptions],
+    hasSauce: true,
     canAddRice: true,
     emoji: '🍗',
     gradient: 'from-red-600 to-orange-500',
-    keywords: ['sayap', 'mercon', '4 sayap', 'ayam', 'pedas', 'wings', 'm07']
+    keywords: ['sayap', 'mercon', 'woku', '4 sayap', 'ayam', 'pedas', 'wings', 'm07']
   },
   {
     id: 'M08',
     name: 'Sayap Mercon (5 Sayap)',
     category: 'Sayap Mercon',
     price: 36000,
-    desc: '5 potong sayap ayam bumbu mercon pedas nampol, cocok buat makan bareng.',
+    desc: '5 potong sayap ayam untuk makan bareng dengan pilihan Sambal Mercon atau Sambal Woku.',
     badges: ['Pedas'],
-    variants: [],
-    hasSauce: false,
+    variants: [...merconSauceOptions],
+    hasSauce: true,
     canAddRice: true,
     emoji: '🍗',
     gradient: 'from-red-600 to-orange-500',
-    keywords: ['sayap', 'mercon', '5 sayap', 'ayam', 'pedas', 'wings', 'm08']
+    keywords: ['sayap', 'mercon', 'woku', '5 sayap', 'ayam', 'pedas', 'wings', 'm08']
   },
   {
     id: 'M09',
     name: 'Sayap Mercon (6 Sayap)',
     category: 'Sayap Mercon',
     price: 42000,
-    desc: '6 potong sayap ayam bumbu mercon pedas spesial porsi besar.',
+    desc: '6 potong sayap ayam porsi besar dengan pilihan Sambal Mercon atau Sambal Woku.',
     badges: ['Pedas'],
-    variants: [],
-    hasSauce: false,
+    variants: [...merconSauceOptions],
+    hasSauce: true,
     canAddRice: true,
     emoji: '🍗',
     gradient: 'from-red-700 to-orange-500',
-    keywords: ['sayap', 'mercon', '6 sayap', 'ayam', 'pedas', 'wings', 'm09']
+    keywords: ['sayap', 'mercon', 'woku', '6 sayap', 'ayam', 'pedas', 'wings', 'm09']
   },
   {
     id: 'M10',
     name: 'Sayap Mercon (7 Sayap)',
     category: 'Sayap Mercon',
     price: 48000,
-    desc: '7 potong sayap ayam bumbu mercon pedas melimpah untuk rame-rame.',
+    desc: '7 potong sayap ayam pedas melimpah dengan pilihan Sambal Mercon atau Sambal Woku.',
     badges: ['Pedas'],
-    variants: [],
-    hasSauce: false,
+    variants: [...merconSauceOptions],
+    hasSauce: true,
     canAddRice: true,
     emoji: '🍗',
     gradient: 'from-red-700 to-orange-500',
-    keywords: ['sayap', 'mercon', '7 sayap', 'ayam', 'pedas', 'wings', 'm10']
+    keywords: ['sayap', 'mercon', 'woku', '7 sayap', 'ayam', 'pedas', 'wings', 'm10']
   },
   {
     id: 'M11',
     name: 'Sayap Mercon (8 Sayap)',
     category: 'Sayap Mercon',
     price: 54000,
-    desc: '8 potong sayap ayam bumbu mercon jumbo, pas buat sharing keluarga/teman.',
+    desc: '8 potong sayap ayam jumbo sharing dengan pilihan Sambal Mercon atau Sambal Woku.',
     badges: ['Pedas'],
-    variants: [],
-    hasSauce: false,
+    variants: [...merconSauceOptions],
+    hasSauce: true,
     canAddRice: true,
     emoji: '🍗',
     gradient: 'from-red-700 to-orange-600',
-    keywords: ['sayap', 'mercon', '8 sayap', 'ayam', 'pedas', 'wings', 'm11']
+    keywords: ['sayap', 'mercon', 'woku', '8 sayap', 'ayam', 'pedas', 'wings', 'm11']
   },
   {
     id: 'M12',
@@ -368,126 +382,135 @@ const rawMenuItems = [
     name: 'Sayap Mercon 1 + Nasi',
     category: 'Paket Nasi',
     price: 13000,
-    desc: 'Paket hemat 1 sayap mercon pedas gurih lengkap dengan nasi putih hangat.',
+    desc: 'Paket hemat 1 sayap mercon (Sambal Mercon / Woku) lengkap dengan pilihan Nasi Putih atau Nasi Daun Jeruk.',
     badges: ['Pedas'],
-    variants: [],
-    hasSauce: false,
+    variants: [...merconSauceOptions],
+    hasSauce: true,
     canAddRice: false,
+    hasRiceVariant: true,
     emoji: '🍱',
     gradient: 'from-red-600 to-amber-500',
-    keywords: ['paket', 'nasi', 'sayap', 'mercon', '1', 'hemat', 'm21']
+    keywords: ['paket', 'nasi', 'daun jeruk', 'sayap', 'mercon', 'woku', '1', 'hemat', 'm21']
   },
   {
     id: 'M22',
     name: 'Sayap Mercon 2 + Nasi',
     category: 'Paket Nasi',
     price: 20000,
-    desc: 'Paket kenyang 2 sayap mercon pedas nampol lengkap dengan nasi putih hangat.',
+    desc: 'Paket kenyang 2 sayap mercon (Sambal Mercon / Woku) dengan pilihan Nasi Putih atau Nasi Daun Jeruk.',
     badges: ['Pedas'],
-    variants: [],
-    hasSauce: false,
+    variants: [...merconSauceOptions],
+    hasSauce: true,
     canAddRice: false,
+    hasRiceVariant: true,
     emoji: '🍱',
     gradient: 'from-red-600 to-amber-500',
-    keywords: ['paket', 'nasi', 'sayap', 'mercon', '2', 'm22']
+    keywords: ['paket', 'nasi', 'daun jeruk', 'sayap', 'mercon', 'woku', '2', 'm22']
   },
   {
     id: 'M23',
     name: 'Sayap Mercon 3 + Nasi',
     category: 'Paket Nasi',
     price: 26000,
-    desc: 'Paket puas 3 sayap mercon pedas spesial lengkap dengan nasi putih hangat.',
+    desc: 'Paket puas 3 sayap mercon (Sambal Mercon / Woku) dengan pilihan Nasi Putih atau Nasi Daun Jeruk.',
     badges: ['Best Seller', 'Pedas'],
-    variants: [],
-    hasSauce: false,
+    variants: [...merconSauceOptions],
+    hasSauce: true,
     canAddRice: false,
+    hasRiceVariant: true,
     emoji: '🍱',
     gradient: 'from-red-700 to-orange-500',
-    keywords: ['paket', 'nasi', 'sayap', 'mercon', '3', 'm23']
+    keywords: ['paket', 'nasi', 'daun jeruk', 'sayap', 'mercon', 'woku', '3', 'm23']
   },
   {
     id: 'M24',
     name: '2pcs Chicken Wings + Nasi',
     category: 'Paket Nasi',
     price: 11000,
-    desc: 'Paket hemat 2 pcs chicken wings crispy + nasi hangat dengan pilihan saus.',
+    desc: 'Paket hemat 2 pcs chicken wings crispy + pilihan Nasi Putih / Nasi Daun Jeruk dan saus.',
     badges: [],
     variants: [...sauceOptions],
     hasSauce: true,
     canAddRice: false,
+    hasRiceVariant: true,
     emoji: '🍱',
     gradient: 'from-orange-500 to-amber-500',
-    keywords: ['paket', 'nasi', '2pcs', 'chicken', 'wings', 'hemat', 'm24']
+    keywords: ['paket', 'nasi', 'daun jeruk', '2pcs', 'chicken', 'wings', 'hemat', 'm24']
   },
   {
     id: 'M25',
     name: '4pcs Chicken Wings + Nasi',
     category: 'Paket Nasi',
     price: 18000,
-    desc: 'Paket kenyang 4 pcs chicken wings crispy + nasi hangat dengan pilihan saus.',
+    desc: 'Paket kenyang 4 pcs chicken wings crispy + pilihan Nasi Putih / Nasi Daun Jeruk dan saus.',
     badges: ['Favorit'],
     variants: [...sauceOptions],
     hasSauce: true,
     canAddRice: false,
+    hasRiceVariant: true,
     emoji: '🍱',
     gradient: 'from-orange-500 to-amber-500',
-    keywords: ['paket', 'nasi', '4pcs', 'chicken', 'wings', 'm25']
+    keywords: ['paket', 'nasi', 'daun jeruk', '4pcs', 'chicken', 'wings', 'm25']
   },
   {
     id: 'M26',
     name: '6pcs Chicken Wings + Nasi',
     category: 'Paket Nasi',
     price: 24000,
-    desc: 'Paket puas 6 pcs chicken wings crispy + nasi hangat dengan pilihan saus.',
+    desc: 'Paket puas 6 pcs chicken wings crispy + pilihan Nasi Putih / Nasi Daun Jeruk dan saus.',
     badges: [],
     variants: [...sauceOptions],
     hasSauce: true,
     canAddRice: false,
+    hasRiceVariant: true,
     emoji: '🍱',
     gradient: 'from-orange-600 to-amber-500',
-    keywords: ['paket', 'nasi', '6pcs', 'chicken', 'wings', 'm26']
+    keywords: ['paket', 'nasi', 'daun jeruk', '6pcs', 'chicken', 'wings', 'm26']
   },
   {
     id: 'M27',
     name: 'Chicken Pop + Nasi',
     category: 'Paket Nasi',
     price: 18000,
-    desc: 'Chicken pop fillet crispy lengkap dengan nasi putih hangat dan pilihan saus.',
+    desc: 'Chicken pop fillet crispy lengkap dengan pilihan Nasi Putih / Nasi Daun Jeruk dan saus.',
     badges: [],
     variants: [...sauceOptions],
     hasSauce: true,
     canAddRice: false,
+    hasRiceVariant: true,
     emoji: '🍱',
     gradient: 'from-amber-500 to-yellow-600',
-    keywords: ['paket', 'nasi', 'chicken', 'pop', 'crispy', 'm27']
+    keywords: ['paket', 'nasi', 'daun jeruk', 'chicken', 'pop', 'crispy', 'm27']
   },
   {
     id: 'M28',
     name: 'Kulit Crispy + Nasi',
     category: 'Paket Nasi',
     price: 18000,
-    desc: 'Kulit ayam crispy super garing lengkap dengan nasi putih hangat dan pilihan saus.',
+    desc: 'Kulit ayam crispy super garing dengan pilihan Nasi Putih / Nasi Daun Jeruk dan saus.',
     badges: [],
     variants: [...sauceOptions],
     hasSauce: true,
     canAddRice: false,
+    hasRiceVariant: true,
     emoji: '🍱',
     gradient: 'from-amber-600 to-orange-500',
-    keywords: ['paket', 'nasi', 'kulit', 'crispy', 'krispi', 'm28']
+    keywords: ['paket', 'nasi', 'daun jeruk', 'kulit', 'crispy', 'krispi', 'm28']
   },
   {
     id: 'M29',
     name: 'Nasi',
     category: 'Paket Nasi',
     price: 5000,
-    desc: 'Nasi putih hangat pulen tambahan untuk teman lauk mercon atau crispy.',
+    desc: 'Nasi hangat pulen dengan pilihan Nasi Putih atau Nasi Daun Jeruk harum.',
     badges: [],
     variants: [],
     hasSauce: false,
     canAddRice: false,
+    hasRiceVariant: true,
     emoji: '🍚',
     gradient: 'from-emerald-500 to-teal-600',
-    keywords: ['nasi', 'putih', 'rice', 'tambahan', 'm29']
+    keywords: ['nasi', 'putih', 'daun jeruk', 'rice', 'tambahan', 'm29']
   },
   {
     id: 'M38',
@@ -589,17 +612,17 @@ const rawMenuItems = [
   },
   {
     id: 'M35',
-    name: 'Floridina',
+    name: 'Drink Beng Beng',
     category: 'Minuman',
-    price: 5000,
-    desc: 'Minuman jeruk dingin dengan bulir jeruk asli yang segar.',
+    price: 7000,
+    desc: 'Minuman cokelat malt dingin Drink Beng-Beng yang manis dan menyegarkan.',
     badges: [],
     variants: [],
     hasSauce: false,
     canAddRice: false,
-    emoji: '🍹',
-    gradient: 'from-orange-500 to-yellow-500',
-    keywords: ['floridina', 'jeruk', 'bulir', 'minuman', 'es', 'm35']
+    emoji: '🍫',
+    gradient: 'from-amber-800 to-stone-700',
+    keywords: ['drink', 'beng', 'beng beng', 'beng-beng', 'coklat', 'cokelat', 'minuman', 'es', 'm35']
   },
   {
     id: 'M36',
@@ -619,172 +642,10 @@ const rawMenuItems = [
 
 export const menuItems = rawMenuItems.map((item) => ({
   ...item,
+  hasRiceVariant: Boolean(item.hasRiceVariant),
+  riceOptions: item.hasRiceVariant || item.canAddRice ? [...riceOptions] : [],
   imageUrl: menuImageById[item.id] || null,
   variantImages: variantImagesById[item.id] || null
 }));
 
-export const initialOrders = [
-  {
-    id: 'A004',
-    queueNumber: '#A004',
-    customerName: 'Dewi',
-    whatsapp: '081299884411',
-    orderType: 'TAKE_AWAY',
-    tableNumber: null,
-    paymentMethod: 'QRIS',
-    items: [
-      {
-        name: 'Kulit Crispy + Nasi',
-        qty: 1,
-        sauce: 'Sambal Mercon',
-        addRice: false,
-        subtotal: 18000
-      },
-      {
-        name: 'Spicy Chicken Wings (5 pcs)',
-        qty: 1,
-        sauce: 'Sambal Mercon',
-        addRice: false,
-        subtotal: 17000
-      }
-    ],
-    totalPrice: 35000,
-    rawNote: 'saus dipisah ya, kulitnya yang garing',
-    nlpTags: [
-      { label: 'Saus', value: 'Dipisah' },
-      { label: 'Request', value: 'Kulit Garing' }
-    ],
-    printStatus: 'PRINTED',
-    orderStatus: 'PREPARING',
-    printDuration: 2.4,
-    createdAt: '19:52:10',
-    printedAt: '19:52:12',
-    errorMessage: null,
-    retryCount: 0,
-    isNew: false
-  },
-  {
-    id: 'A003',
-    queueNumber: '#A003',
-    customerName: 'Andi',
-    whatsapp: '085711223344',
-    orderType: 'TAKE_AWAY',
-    tableNumber: null,
-    paymentMethod: 'QRIS',
-    items: [
-      {
-        name: 'Ceker Mercon',
-        qty: 1,
-        sauce: null,
-        addRice: true,
-        subtotal: 22000
-      },
-      {
-        name: 'Nutrisari',
-        qty: 1,
-        sauce: null,
-        addRice: false,
-        subtotal: 5000
-      }
-    ],
-    totalPrice: 27000,
-    rawNote: 'tanpa daun jeruk, es nutrisari sedikit',
-    nlpTags: [
-      { label: 'Tanpa', value: 'Daun Jeruk' },
-      { label: 'Es', value: 'Sedikit' }
-    ],
-    printStatus: 'PRINTED',
-    orderStatus: 'PREPARING',
-    printDuration: 2.6,
-    createdAt: '19:44:05',
-    printedAt: '19:44:08',
-    errorMessage: null,
-    retryCount: 0,
-    isNew: false
-  },
-  {
-    id: 'A002',
-    queueNumber: '#A002',
-    customerName: 'Sari',
-    whatsapp: '',
-    orderType: 'DINE_IN',
-    tableNumber: '3',
-    paymentMethod: 'CASH',
-    items: [
-      {
-        name: '2pcs Chicken Wings + Nasi',
-        qty: 1,
-        sauce: 'Bumbu Woku',
-        addRice: false,
-        subtotal: 11000
-      },
-      {
-        name: 'Chicken Pop (Size M)',
-        qty: 1,
-        sauce: 'Saus',
-        addRice: false,
-        subtotal: 17000
-      },
-      {
-        name: 'Good Day',
-        qty: 1,
-        sauce: null,
-        addRice: false,
-        subtotal: 7000
-      }
-    ],
-    totalPrice: 35000,
-    rawNote: 'ayamnya dipisah, jangan terlalu pedas',
-    nlpTags: [
-      { label: 'Ayam', value: 'Dipisah' },
-      { label: 'Level', value: 'Tidak Terlalu Pedas' }
-    ],
-    printStatus: 'PRINTED',
-    orderStatus: 'COMPLETED',
-    printDuration: 2.5,
-    createdAt: '19:31:20',
-    printedAt: '19:31:22',
-    errorMessage: null,
-    retryCount: 0,
-    isNew: false
-  },
-  {
-    id: 'A001',
-    queueNumber: '#A001',
-    customerName: 'Budi',
-    whatsapp: '081344556677',
-    orderType: 'TAKE_AWAY',
-    tableNumber: null,
-    paymentMethod: 'QRIS',
-    items: [
-      {
-        name: 'Sayap Mercon 3 + Nasi',
-        qty: 1,
-        sauce: null,
-        addRice: false,
-        subtotal: 26000
-      },
-      {
-        name: 'Teh Pucuk',
-        qty: 1,
-        sauce: null,
-        addRice: false,
-        subtotal: 5000
-      }
-    ],
-    totalPrice: 31000,
-    rawNote: 'nasi dipisah, sambal mercon ekstra',
-    nlpTags: [
-      { label: 'Nasi', value: 'Dipisah' },
-      { label: 'Level', value: 'Ekstra Sambal' }
-    ],
-    printStatus: 'PRINTED',
-    orderStatus: 'COMPLETED',
-    printDuration: 2.1,
-    createdAt: '19:15:40',
-    printedAt: '19:15:42',
-    errorMessage: null,
-    retryCount: 0,
-    isNew: false
-  }
-];
+export const initialOrders = [];
