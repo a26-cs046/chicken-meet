@@ -1,22 +1,30 @@
 # Dependencies
 node_modules/
 __pycache__/
-*.pyc
+*.py[cod]
 .venv/
 venv/
 
-# Environment variables (jangan pernah commit API key / kredensial DB)
+# Environment variables & API keys (jangan pernah commit kredensial)
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
+*.key
 
-# Build & cache
+# Build, cache & test outputs
 dist/
 build/
 .vite/
+.vitest/
+.pytest_cache/
 .ipynb_checkpoints/
 
-# Logs & OS
+# Logs, OS & IDE
 *.log
 .DS_Store
 Thumbs.db
+.vscode/
+.idea/
+
+# Output benchmark lokal sementara
+Hasil_Benchmark_NLP_ChickenMeet.csv

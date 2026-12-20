@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cara sambung printer struk</title>
+<meta name="claude:search" content="Lembar panduan satu halaman untuk pemilik dan karyawan warung: cara menyambungkan printer struk Bluetooth ke halaman Mode Printer di HP Android setiap pagi. Berisi 5 langkah bergambar dengan tombol berwarna seperti di aplikasi, larangan, dan cara mengatasi struk yang tidak keluar. Bisa dicetak dan ditempel di dekat printer, seperti kartu petunjuk atau SOP singkat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#141416);--ink:light-dark(#18181b,#f4f4f5);--soft:light-dark(#52525b,#a1a1aa);
+  --panel:light-dark(#f4f4f5,#202024);--line:light-dark(#e4e4e7,#2e2e33);
+  --red:#dc2626;--amber:#f59e0b;--green:#059669;--blue:#2563eb}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1000px;margin:0 auto}
+h1,h2{font-weight:800;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,6vw,50px)}
+h2{font-size:clamp(24px,3.6vw,32px);margin-bottom:18px}
+p{margin:0}
+b{font-weight:800}
+
+/* Kepala: bidang merah */
+.top{background:var(--red);color:#fff}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
+.top p{font-size:19px;margin-top:14px;max-width:30ch;opacity:.95}
+.top .when{display:inline-block;margin-top:18px;background:#fff;color:var(--red);font-weight:800;padding:8px 14px;border-radius:999px;font-size:16px}
+.hero{width:100%;height:auto;display:block}
+
+/* Langkah */
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.step{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,260px);gap:18px;align-items:center;background:var(--panel);border-radius:20px;padding:18px 20px;break-inside:avoid}
+.num{width:56px;height:56px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:28px;font-weight:800}
+.step h3{margin:0 0 4px;font-size:21px;line-height:1.25}
+.step p{color:var(--soft)}
+.show{display:flex;justify-content:center}
+
+/* Tombol tiruan, mirip di aplikasi */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:14px;font-weight:800;font-size:16px;white-space:nowrap}
+.btn svg{width:18px;height:18px;flex:none}
+.b-red{background:var(--red);color:#fff}
+.b-amber{background:var(--amber);color:#18181b}
+.b-green{background:var(--green);color:#fff}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#064e3b;color:#6ee7b7;font-weight:800;font-size:15px;border:1px solid #10b981}
+.pill i{width:10px;height:10px;border-radius:50%;background:#34d399}
+.name{font-family:ui-monospace,Consolas,monospace;font-weight:700;background:var(--bg);border:2px solid var(--line);padding:1px 6px;border-radius:6px;white-space:nowrap}
+
+/* Lampu printer */
+.led{display:inline-flex;align-items:center;gap:10px;font-weight:800}
+.dot{width:18px;height:18px;border-radius:50%;flex:none}
+.blue{background:var(--blue);box-shadow:0 0 0 5px color-mix(in srgb,var(--blue) 25%,transparent)}
+.redl{background:var(--red);box-shadow:0 0 0 5px color-mix(in srgb,var(--red) 25%,transparent)}
+.blink{animation:blink 1s steps(2,start) infinite}
+@keyframes blink{to{opacity:.15}}
+@media(prefers-reduced-motion:reduce){.blink{animation:none}}
+
+/* Pemilih perangkat Chrome (tiruan) */
+.picker{background:#fff;color:#18181b;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.18);padding:12px;width:100%;max-width:250px;font-size:14px}
+.picker .t{font-weight:800;margin-bottom:8px}
+.picker .row{border:2px solid var(--blue);border-radius:8px;padding:8px;font-family:ui-monospace,Consolas,monospace;font-weight:700;background:#eff6ff}
+.picker .act{display:flex;justify-content:flex-end;margin-top:10px}
+.picker .act span{background:var(--blue);color:#fff;font-weight:800;padding:6px 12px;border-radius:8px}
+
+/* Selesai */
+.done{margin-top:16px;background:var(--green);color:#fff;border-radius:20px;padding:20px 22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.done svg{width:44px;height:44px}
+.done h3{margin:0;font-size:22px}
+.done p{opacity:.95}
+
+/* Jangan */
+.dont{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dont div{border:3px solid var(--red);border-radius:18px;padding:16px;display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:start;break-inside:avoid}
+.dont svg{width:32px;height:32px}
+
+/* Kalau bermasalah */
+.fix{display:grid;gap:10px}
+.fix .r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:center;border-bottom:2px solid var(--line);padding-block:12px;break-inside:avoid}
+.fix .r:last-child{border-bottom:0}
+.fix .see{font-weight:800;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.note{margin-top:16px;background:var(--panel);border-radius:16px;padding:14px 18px}
+
+/* Tutup & isian */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.close ol{margin:0;padding-left:22px;display:grid;gap:8px}
+.fill{border:3px dashed var(--line);border-radius:18px;padding:18px}
+.fill div{display:flex;gap:10px;align-items:flex-end;margin-top:14px}
+.fill span{white-space:nowrap;font-weight:700}
+.fill i{flex:1;border-bottom:2px solid var(--soft);height:26px}
+.fill small{display:block;margin-top:12px;color:var(--soft);font-size:14px}
+footer{color:var(--soft);font-size:14px;text-align:center}
+
+@media(max-width:720px){
+  .top .wrap,.two,.dont{grid-template-columns:minmax(0,1fr)}
+  .step{grid-template-columns:44px minmax(0,1fr);padding:16px}
+  .num{width:44px;height:44px;font-size:22px}
+  .show{grid-column:1/-1;justify-content:flex-start}
+  .fix .r{grid-template-columns:minmax(0,1fr);gap:6px}
+}
+@media print{
+  :root{color-scheme:light}
+  body{font-size:14px}
+  .band{padding-block:16px}
+  .top,.done,.b-red,.b-amber,.b-green,.num,.pill,.blue,.redl{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .blink{animation:none}
+}
+</style>
+</head>
+<body>
+
+<header class="band top">
+  <div class="wrap">
+    <div>
+      <h1>Cara menyambungkan printer struk</h1>
+      <p>Setelah tersambung, setiap pesanan online keluar sendiri dari printer. Tidak perlu meneruskan chat WhatsApp.</p>
+      <span class="when">Tiap pagi saat buka warung · 5 langkah · ±1 menit</span>
+    </div>
+    <svg class="hero" viewBox="0 0 420 260" role="img" aria-label="HP tersambung ke printer struk lewat Bluetooth">
+      <ellipse cx="210" cy="238" rx="190" ry="14" fill="#000" opacity=".18"/>
+      <!-- HP -->
+      <rect x="40" y="30" width="120" height="206" rx="18" fill="#18181b"/>
+      <rect x="48" y="42" width="104" height="182" rx="10" fill="#27272a"/>
+      <rect x="58" y="56" width="84" height="12" rx="4" fill="#3f3f46"/>
+      <rect x="58" y="78" width="84" height="38" rx="8" fill="#064e3b"/>
+      <circle cx="70" cy="97" r="5" fill="#34d399"/>
+      <rect x="80" y="92" width="52" height="10" rx="3" fill="#6ee7b7"/>
+      <rect x="58" y="128" width="84" height="26" rx="8" fill="#dc2626"/>
+      <rect x="72" y="137" width="56" height="8" rx="3" fill="#fff"/>
+      <rect x="58" y="162" width="84" height="26" rx="8" fill="#f59e0b"/>
+      <rect x="72" y="171" width="56" height="8" rx="3" fill="#18181b"/>
+      <rect x="84" y="210" width="32" height="5" rx="2.5" fill="#52525b"/>
+      <!-- Gelombang Bluetooth -->
+      <g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".95">
+        <path d="M186 104 q12 20 0 40"/>
+        <path d="M202 92 q22 32 0 64" opacity=".7"/>
+        <path d="M218 80 q32 44 0 88" opacity=".45"/>
+      </g>
+      <!-- Printer -->
+      <rect x="250" y="34" width="70" height="96" fill="#fff"/>
+      <g fill="#d4d4d8"><rect x="260" y="48" width="50" height="6"/><rect x="260" y="62" width="38" height="6"/><rect x="260" y="76" width="50" height="6"/><rect x="260" y="90" width="30" height="6"/><rect x="260" y="104" width="50" height="6"/></g>
+      <path d="M250 34 l8 -8 l8 8 l8 -8 l8 8 l8 -8 l8 8 l8 -8 l8 8 l6 -6 v6z" fill="#fff"/>
+      <rect x="232" y="118" width="160" height="112" rx="20" fill="#27272a"/>
+      <rect x="232" y="118" width="160" height="34" rx="16" fill="#3f3f46"/>
+      <rect x="244" y="128" width="136" height="10" rx="5" fill="#18181b"/>
+      <circle cx="262" cy="196" r="9" fill="#2563eb"/>
+      <circle cx="262" cy="196" r="15" fill="#2563eb" opacity=".3"/>
+      <rect x="316" y="184" width="54" height="24" rx="12" fill="#52525b"/>
+    </svg>
+  </div>
+</header>
+
+<main>
+<section class="band">
+  <div class="wrap">
+    <h2>Lakukan tiap pagi</h2>
+    <ol class="steps">
+      <li class="step">
+        <div class="num">1</div>
+        <div><h3>Nyalakan printer</h3><p>Pastikan kertas terpasang. Tunggu lampu biru berkedip.</p></div>
+        <div class="show"><span class="led"><span class="dot blue blink"></span>Biru berkedip</span></div>
+      </li>
+      <li class="step">
+        <div class="num">2</div>
+        <div><h3>Buka halaman Mode Printer di HP</h3><p>Ketuk ikon Mode Printer di layar HP (dipasang tim). Bluetooth HP harus menyala.</p></div>
+        <div class="show"><span class="btn" style="background:var(--ink);color:var(--bg)">Mode Printer</span></div>
+      </li>
+      <li class="step">
+        <div class="num">3</div>
+        <div><h3>Tekan tombol merah</h3><p>Lalu di kotak yang muncul, pilih <span class="name">RPP02N_939C</span> dan tekan <b>Sambungkan</b>.</p></div>
+        <div class="show" style="flex-direction:column;align-items:center;gap:12px">
+          <span class="btn b-red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></svg>Hubungkan Printer</span>
+          <div class="picker"><div class="t">Pilih perangkat</div><div class="row">RPP02N_939C</div><div class="act"><span>Sambungkan</span></div></div>
+        </div>
+      </li>
+      <li class="step">
+        <div class="num">4</div>
+        <div><h3>Tunggu tanda hijau</h3><p>Muncul tulisan <b>SIAP CETAK</b>. Lampu biru printer berhenti berkedip (menyala diam).</p></div>
+        <div class="show"><span class="pill"><i></i>SIAP CETAK</span></div>
+      </li>
+      <li class="step">
+        <div class="num">5</div>
+        <div><h3>Tekan tombol kuning untuk tes</h3><p>Satu struk contoh keluar dari printer. Artinya sudah siap.</p></div>
+        <div class="show"><span class="btn b-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Tes Cetak Struk</span></div>
+      </li>
+    </ol>
+
+    <div class="done">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m7 12.5 3.2 3.2L17 9"/></svg>
+      <div><h3>Selesai. Biarkan HP di halaman ini.</h3><p>Colok HP ke charger dan letakkan dekat printer. Pesanan baru akan tercetak sendiri sampai warung tutup.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Jangan lakukan ini</h2>
+    <div class="dont">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg><p><b>Menutup Chrome</b> atau halaman Mode Printer.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg><p><b>Menarik layar ke bawah</b> (halaman jadi dimuat ulang dan printer terputus).</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg><p><b>Membuka aplikasi RawBT</b> saat Mode Printer dipakai. Printer hanya bisa tersambung ke satu aplikasi.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Kalau struk tidak keluar</h2>
+    <div class="fix">
+      <div class="r">
+        <div class="see"><span class="led"><span class="dot blue blink"></span>Lampu biru berkedip</span></div>
+        <p>Printer terputus. Tekan tombol hijau <span class="btn b-green" style="padding:6px 12px;font-size:14px">Sambungkan Ulang</span> atau ulangi langkah 3.</p>
+      </div>
+      <div class="r">
+        <div class="see"><span class="led"><span class="dot redl blink"></span>Lampu merah berkedip</span></div>
+        <p>Kertas habis atau tutup printer belum rapat. Isi kertas (sisi licin menghadap ke luar), lalu tutup sampai berbunyi klik.</p>
+      </div>
+      <div class="r">
+        <div class="see">Tulisan merah <b>"Sesi Mode Printer habis"</b></div>
+        <p>Tekan <b>Login Ulang</b>, isi nama perangkat dan password, lalu ulangi langkah 3.</p>
+      </div>
+      <div class="r">
+        <div class="see">Halaman tidak sengaja tertutup / dimuat ulang</div>
+        <p>Buka lagi Mode Printer, lalu ulangi langkah 3 sampai 5.</p>
+      </div>
+      <div class="r">
+        <div class="see">Sudah dicoba, tetap tidak bisa</div>
+        <p>Matikan printer, tunggu 5 detik, nyalakan lagi, lalu ulangi langkah 3. Kalau masih gagal, hubungi tim (nomor di bawah).</p>
+      </div>
+    </div>
+    <p class="note"><b>Pesanan tidak akan hilang.</b> Selama printer bermasalah, pesanan tetap tersimpan dan bisa dicetak ulang dari halaman Kelola Pesanan (tombol <b>Cetak Ulang</b>).</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap two">
+    <div class="close">
+      <h2>Saat tutup warung</h2>
+      <ol>
+        <li>Di Mode Printer, tekan <b>Putuskan</b>.</li>
+        <li>Matikan printer.</li>
+        <li>Charge HP untuk besok.</li>
+        <li>Simpan kertas di tempat kering, jauh dari panas dan matahari.</li>
+      </ol>
+    </div>
+    <div class="fill">
+      <h2 style="margin-bottom:0">Catatan</h2>
+      <div><span>Nama perangkat:</span><i></i></div>
+      <div><span>Kontak tim (WA):</span><i></i></div>
+      <small>Password Mode Printer diberikan tim. Simpan oleh pemilik, jangan ditulis di kertas yang ditempel.</small>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band" style="padding-top:0">Chicken Meet Order · Printer WOYA WP58D (<span class="name">RPP02N_939C</span>)</footer>
+
+</body>
+</html>

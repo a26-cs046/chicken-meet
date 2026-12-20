@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme {
+  --color-mercon: #DC2626;
+  --color-flame: #EA580C;
+  --color-ambercrispy: #F59E0B;
+  --color-cream: #FFFBF7;
+  --color-charcoal: #18181B;
+
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --shadow-phone: 0 25px 60px -15px rgba(24, 24, 27, 0.28), 0 0 0 1px rgba(24, 24, 27, 0.08);
+  --shadow-card: 0 4px 20px -2px rgba(24, 24, 27, 0.06), 0 1px 3px rgba(24, 24, 27, 0.04);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+  }
+}
+
+.noScrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.noScrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.phoneScroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.phoneScroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.phoneScroll::-webkit-scrollbar-thumb {
+  background: rgba(24, 24, 27, 0.16);
+  border-radius: 9999px;
+}
+
+/* Kertas struk thermal 58mm dengan tepi atas dan bawah bergerigi */
+.receiptPaper {
+  position: relative;
+  background-color: #ffffff;
+  filter: drop-shadow(0 12px 24px rgba(24, 24, 27, 0.14));
+}
+
+.receiptPaper::before,
+.receiptPaper::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background-repeat: repeat-x;
+  background-size: 16px 10px;
+}
+
+.receiptPaper::before {
+  top: -10px;
+  background-image:
+    linear-gradient(135deg, transparent 50%, #ffffff 50%),
+    linear-gradient(225deg, transparent 50%, #ffffff 50%);
+  background-position: 0 0, 8px 0;
+}
+
+.receiptPaper::after {
+  bottom: -10px;
+  background-image:
+    linear-gradient(315deg, transparent 50%, #ffffff 50%),
+    linear-gradient(45deg, transparent 50%, #ffffff 50%);
+  background-position: 0 0, 8px 0;
+}
+
+@keyframes slideUpSheet {
+  from {
+    transform: translateY(100%);
+    opacity: 0.7;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes printFeed {
+  0% {
+    transform: translateY(-78%);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animateSheet {
+  animation: slideUpSheet 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animatePrint {
+  animation: printFeed 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animateFade {
+  animation: fadeIn 0.22s ease-out;
+}
