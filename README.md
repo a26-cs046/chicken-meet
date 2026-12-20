@@ -43,11 +43,13 @@ HP Warung (/admin | /printer-mode) ◄── Polling PrintJob (3 dtk)
 
 | Modul | Teknologi |
 | :--- | :--- |
-| **Frontend (`frontend/`)** | React 19, Vite 6, Tailwind CSS v4, Axios, Web Bluetooth API, ESC/POS 58 mm |
-| **Backend (`backend/`)** | Express.js, Joi, JWT + bcrypt, Prisma ORM, Neon PostgreSQL |
-| **AI Service (`ai-service/`)** | Python 3.11, FastAPI, Google Gemini API (+ Regex Fallback), RapidFuzz, Scikit-learn, Pandas |
-| **IoT & Hardware (`iot/`)** | Web Bluetooth BLE (20-byte chunking + auto-reconnect), RawBT fallback, Simulator Order |
-| **Data Science (`data-science/`)** | Python, Jupyter Notebook/Google Colab, Google Sheets, Looker Studio, Analisis Order Lead Time & Order Accuracy
+| **Frontend** | React, Tailwind CSS, ESC/POS 58 mm + RawBT |
+| **Backend** | Express.js, Joi (validasi skema), Prisma ORM, Neon PostgreSQL |
+| **AI Service** | Python (FastAPI / Flask), Gemini API, RapidFuzz |
+| **Data Science** | Google Forms, Google Sheets, Google Looker Studio (Microsoft Excel sebagai alternatif) |
+| **Perangkat Cetak** | HP Android (`/printer-mode`), Aplikasi RawBT, Thermal Printer Bluetooth 58 mm |
+
+---
 
 ## Struktur Repository
 
