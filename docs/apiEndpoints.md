@@ -18,6 +18,7 @@ RECOMMENDATIONS:
 POST   /api/v1/recommendations                  → Ambil rekomendasi menu pendamping berdasarkan cartItems
 
 ORDERS (Guest Mode Pelanggan):
+POST   /api/v1/image/proofment                  → Unggah gambar bukti bayar QRIS (multipart/form-data, field: proof, maks 5 MB) → data.objectKey
 POST   /api/v1/orders                           → Buat pesanan baru (wajib header Idempotency-Key) + buat PrintJob PENDING
 GET    /api/v1/orders/:orderId                  → Ambil detail konfirmasi, nomor antrean, & progress pesanan pelanggan
 
@@ -32,6 +33,7 @@ PROTECTED ENDPOINTS (Wajib Autentikasi):
 ADMIN ORDERS (Role: admin):
 GET    /api/v1/admin/orders                     → Ambil daftar seluruh pesanan & status cetak real-time (query: status, date, printFilter, search)
 PATCH  /api/v1/admin/orders/:orderId/status     → Perbarui status pesanan (RECEIVED / PREPARING / COMPLETED / CANCELLED)
+GET    /api/v1/orders/:orderId/payment-proof    → Generate presigned URL S3 untuk melihat foto bukti pembayaran QRIS (data.fileLocation)
 
 ADMIN MENUS & STORE (Role: admin):
 PATCH  /api/v1/admin/menus/:menuId/availability → Ubah ketersediaan stok menu dengan body { isAvailable }
@@ -64,6 +66,6 @@ TIPS:
 • Protected endpoints memerlukan header: Authorization: Bearer <accessToken>
 • Rute /admin/* khusus untuk role admin; rute /print-jobs/* digunakan oleh role printer & admin (reprint khusus admin)
 • Frontend DILARANG memanggil AI Service secara langsung — seluruh permintaan AI wajib lewat Backend (/api/v1/*)
-• Catatan: penyimpanan berkas gambar bukti pembayaran QRIS (payment proof storage) sedang dilengkapi di sisi backend (saat ini menyimpan paymentProofName)
+• Untuk pembayaran QRIS, frontend mengunggah gambar ke POST /api/v1/image/proofment terlebih dulu lalu mengirim data.objectKey sebagai paymentProofName saat POST /api/v1/orders
 • Format respons standar Backend: { status, success, message, data }
 ```

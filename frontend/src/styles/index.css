@@ -120,5 +120,5 @@
 }
 
 .animateFade {
-  animation: fadeIn 0.22s ease-out forwards;
+  animation: fadeIn 0.22s ease-out;
 }

@@ -16,12 +16,10 @@ Aplikasi web pemesanan makanan dan minuman (*Dine-In* & *Take Away*) untuk **War
   - Autentikasi JWT produksi terpisah (`POST /api/v1/auth/login` + auto-refresh token).
   - Kontrol **Printer Bluetooth 1-klik** langsung di `/admin` — struk otomatis keluar tanpa pindah halaman dan tanpa popup konfirmasi, lengkap dengan *auto-reconnect*, *Screen Wake Lock*, serta tombol **Selesai** berukuran besar.
   - Tombol **Buka / Tutup Warung** untuk menonaktifkan pemesanan pelanggan secara langsung (diverifikasi di sisi frontend maupun backend).
-  - Pengelolaan ketersediaan stok menu (*Tersedia / Habis*), cetak ulang 1-klik, notifikasi suara pesanan baru, dan deteksi anomali *timestamp*.
+  - Pengelolaan ketersediaan stok menu (*Tersedia / Habis*), tombol **Bukti Bayar** untuk memeriksa foto bukti transfer QRIS pelanggan (S3 *presigned URL*), cetak ulang 1-klik, notifikasi suara pesanan baru, dan deteksi anomali *timestamp*.
 - **Mode Printer Dedikasi (`/printer-mode`):**
   - Tampilan khusus untuk perangkat printer terpisah, mendukung **Web Bluetooth BLE** (utama), **RawBT WebSocket**, **RawBT Intent**, serta ekspor gambar struk 58 mm PNG siap cetak.
   - Mekanisme *recovery* otomatis untuk *print job* yang tersangkut (`claimedAt`) dan sanitasi perintah ESC/POS anti-injeksi.
-
-> **Catatan Status Pengembangan:** Unggah validasi & preview bukti pembayaran QRIS sudah aktif di frontend (mengirim `paymentProofName`), sedangkan **penyimpanan file gambar bukti pembayaran (object/file storage)** di sisi backend sedang dalam tahap penyelesaian akhir.
 
 ---
 
@@ -108,8 +106,10 @@ Daftar lengkap kontrak request/response tersedia di **[docs/apiEndpoints.md](./d
 | `GET /api/v1/menus` | Publik | Katalog menu aktif beserta harga dan varian |
 | `GET /api/v1/menus/search?q={keyword}` | Publik | Pencarian menu toleran *typo* (AI Smart Search + fallback) |
 | `POST /api/v1/recommendations` | Publik | Rekomendasi menu pendamping berdasarkan isi keranjang |
+| `POST /api/v1/image/proofment` | Publik | Unggah gambar bukti pembayaran QRIS (`multipart/form-data`, field `proof`, maks 5 MB) ke S3 → `objectKey` |
 | `POST /api/v1/orders` | Publik | Buat pesanan baru (wajib `Idempotency-Key`), ekstraksi NLP, & buat `PrintJob` (`PENDING`) |
 | `GET /api/v1/orders/:orderId` | Publik | Detail pesanan, nomor antrean, & progress pelanggan |
+| `GET /api/v1/orders/:orderId/payment-proof` | Admin | Generate *presigned URL* S3 gambar bukti pembayaran QRIS (`fileLocation`) |
 | `POST /api/v1/auth/login` | Publik | Login JWT (`admin` / `printer`) |
 | `PUT /api/v1/auth/refresh` | Publik | Perbarui `accessToken` dengan `refreshToken` |
 | `DELETE /api/v1/auth/logout` | Publik | Cabut sesi (`refreshToken`) |

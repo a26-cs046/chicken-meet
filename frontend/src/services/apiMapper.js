@@ -138,7 +138,7 @@ export function mapOrderToCreatePayload(checkoutPayload, cartItems) {
     whatsappNumber: isTakeAway ? String(checkoutPayload.whatsapp || '').trim() : '',
     orderType: checkoutPayload.orderType,
     paymentMethod: resolvedPaymentMethod,
-    paymentProofName: checkoutPayload.qrisProofName || null,
+    paymentProofName: checkoutPayload.qrisProofObjectKey || checkoutPayload.qrisProofName || null,
     rawNote: cleanNote || null,
     items: cartItems.map((item) => ({
       menuId: item.menuId,
@@ -204,6 +204,7 @@ export function mapOrderFromApi(apiOrder) {
     orderType: apiOrder.orderType || apiOrder.order_type || 'TAKE_AWAY',
     tableNumber: apiOrder.tableNumber ?? apiOrder.table_number ?? null,
     paymentMethod: apiOrder.paymentMethod || apiOrder.payment_method || 'QRIS',
+    paymentProofName: apiOrder.paymentProofName ?? apiOrder.payment_proof_name ?? null,
     items: rawItems.map((item) => {
       const variant = item.selectedVariantJson || item.selected_variant_json || null;
       return {

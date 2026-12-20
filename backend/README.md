@@ -58,8 +58,8 @@ Backend meneruskan 3 fitur ke `AI_SERVICE_URL` (dengan *timeout* & fallback otom
 
 ---
 
-## Catatan Pengembangan Aktif
+## Penyimpanan Bukti Pembayaran & Deployment
 
-- **Penyimpanan File Bukti Bayar QRIS:** Saat ini `POST /api/v1/orders` menyimpan metadata nama file (`paymentProofName`). Integrasi penyimpanan berkas gambar bukti pembayaran (*file/object storage*) sedang dalam tahap penyelesaian akhir di sisi backend.
+- **Penyimpanan File Bukti Bayar QRIS (S3 + Multer):** `POST /api/v1/image/proofment` mengunggah gambar (field `proof`, maks 5 MB) ke bucket S3 dan mengembalikan `objectKey` untuk disimpan pada `paymentProofName`. Admin dapat melihat gambarnya melalui `GET /api/v1/orders/:orderId/payment-proof` yang menghasilkan *presigned URL* sementara (`fileLocation`).
 - **Deployment Container:** [`Dockerfile`](./Dockerfile) sudah menjalankan `npm run prisma:generate` dan `npm run start` dengan `BE_HOST=0.0.0.0`.
 - **Referensi Endpoint Lengkap:** Lihat [`../docs/apiEndpoints.md`](../docs/apiEndpoints.md).

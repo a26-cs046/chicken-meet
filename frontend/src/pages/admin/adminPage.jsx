@@ -6,6 +6,8 @@ import {
   BluetoothOff,
   Check,
   Download,
+  ExternalLink,
+  Image as ImageIcon,
   LogOut,
   Package,
   Printer,
@@ -22,6 +24,7 @@ import { useAuthContext } from '../../context/authContext';
 import { useOrderContext } from '../../context/orderContext';
 import { usePrinterContext } from '../../context/printerContext';
 import { useOrderAlertSound } from '../../hooks/useOrderAlertSound';
+import { fetchPaymentProofUrlWithAdapter } from '../../services/orderService';
 import { categoryOptions } from '../../utils/menuCatalog';
 import { formatRupiah } from '../../utils/formatUtils';
 import { saveReceiptAsImage } from '../../utils/receiptImageExporter';
@@ -73,6 +76,8 @@ export default function AdminPage() {
   const [menuCategoryFilter, setMenuCategoryFilter] = useState('Semua');
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [modalOrderId, setModalOrderId] = useState(null);
+  const [proofModalState, setProofModalState] = useState(null);
+  const proofRequestIdRef = useRef(0);
 
   const prevLatestOrderIdRef = useRef(orders[0]?.id || null);
 
@@ -167,6 +172,44 @@ export default function AdminPage() {
         triggerManualPoll();
       }, 250);
     }
+  };
+
+  const handleOpenPaymentProof = async (order) => {
+    if (!order?.id) return;
+    const requestId = proofRequestIdRef.current + 1;
+    proofRequestIdRef.current = requestId;
+
+    setProofModalState({
+      order,
+      imageUrl: null,
+      isLoading: true,
+      errorMessage: ''
+    });
+
+    const result = await fetchPaymentProofUrlWithAdapter(order.id);
+    if (proofRequestIdRef.current !== requestId) return;
+
+    if (result.ok && result.fileLocation) {
+      setProofModalState({
+        order,
+        imageUrl: result.fileLocation,
+        isLoading: false,
+        errorMessage: ''
+      });
+    } else {
+      const errorText = result.errorMessage || 'Gagal memuat gambar bukti pembayaran.';
+      setProofModalState({
+        order,
+        imageUrl: null,
+        isLoading: false,
+        errorMessage: errorText
+      });
+    }
+  };
+
+  const handleClosePaymentProof = () => {
+    proofRequestIdRef.current += 1;
+    setProofModalState(null);
   };
 
   const handleLogout = async () => {
@@ -628,7 +671,26 @@ export default function AdminPage() {
                               Anomali
                             </span>
                           )}
-                          <div className="flex items-center gap-1.5 ml-auto sm:ml-1">
+                          <div className="flex items-center gap-1.5 flex-wrap ml-auto sm:ml-1">
+                            {(order.paymentMethod === 'QRIS' || order.paymentProofName) &&
+                              (order.paymentProofName ? (
+                                <button
+                                  type="button"
+                                  onClick={() => handleOpenPaymentProof(order)}
+                                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sky-50 text-sky-800 border border-sky-200 hover:bg-sky-100 text-[11px] font-bold transition cursor-pointer"
+                                >
+                                  <ImageIcon className="w-3.5 h-3.5" />
+                                  <span>Bukti Bayar</span>
+                                </button>
+                              ) : (
+                                <span
+                                  title="Pesanan QRIS ini tidak memiliki file bukti tersimpan"
+                                  className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-stone-50 text-stone-400 border border-stone-200 text-[11px] font-semibold"
+                                >
+                                  <ImageIcon className="w-3 h-3" />
+                                  <span>Tanpa Bukti</span>
+                                </span>
+                              ))}
                             <button
                               type="button"
                               onClick={() => handleReprintOrder(order.id)}
@@ -787,9 +849,10 @@ export default function AdminPage() {
             </div>
           </div>
         )}
+      </main>
 
-        {/* Modal Preview Struk Thermal 58mm */}
-        {modalOrder && (
+      {/* Modal Preview Struk Thermal 58mm */}
+      {modalOrder && (
           <div
             onClick={(event) => {
               if (event.target === event.currentTarget) {
@@ -856,7 +919,102 @@ export default function AdminPage() {
             </div>
           </div>
         )}
-      </main>
+
+        {/* Modal Preview Bukti Pembayaran QRIS */}
+        {proofModalState && (
+          <div
+            onClick={(event) => {
+              if (event.target === event.currentTarget) {
+                handleClosePaymentProof();
+              }
+            }}
+            className="fixed inset-0 z-50 bg-charcoal/70 backdrop-blur-xs flex items-center justify-center p-4"
+          >
+            <div className="w-full max-w-md bg-white rounded-3xl border border-stone-200 shadow-2xl overflow-hidden animateFade">
+              <div className="px-5 py-4 border-b border-stone-200 flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <h3 className="text-sm font-extrabold text-charcoal truncate">
+                    Bukti Pembayaran QRIS — {proofModalState.order.queueNumber}
+                  </h3>
+                  <p className="text-xs text-stone-500 truncate">
+                    {proofModalState.order.customerName} •{' '}
+                    <span className="font-mono font-extrabold text-mercon">
+                      {formatRupiah(proofModalState.order.totalPrice)}
+                    </span>
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleClosePaymentProof}
+                  className="w-8 h-8 rounded-full bg-stone-100 text-stone-600 hover:text-charcoal font-bold cursor-pointer shrink-0"
+                >
+                  ✕
+                </button>
+              </div>
+
+              <div className="p-5 bg-stone-50 flex flex-col items-center justify-center min-h-[260px]">
+                {proofModalState.isLoading ? (
+                  <div className="flex flex-col items-center gap-3 text-stone-500 py-8">
+                    <span className="w-7 h-7 border-3 border-stone-300 border-t-mercon rounded-full animate-spin" />
+                    <span className="text-xs font-bold">Memuat bukti pembayaran...</span>
+                  </div>
+                ) : proofModalState.errorMessage ? (
+                  <div className="w-full p-4 rounded-2xl bg-red-50 border border-red-200 text-center space-y-3">
+                    <div className="text-xs font-bold text-mercon">
+                      ⚠ {proofModalState.errorMessage}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleOpenPaymentProof(proofModalState.order)}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-red-200 text-mercon text-xs font-extrabold hover:bg-red-100 transition cursor-pointer"
+                    >
+                      <RefreshCw className="w-3.5 h-3.5" />
+                      <span>Coba Muat Ulang</span>
+                    </button>
+                  </div>
+                ) : (
+                  <img
+                    src={proofModalState.imageUrl}
+                    alt={`Bukti pembayaran QRIS ${proofModalState.order.queueNumber}`}
+                    onError={() =>
+                      setProofModalState((prev) =>
+                        prev
+                          ? {
+                              ...prev,
+                              errorMessage:
+                                'Gambar bukti pembayaran tidak dapat ditampilkan. File mungkin belum tersedia di storage.'
+                            }
+                          : null
+                      )
+                    }
+                    className="w-full max-h-[60vh] object-contain rounded-2xl border border-stone-200 bg-white shadow-xs"
+                  />
+                )}
+              </div>
+
+              <div className="px-5 py-3.5 bg-white border-t border-stone-200 flex items-center justify-end gap-2 flex-wrap">
+                {proofModalState.imageUrl && !proofModalState.errorMessage && (
+                  <a
+                    href={proofModalState.imageUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-50 text-sky-800 border border-sky-200 text-xs font-extrabold hover:bg-sky-100 transition"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                    <span>Buka Ukuran Penuh</span>
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={handleClosePaymentProof}
+                  className="px-4 py-2 rounded-xl bg-charcoal text-white text-xs font-bold hover:bg-stone-800 transition cursor-pointer"
+                >
+                  Tutup
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
     </div>
   );
 }

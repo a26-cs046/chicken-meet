@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Download, Maximize2, Trash2, Upload } from 'lucide-react';
 import { riceAddonPrice } from '../../utils/menuCatalog';
 import { formatRupiah, generateIdempotencyKey } from '../../utils/formatUtils';
+import { uploadPaymentProofWithAdapter } from '../../services/orderService';
 import {
   maxNoteLength,
   validateCheckoutForm,
@@ -32,10 +33,13 @@ export default function CheckoutScreen({
   onShowToast
 }) {
   const [formState, setFormState] = useState(initialFormState);
+  const [proofFile, setProofFile] = useState(null);
+  const [uploadedProofKey, setUploadedProofKey] = useState('');
   const [proofPreviewUrl, setProofPreviewUrl] = useState('');
   const [isQrisZoomOpen, setIsQrisZoomOpen] = useState(false);
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStepLabel, setSubmitStepLabel] = useState('');
   const submittingLockRef = useRef(false);
   const fileInputRef = useRef(null);
 
@@ -146,6 +150,8 @@ export default function CheckoutScreen({
     }
     const nextPreviewUrl = URL.createObjectURL(selectedFile);
     setProofPreviewUrl(nextPreviewUrl);
+    setProofFile(selectedFile);
+    setUploadedProofKey('');
 
     setFormState((prev) => ({
       ...prev,
@@ -168,6 +174,8 @@ export default function CheckoutScreen({
     if (fileInputRef.current) {
       fileInputRef.current.value = '';
     }
+    setProofFile(null);
+    setUploadedProofKey('');
     setFormState((prev) => ({ ...prev, qrisProofName: '', qrisProofSizeKb: 0 }));
   };
 
@@ -198,13 +206,35 @@ export default function CheckoutScreen({
     const idempotencyKey = generateIdempotencyKey();
 
     try {
-      await onSubmitSuccess({ ...formState, idempotencyKey });
+      let resolvedProofObjectKey = uploadedProofKey || '';
+
+      if (showQrisBox && !resolvedProofObjectKey && proofFile) {
+        setSubmitStepLabel('Mengunggah bukti bayar...');
+        const uploadResult = await uploadPaymentProofWithAdapter(proofFile);
+        if (!uploadResult.ok || !uploadResult.objectKey) {
+          const uploadError =
+            uploadResult.errorMessage || 'Gagal mengunggah bukti pembayaran. Silakan coba lagi.';
+          setErrors((prev) => ({ ...prev, qris: uploadError }));
+          onShowToast(uploadError, 'error');
+          return;
+        }
+        resolvedProofObjectKey = uploadResult.objectKey;
+        setUploadedProofKey(resolvedProofObjectKey);
+      }
+
+      setSubmitStepLabel('Memproses pesanan...');
+      await onSubmitSuccess({
+        ...formState,
+        qrisProofObjectKey: resolvedProofObjectKey || null,
+        idempotencyKey
+      });
       handleClearProof();
       setFormState(initialFormState);
       setErrors({});
     } finally {
       submittingLockRef.current = false;
       setIsSubmitting(false);
+      setSubmitStepLabel('');
     }
   };
 
@@ -640,7 +670,7 @@ export default function CheckoutScreen({
               ) : isSubmitting ? (
                 <>
                   <span className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" />
-                  <span>Memproses Pesanan...</span>
+                  <span>{submitStepLabel || 'Memproses Pesanan...'}</span>
                 </>
               ) : (
                 <span>Kirim Pesanan • {formatRupiah(totalPrice)}</span>

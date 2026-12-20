@@ -1,9 +1,11 @@
 import {
   createOrder,
   fetchAdminOrders,
+  fetchOrderPaymentProof,
   triggerReprint,
   updateMenuAvailabilityApi,
-  updateOrderStatus
+  updateOrderStatus,
+  uploadPaymentProof
 } from './apiClient';
 import {
   extractOrderFromResponse,
@@ -104,4 +106,80 @@ export async function triggerReprintWithAdapter(printJobId) {
   }
 
   return { ok: false, source: 'fallback' };
+}
+
+export async function uploadPaymentProofWithAdapter(file) {
+  if (!file) {
+    return { ok: false, objectKey: null, errorMessage: 'File bukti pembayaran belum dipilih.' };
+  }
+
+  if (useBackendApi) {
+    try {
+      const response = await uploadPaymentProof(file);
+      const objectKey = response?.data?.objectKey || response?.objectKey || null;
+      if (objectKey) {
+        return { ok: true, objectKey, source: 'api', errorMessage: null };
+      }
+      return {
+        ok: false,
+        objectKey: null,
+        source: 'api',
+        errorMessage: 'Server tidak mengembalikan lokasi file bukti pembayaran.'
+      };
+    } catch (error) {
+      return {
+        ok: false,
+        objectKey: null,
+        source: 'api',
+        errorMessage:
+          error?.response?.data?.message ||
+          error?.message ||
+          'Gagal mengunggah bukti pembayaran. Silakan coba lagi.'
+      };
+    }
+  }
+
+  return { ok: true, objectKey: file.name, source: 'fallback', errorMessage: null };
+}
+
+export async function fetchPaymentProofUrlWithAdapter(orderId) {
+  if (!orderId) {
+    return { ok: false, fileLocation: null, errorMessage: 'ID pesanan tidak ditemukan.' };
+  }
+
+  if (useBackendApi) {
+    try {
+      const response = await fetchOrderPaymentProof(orderId);
+      const fileLocation = response?.data?.fileLocation || response?.fileLocation || null;
+      if (fileLocation) {
+        return { ok: true, fileLocation, source: 'api', errorMessage: null };
+      }
+      return {
+        ok: false,
+        fileLocation: null,
+        source: 'api',
+        errorMessage: 'Tautan gambar bukti pembayaran tidak tersedia.'
+      };
+    } catch (error) {
+      const status = error?.response?.status;
+      return {
+        ok: false,
+        fileLocation: null,
+        source: 'api',
+        errorMessage:
+          status === 404
+            ? 'Bukti pembayaran belum tersedia atau tidak ditemukan untuk pesanan ini.'
+            : error?.response?.data?.message ||
+              error?.message ||
+              'Gagal memuat bukti pembayaran dari server.'
+      };
+    }
+  }
+
+  return {
+    ok: false,
+    fileLocation: null,
+    source: 'fallback',
+    errorMessage: 'Mode backend nonaktif, bukti pembayaran tidak tersedia.'
+  };
 }

@@ -132,6 +132,23 @@ export async function fetchOrderById(orderId) {
   return response.data;
 }
 
+export async function uploadPaymentProof(file) {
+  const formData = new FormData();
+  formData.append('proof', file);
+  const response = await apiClient.post('/image/proofment', formData, {
+    headers: {
+      'Content-Type': 'multipart/form-data'
+    },
+    timeout: 30000
+  });
+  return response.data;
+}
+
+export async function fetchOrderPaymentProof(orderId) {
+  const response = await apiClient.get(`/orders/${orderId}/payment-proof`);
+  return response.data;
+}
+
 // --- ADMIN ---
 export async function fetchAdminOrders(params = {}) {
   const response = await apiClient.get('/admin/orders', { params });
