@@ -82,7 +82,7 @@ chicken-meet/
 ├── ai-service/                 # FastAPI: NLP Order Extraction, Recommender, & Smart Search
 │   ├── app/
 │   │   ├── prompts/            # System instruction Gemini NLP
-│   │   ├── routes/             # /api/v1/extract-note, /recommend, /analyze, /search, /catalog
+│   │   ├── routes/             # /extract-note, /extract-note/batch, /recommend, /analyze, /search, /catalog
 │   │   ├── schemas/            # Skema Pydantic request/response
 │   │   ├── services/           # nlp_extractor.py, ai_engine.py, smart_search.py
 │   │   └── utils/              # preprocessing.py & fallback_regex.py
@@ -127,6 +127,7 @@ Daftar lengkap kontrak request/response tersedia di **[docs/apiEndpoints.md](./d
 
 - `GET /health` — Status layanan & modul aktif AI Service
 - `POST /api/v1/extract-note` — Ekstraksi catatan pelanggan (Gemini API + fallback Regex)
+- `POST /extract-note/batch` — Mendukung pemrosesan "multi-menu" dalam satu pesanan sekaligus (1 sampai 100 macam menu).
 - `POST /api/v1/recommend` — Rekomendasi Top-K menu pendamping (Association Rules)
 - `POST /api/v1/search` — Smart Search hybrid (RapidFuzz + TF-IDF)
 - `POST /api/v1/analyze` — Validasi *Smart Logic* + rekomendasi sekaligus

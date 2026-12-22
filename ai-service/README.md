@@ -3,7 +3,7 @@
 Microservice kecerdasan buatan berbasis **Python FastAPI** untuk sistem pemesanan & *auto-printing* **Warung Mercon & Chicken Meet** (Tim Capstone **A26-CS046**).
 
 Layanan ini menyediakan 3 kapabilitas utama yang diakses secara internal oleh Backend REST API:
-1. **NLP Order Extraction (`/api/v1/extract-note`)** — Mengubah catatan pelanggan tidak terstruktur (singkatan, bahasa gaul, *typo*) menjadi instruksi dapur terstruktur menggunakan **Google Gemini API** dengan **Regex Fallback** deterministik (< 5 ms, *zero-downtime*).
+1. **NLP Order Extraction (`/api/v1/extract-note`, `/extract-note/batch`)** — Mengubah catatan pelanggan tidak terstruktur (singkatan, bahasa gaul, *typo*) menjadi instruksi dapur terstruktur menggunakan **Google Gemini API** dengan **Regex Fallback** deterministik (< 5 ms, *zero-downtime*).
 2. **Recommendation Engine & Smart Logic (`/api/v1/recommend`, `/api/v1/analyze`)** — Rekomendasi menu pendamping berbasis *Association Rules* (*Support, Confidence, Lift*) + validasi anomali pesanan sebelum cetak.
 3. **Smart Search (`/api/v1/search`)** — Pencarian menu hybrid berbasis **RapidFuzz + TF-IDF** yang toleran terhadap *typo* dan sinonim lokal.
 
@@ -39,10 +39,10 @@ ai-service/
 │   ├── prompts/
 │   │   └── nlp_prompts.py              # System instruction & aturan dapur UMKM
 │   ├── routes/
-│   │   ├── nlp_routes.py               # POST /api/v1/extract-note
+│   │   ├── nlp_routes.py               # POST /api/v1/extract-note, POST /extract-note/batch
 │   │   └── recommendation_route.py     # GET /api/v1/catalog, POST /recommend, /analyze, /search
 │   ├── schemas/
-│   │   ├── nlp_schema.py               # Skema Pydantic NLP Extraction
+│   │   ├── nlp_schema.py               # Skema Pydantic NLP Extraction (satuan & batch)
 │   │   └── recommendation_schema.py    # Skema Pydantic Recommender & Smart Search
 │   ├── services/
 │   │   ├── nlp_extractor.py            # Orkestrator Gemini API + timeout + Regex fallback
@@ -102,6 +102,7 @@ Swagger UI tersedia di `http://127.0.0.1:8000/docs`.
 | `GET /health` | Cek status layanan & modul aktif (`nlp-extractor`, `recommendation-smart-logic`) |
 | `GET /api/v1/catalog` | Daftar katalog referensi & *bestsellers* AI Engine |
 | `POST /api/v1/extract-note` | Ekstraksi catatan pelanggan (`order_id`, `item_name`, `quantity`, `raw_note`) menjadi `cleaned_note` & `extracted_tags` |
+| `POST /api/v1/extract-note/batch` | Ekstraksi batch untuk 1 sampai 100 macam menu dalam satu permintaan |
 | `POST /api/v1/recommend` | Rekomendasi Top-K menu pendamping berdasarkan isi keranjang |
 | `POST /api/v1/analyze` | Validasi *Smart Logic* (`can_auto_print`, `validation_alerts`) + rekomendasi |
 | `POST /api/v1/search` | Pencarian menu hybrid toleran *typo* + rekomendasi pelengkap |

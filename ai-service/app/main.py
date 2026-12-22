@@ -20,7 +20,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Daftarkan semua router AI
+# Daftarkan kedua router AI
 app.include_router(nlp_router)
 app.include_router(recommendation_router)
 
