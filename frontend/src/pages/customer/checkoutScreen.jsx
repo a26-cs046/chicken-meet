@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Trash2, Upload } from 'lucide-react';
+import { Download, Maximize2, Trash2, Upload } from 'lucide-react';
+import { riceAddonPrice } from '../../utils/menuCatalog';
 import { formatRupiah, generateIdempotencyKey } from '../../utils/formatUtils';
-import { extractNlpNote } from '../../utils/nlpExtractor';
+import { uploadPaymentProofWithAdapter } from '../../services/orderService';
 import {
   maxNoteLength,
   validateCheckoutForm,
@@ -21,16 +22,24 @@ const initialFormState = {
 
 export default function CheckoutScreen({
   cart,
+  catalogMenus = [],
+  isStoreOpen = true,
   totalPrice,
+  hasSpicyOrChicken = false,
+  onQuickAddRecommendation,
   onBackToCart,
   onBackToCatalog,
   onSubmitSuccess,
   onShowToast
 }) {
   const [formState, setFormState] = useState(initialFormState);
+  const [proofFile, setProofFile] = useState(null);
+  const [uploadedProofKey, setUploadedProofKey] = useState('');
   const [proofPreviewUrl, setProofPreviewUrl] = useState('');
+  const [isQrisZoomOpen, setIsQrisZoomOpen] = useState(false);
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStepLabel, setSubmitStepLabel] = useState('');
   const submittingLockRef = useRef(false);
   const fileInputRef = useRef(null);
 
@@ -42,7 +51,13 @@ export default function CheckoutScreen({
     };
   }, [proofPreviewUrl]);
 
-  const nlpPreviewTags = useMemo(() => extractNlpNote(formState.note), [formState.note]);
+  const hasDrinkInCart = cart.some((item) => item.category === 'Minuman');
+  const quickDrinkRecommendations = useMemo(() => {
+    if (!hasSpicyOrChicken || hasDrinkInCart) return [];
+    return ['M34', 'M30', 'M35']
+      .map((id) => catalogMenus.find((item) => item.id === id && item.isAvailable !== false))
+      .filter(Boolean);
+  }, [hasSpicyOrChicken, hasDrinkInCart, catalogMenus]);
 
   if (cart.length === 0) {
     return (
@@ -135,6 +150,8 @@ export default function CheckoutScreen({
     }
     const nextPreviewUrl = URL.createObjectURL(selectedFile);
     setProofPreviewUrl(nextPreviewUrl);
+    setProofFile(selectedFile);
+    setUploadedProofKey('');
 
     setFormState((prev) => ({
       ...prev,
@@ -157,10 +174,18 @@ export default function CheckoutScreen({
     if (fileInputRef.current) {
       fileInputRef.current.value = '';
     }
+    setProofFile(null);
+    setUploadedProofKey('');
     setFormState((prev) => ({ ...prev, qrisProofName: '', qrisProofSizeKb: 0 }));
   };
 
-  const handleSubmitOrder = () => {
+  const handleSubmitOrder = async () => {
+    if (!isStoreOpen) {
+      if (onShowToast) {
+        onShowToast('Maaf, warung sedang tutup. Pemesanan sementara dinonaktifkan.', 'warning');
+      }
+      return;
+    }
     if (submittingLockRef.current || isSubmitting) {
       onShowToast(
         'Pesanan sedang diproses, mohon tunggu sebentar agar tidak terjadi duplikasi.',
@@ -180,41 +205,155 @@ export default function CheckoutScreen({
     setIsSubmitting(true);
     const idempotencyKey = generateIdempotencyKey();
 
-    window.setTimeout(() => {
-      onSubmitSuccess({ ...formState, idempotencyKey });
-      submittingLockRef.current = false;
-      setIsSubmitting(false);
+    try {
+      let resolvedProofObjectKey = uploadedProofKey || '';
+
+      if (showQrisBox && !resolvedProofObjectKey && proofFile) {
+        setSubmitStepLabel('Mengunggah bukti bayar...');
+        const uploadResult = await uploadPaymentProofWithAdapter(proofFile);
+        if (!uploadResult.ok || !uploadResult.objectKey) {
+          const uploadError =
+            uploadResult.errorMessage || 'Gagal mengunggah bukti pembayaran. Silakan coba lagi.';
+          setErrors((prev) => ({ ...prev, qris: uploadError }));
+          onShowToast(uploadError, 'error');
+          return;
+        }
+        resolvedProofObjectKey = uploadResult.objectKey;
+        setUploadedProofKey(resolvedProofObjectKey);
+      }
+
+      setSubmitStepLabel('Memproses pesanan...');
+      await onSubmitSuccess({
+        ...formState,
+        qrisProofObjectKey: resolvedProofObjectKey || null,
+        idempotencyKey
+      });
       handleClearProof();
       setFormState(initialFormState);
       setErrors({});
-    }, 750);
+    } finally {
+      submittingLockRef.current = false;
+      setIsSubmitting(false);
+      setSubmitStepLabel('');
+    }
   };
 
   return (
     <div className="min-h-[calc(100vh-4rem)] pb-10 animateFade">
       {/* Top Bar */}
       <div className="bg-white border-b border-stone-200/80 sticky top-0 z-10">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex items-center gap-3">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={onBackToCatalog}
+              className="w-9 h-9 rounded-xl bg-stone-100 flex items-center justify-center text-charcoal font-bold hover:bg-stone-200 cursor-pointer"
+              aria-label="Kembali ke Katalog"
+            >
+              ←
+            </button>
+            <div>
+              <h2 className="text-base sm:text-lg font-extrabold text-charcoal leading-tight">
+                Checkout Pesanan
+              </h2>
+              <p className="text-xs text-stone-500">Tanpa login • Struk langsung cetak ke dapur</p>
+            </div>
+          </div>
+
           <button
             type="button"
-            onClick={onBackToCart}
-            className="w-9 h-9 rounded-xl bg-stone-100 flex items-center justify-center text-charcoal font-bold hover:bg-stone-200 cursor-pointer"
+            onClick={onBackToCatalog}
+            className="text-xs sm:text-sm font-extrabold text-mercon hover:underline cursor-pointer shrink-0"
           >
-            ←
+            + Tambah Menu
           </button>
-          <div>
-            <h2 className="text-base sm:text-lg font-extrabold text-charcoal leading-tight">
-              Checkout Pesanan
-            </h2>
-            <p className="text-xs text-stone-500">Tanpa login • Struk langsung cetak ke dapur</p>
-          </div>
         </div>
       </div>
 
       {/* Layout 1 Kolom Mobile -> 2 Kolom Desktop */}
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Kiri: Tipe Pesanan, Identitas Pemesan, dan Catatan Khusus */}
+        {/* Kiri: Ringkasan Pesanan, Tipe Pesanan, Identitas Pemesan, dan Catatan Khusus */}
         <div className="lg:col-span-7 space-y-4">
+          {/* 0. Ringkasan Pesanan Cepat (agar pesanan langsung tetap terlihat jelas) */}
+          <div className="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200/80 shadow-card space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs sm:text-sm font-extrabold text-charcoal">
+                Ringkasan Pesanan ({cart.reduce((sum, item) => sum + item.qty, 0)} item)
+              </span>
+              <button
+                type="button"
+                onClick={onBackToCart}
+                className="text-xs font-bold text-stone-500 hover:text-charcoal underline cursor-pointer"
+              >
+                Kelola di Keranjang
+              </button>
+            </div>
+
+            <div className="divide-y divide-stone-100">
+              {cart.map((item) => {
+                const unitPrice = item.basePrice + (item.addRice ? riceAddonPrice : 0);
+                const subtotal = unitPrice * item.qty;
+                return (
+                  <div
+                    key={item.uid}
+                    className="py-2.5 first:pt-0 last:pb-0 flex items-center justify-between gap-3"
+                  >
+                    <div className="min-w-0">
+                      <div className="text-xs sm:text-sm font-extrabold text-charcoal truncate">
+                        <span className="font-mono text-mercon mr-1.5">{item.qty}x</span>
+                        {item.name}
+                      </div>
+                      <div className="flex flex-wrap gap-1 mt-0.5">
+                        {item.sauce && (
+                          <span className="px-1.5 py-0.5 rounded bg-red-50 text-mercon text-[10px] font-bold">
+                            Saus: {item.sauce}
+                          </span>
+                        )}
+                        {item.addRice && (
+                          <span className="px-1.5 py-0.5 rounded bg-amber-50 text-amber-900 text-[10px] font-bold">
+                            + {item.riceType || 'Nasi'}
+                          </span>
+                        )}
+                        {!item.addRice && item.riceType && (
+                          <span className="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-800 text-[10px] font-bold">
+                            {item.riceType}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    <span className="font-mono text-xs sm:text-sm font-extrabold text-charcoal shrink-0 text-right">
+                      {formatRupiah(subtotal)}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Tambah Minuman Pendamping 1-Klik saat langsung checkout */}
+            {quickDrinkRecommendations.length > 0 && onQuickAddRecommendation && (
+              <div className="pt-3 border-t border-stone-100 space-y-2">
+                <div className="text-[11px] font-extrabold text-amber-900">
+                  ✨ Sekalian tambah minuman dingin?
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {quickDrinkRecommendations.map((drink) => (
+                    <button
+                      key={drink.id}
+                      type="button"
+                      onClick={() => onQuickAddRecommendation(drink.id)}
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-charcoal text-[11px] font-bold transition cursor-pointer"
+                    >
+                      <span>{drink.emoji}</span>
+                      <span>{drink.name}</span>
+                      <span className="font-mono text-mercon">+{formatRupiah(drink.price)}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
           {/* 1. Tipe Pesanan */}
           <div className="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200/80 shadow-card">
             <label className="block text-xs sm:text-sm font-extrabold text-charcoal mb-2.5">
@@ -329,30 +468,6 @@ export default function CheckoutScreen({
                 </button>
               </div>
             </div>
-
-            {formState.note.trim() && (
-              <div className="pt-2.5 border-t border-stone-100">
-                {nlpPreviewTags.length === 0 ? (
-                  <div className="text-[11px] text-stone-400 italic">
-                    Catatan tidak bermakna akan diabaikan otomatis.
-                  </div>
-                ) : (
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-[11px] font-extrabold text-sky-700">
-                      Ringkasan Dapur:
-                    </span>
-                    {nlpPreviewTags.map((tag, idx) => (
-                      <span
-                        key={`${tag.label}-${idx}`}
-                        className="px-2 py-0.5 rounded bg-charcoal text-ambercrispy font-mono text-[11px] font-bold"
-                      >
-                        [{tag.label}: {tag.value}]
-                      </span>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
           </div>
         </div>
 
@@ -440,74 +555,46 @@ export default function CheckoutScreen({
 
             {/* Box QRIS Statis & Unggah Bukti Bayar */}
             {showQrisBox && (
-              <div className="rounded-xl border border-stone-200 bg-cream p-4 text-center space-y-2.5">
+              <div className="rounded-xl border border-stone-200 bg-cream p-4 text-center space-y-3">
                 <div className="flex items-center justify-between text-[10px] font-extrabold">
                   <span className="px-2 py-0.5 rounded bg-charcoal text-white font-mono">
-                    QRIS STATIS
+                    QRIS RESMI
                   </span>
-                  <span className="text-stone-500">Warung Mercon &amp; Chicken Meet</span>
+                  <span className="text-stone-600">Warung Mercon Chicken Meet</span>
                 </div>
 
-                <div className="w-36 h-36 mx-auto bg-white p-2 rounded-xl border border-stone-200 shadow-sm flex items-center justify-center">
-                  <svg
-                    viewBox="0 0 100 100"
-                    className="w-full h-full text-charcoal"
-                    fill="currentColor"
+                <div className="w-full max-w-[240px] mx-auto bg-white p-2 rounded-2xl border border-stone-200 shadow-sm">
+                  <button
+                    type="button"
+                    onClick={() => setIsQrisZoomOpen(true)}
+                    className="group relative block w-full overflow-hidden rounded-xl cursor-pointer"
+                    title="Klik untuk perbesar QRIS"
                   >
-                    <rect
-                      x="4"
-                      y="4"
-                      width="26"
-                      height="26"
-                      rx="3"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="6"
+                    <img
+                      src="/images/qrisChickenMeet.jpg"
+                      alt="QRIS Warung Mercon Chicken Meet"
+                      className="w-full h-auto object-contain rounded-xl"
                     />
-                    <rect x="11" y="11" width="12" height="12" rx="1" />
-                    <rect
-                      x="70"
-                      y="4"
-                      width="26"
-                      height="26"
-                      rx="3"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="6"
-                    />
-                    <rect x="77" y="11" width="12" height="12" rx="1" />
-                    <rect
-                      x="4"
-                      y="70"
-                      width="26"
-                      height="26"
-                      rx="3"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="6"
-                    />
-                    <rect x="11" y="77" width="12" height="12" rx="1" />
-                    <rect x="38" y="8" width="8" height="8" />
-                    <rect x="52" y="8" width="8" height="8" />
-                    <rect x="44" y="20" width="10" height="8" />
-                    <rect x="38" y="34" width="12" height="12" fill="#DC2626" />
-                    <rect x="54" y="36" width="8" height="8" />
-                    <rect x="10" y="42" width="10" height="8" />
-                    <rect x="24" y="48" width="10" height="10" />
-                    <rect x="44" y="52" width="12" height="10" />
-                    <rect x="64" y="46" width="10" height="14" />
-                    <rect x="80" y="42" width="12" height="10" />
-                    <rect x="40" y="70" width="8" height="12" />
-                    <rect x="54" y="68" width="12" height="8" />
-                    <rect x="72" y="68" width="10" height="10" />
-                    <rect x="86" y="64" width="8" height="14" />
-                    <rect x="54" y="82" width="10" height="10" />
-                    <rect x="70" y="84" width="22" height="8" />
-                  </svg>
+                    <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-charcoal/80 text-white text-[10px] font-bold opacity-90 group-hover:opacity-100 transition">
+                      <Maximize2 className="w-3 h-3" />
+                      <span>Perbesar</span>
+                    </span>
+                  </button>
+                </div>
+
+                <div className="flex items-center justify-center gap-2">
+                  <a
+                    href="/images/qrisChickenMeet.jpg"
+                    download="QRIS-Warung-Mercon-Chicken-Meet.jpg"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-stone-300 text-charcoal text-[11px] font-bold hover:border-mercon hover:text-mercon transition"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span>Simpan QRIS ke Galeri</span>
+                  </a>
                 </div>
 
                 <div className="font-mono text-xs sm:text-sm font-extrabold text-charcoal">
-                  Nominal: {formatRupiah(totalPrice)}
+                  Nominal Bayar: {formatRupiah(totalPrice)}
                 </div>
 
                 <input
@@ -570,13 +657,20 @@ export default function CheckoutScreen({
             {/* Tombol Kirim Pesanan */}
             <button
               type="button"
+              disabled={!isStoreOpen || isSubmitting}
               onClick={handleSubmitOrder}
-              className="w-full py-3.5 px-4 rounded-xl bg-mercon text-white text-xs sm:text-sm font-extrabold shadow-lg shadow-mercon/30 hover:bg-red-700 transition flex items-center justify-center gap-2 cursor-pointer"
+              className={`w-full py-3.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 ${
+                !isStoreOpen
+                  ? 'bg-stone-200 text-stone-500 cursor-not-allowed'
+                  : 'bg-mercon text-white shadow-lg shadow-mercon/30 hover:bg-red-700 cursor-pointer disabled:opacity-60'
+              }`}
             >
-              {isSubmitting ? (
+              {!isStoreOpen ? (
+                <span>🔴 Warung Sedang Tutup</span>
+              ) : isSubmitting ? (
                 <>
                   <span className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" />
-                  <span>Memproses Pesanan...</span>
+                  <span>{submitStepLabel || 'Memproses Pesanan...'}</span>
                 </>
               ) : (
                 <span>Kirim Pesanan • {formatRupiah(totalPrice)}</span>
@@ -585,6 +679,51 @@ export default function CheckoutScreen({
           </div>
         </div>
       </div>
+
+      {/* Modal Perbesar QRIS agar mudah di-scan atau di-screenshot */}
+      {isQrisZoomOpen && (
+        <div
+          onClick={(event) => {
+            if (event.target === event.currentTarget) {
+              setIsQrisZoomOpen(false);
+            }
+          }}
+          className="fixed inset-0 z-50 bg-charcoal/75 backdrop-blur-xs flex items-center justify-center p-4"
+        >
+          <div className="w-full max-w-sm bg-white rounded-3xl p-4 space-y-3 shadow-2xl animateFade">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-extrabold text-charcoal">
+                QRIS Warung Mercon Chicken Meet
+              </span>
+              <button
+                type="button"
+                onClick={() => setIsQrisZoomOpen(false)}
+                className="w-8 h-8 rounded-full bg-stone-100 text-stone-600 hover:text-charcoal font-bold cursor-pointer"
+              >
+                ✕
+              </button>
+            </div>
+            <img
+              src="/images/qrisChickenMeet.jpg"
+              alt="QRIS Warung Mercon Chicken Meet"
+              className="w-full h-auto rounded-2xl border border-stone-200"
+            />
+            <div className="flex items-center justify-between gap-2 pt-1">
+              <span className="font-mono text-sm font-extrabold text-mercon">
+                {formatRupiah(totalPrice)}
+              </span>
+              <a
+                href="/images/qrisChickenMeet.jpg"
+                download="QRIS-Warung-Mercon-Chicken-Meet.jpg"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-charcoal text-white text-xs font-extrabold hover:bg-stone-800 transition"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Simpan QRIS</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

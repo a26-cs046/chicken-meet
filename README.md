@@ -1,125 +1,194 @@
-Chicken Meet — AI Service
+# Chicken Meet Order
 
-Layanan AI (Tim A26-CS046) untuk proyek Chicken Meet (Warung Mercon & Chicken Meet). Modul ini menangani ekstraksi catatan pesanan menggunakan NLP (Gemini API + Regex Fallback) serta rekomendasi menu berbasis FastAPI.
+Aplikasi web pemesanan makanan dan minuman (*Dine-In* & *Take Away*) untuk **Warung Mercon & Chicken Meet** (Tim Capstone Asah 2026 **A26-CS046**) yang terintegrasi dengan pencetakan struk otomatis (*zero-touch auto-printing*) ke *thermal printer* Bluetooth 58 mm langsung dari browser (**Web Bluetooth BLE**) maupun **RawBT**.
 
-Fitur Utama
+---
 
-NLP Order Extraction (POST /api/v1/extract-note)
+## Fitur Utama
 
-Merapikan catatan mentah pembeli (bahasa gaul/singkatan) menjadi teks terstruktur dengan pemisah |.
+- **Web Pemesanan Pelanggan (`/`, `/orders`, `/order/:orderId`) — Tanpa Login (Guest Mode):**
+  - Katalog **39 menu lengkap** dengan foto, pencarian toleran *typo* (AI Smart Search + fuzzy fallback), serta kategori cepat.
+  - Kustomisasi varian **Sambal / Saus** (termasuk *Sambal Mercon* & *Sambal Woku* untuk seri Mercon dan 4 varian saus untuk menu Crispy) serta pilihan **Nasi Putih / Nasi Daun Jeruk** (untuk semua menu nasi & add-on `+ Tambah Nasi`).
+  - Alur pemesanan cepat: tombol **`+ Pilih`** langsung masuk keranjang atau **`Pesan Langsung`** dari popup menu, kustomisasi varian langsung di keranjang, dan rekomendasi minuman pendamping.
+  - Aturan pembayaran ketat: **Take Away** wajib Nomor WhatsApp & terkunci **QRIS** (tampil QRIS resmi warung + perbesar/simpan QRIS + unggah bukti bayar), **Dine-In** mendukung **QRIS** atau **Bayar di Kasir** (wajib Nomor Meja).
+  - Halaman **Pesanan Saya** & pelacakan progress pesanan *real-time* tanpa perlu login.
+- **Dashboard Admin (`/admin`) — Cukup 1 HP Warung:**
+  - Autentikasi JWT produksi terpisah (`POST /api/v1/auth/login` + auto-refresh token).
+  - Kontrol **Printer Bluetooth 1-klik** langsung di `/admin` — struk otomatis keluar tanpa pindah halaman dan tanpa popup konfirmasi, lengkap dengan *auto-reconnect*, *Screen Wake Lock*, serta tombol **Selesai** berukuran besar.
+  - Tombol **Buka / Tutup Warung** untuk menonaktifkan pemesanan pelanggan secara langsung (diverifikasi di sisi frontend maupun backend).
+  - Pengelolaan ketersediaan stok menu (*Tersedia / Habis*), tombol **Bukti Bayar** untuk memeriksa foto bukti transfer QRIS pelanggan (S3 *presigned URL*), cetak ulang 1-klik, notifikasi suara pesanan baru, dan deteksi anomali *timestamp*.
+- **Mode Printer Dedikasi (`/printer-mode`):**
+  - Tampilan khusus untuk perangkat printer terpisah, mendukung **Web Bluetooth BLE** (utama), **RawBT WebSocket**, **RawBT Intent**, serta ekspor gambar struk 58 mm PNG siap cetak.
+  - Mekanisme *recovery* otomatis untuk *print job* yang tersangkut (`claimedAt`) dan sanitasi perintah ESC/POS anti-injeksi.
 
-Menghasilkan extracted_tags dengan format KATEGORI:NILAI (contoh: PORSI:NASI_SETENGAH, SAMBAL:DIPISAH).
+---
 
-Dilengkapi mekanisme fallback berbasis Regex jika Gemini API gagal atau mengalami timeout.
+## Arsitektur Sistem
 
-Batch Order Extraction (POST /api/v1/extract-note/batch)
+```text
+Pelanggan (Web Vercel) ──► Backend REST API (Express.js + Prisma) ──► Neon PostgreSQL
+                                   │
+                                   ├──► AI Service (FastAPI: NLP, Recommender, Smart Search)
+                                   │
+HP Warung (/admin | /printer-mode) ◄── Polling PrintJob (3 dtk)
+        │
+        └──► ESC/POS 58 mm via Web Bluetooth (BLE) / RawBT ──► Thermal Printer 58 mm
+```
 
-Mendukung pemrosesan multi-menu dalam satu pesanan (order_id) sekaligus (1 sampai 100 macam menu).
+> **Aturan Gateway:** Frontend **tidak pernah** memanggil `ai-service` secara langsung. Seluruh permintaan data dan fitur AI melewati Backend REST API (`/api/v1/*`).
 
-Menghitung otomatis total_menu dan total_quantity (akumulasi seluruh porsi).
+---
 
-Recommendation Engine
+## Tech Stack
 
-Modul rekomendasi menu dan smart logic yang terdaftar pada router layanan AI.
+| Modul | Teknologi |
+| :--- | :--- |
+| **Frontend** | React, Tailwind CSS, ESC/POS 58 mm + RawBT |
+| **Backend** | Express.js, Joi (validasi skema), Prisma ORM, Neon PostgreSQL |
+| **AI Service** | Python (FastAPI / Flask), Gemini API, RapidFuzz |
+| **Data Science** | Google Forms, Google Sheets, Google Looker Studio (Microsoft Excel sebagai alternatif) |
+| **Perangkat Cetak** | HP Android (`/printer-mode`), Aplikasi RawBT, Thermal Printer Bluetooth 58 mm |
 
-Struktur Folder
+---
 
+## Struktur Repository
+
+```text
 chicken-meet/
-├── .env.example                 # Template konfigurasi terpusat (root)
-├── .env                         # File environment lokal (diabaikan oleh Git)
-└── ai-service/
-    ├── app/
-    │   ├── main.py              # Entrypoint FastAPI & pendaftaran router
-    │   ├── routes/
-    │   │   ├── nlp_routes.py    # Endpoint /extract-note & /extract-note/batch
-    │   │   └── recommendation_route.py
-    │   ├── schemas/
-    │   │   ├── __init__.py
-    │   │   └── nlp_schema.py    # Skema Pydantic (satuan & batch)
-    │   └── services/
-    │       └── nlp_extractor.py # Logika Gemini API (gemini-3.5-flash-lite) & Regex
-    ├── requirements.txt
-    └── README.md
+├── frontend/                   # React + Vite + Tailwind CSS v4 (deploy Vercel)
+│   ├── public/images/          # Logo, QRIS resmi, hero banner, & 20 foto menu
+│   ├── src/
+│   │   ├── components/         # Komponen UI (thermalReceipt, variantBottomSheet, dll.)
+│   │   ├── context/            # authContext, orderContext, printerContext (lintas halaman)
+│   │   ├── hooks/              # useAutoPrintPoller, useScreenWakeLock, useOrderAlertSound
+│   │   ├── pages/
+│   │   │   ├── customer/       # /, /orders, /order/:orderId
+│   │   │   ├── admin/          # /admin, /admin/login
+│   │   │   └── printerMode/    # /printer-mode, /printer-mode/login
+│   │   ├── services/           # apiClient, apiMapper, menuService, orderService, printJobService
+│   │   └── utils/              # menuCatalog, escPosBuilder, receiptImageExporter, printer/*
+│   ├── tests/                  # 26 unit test (node --test)
+│   └── vercel.json             # Reverse proxy /api/v1/* & SPA rewrite fallback
+├── backend/                    # Express.js + Joi + Prisma ORM + Neon PostgreSQL
+│   ├── prisma/                 # schema.prisma & migrasi database
+│   ├── src/
+│   │   ├── config/             # prisma.js & seed.js (39 menu + akun admin/printer)
+│   │   ├── controllers/        # auth, menu, order, admin-order, print-job, store
+│   │   ├── middleware/         # JWT authenticate, RBAC authorize, Joi validate
+│   │   ├── routes/             # api.js (/api/v1/*)
+│   │   ├── services/           # Logika bisnis, kalkulasi harga, recovery print job, klien AI
+│   │   └── validators/         # Skema validasi Joi
+│   └── tests/                  # Unit & integrasi test (Vitest)
+├── ai-service/                 # FastAPI: NLP Order Extraction, Recommender, & Smart Search
+│   ├── app/
+│   │   ├── prompts/            # System instruction Gemini NLP
+│   │   ├── routes/             # /extract-note, /extract-note/batch, /recommend, /analyze, /search, /catalog
+│   │   ├── schemas/            # Skema Pydantic request/response
+│   │   ├── services/           # nlp_extractor.py, ai_engine.py, smart_search.py
+│   │   └── utils/              # preprocessing.py & fallback_regex.py
+│   ├── data/                   # Dataset referensi menu & transaksi
+│   └── tests/                  # Pengujian Pytest endpoint AI
+├── iot/                        # Panduan printer Bluetooth 58 mm & simulator uji beban
+├── data-science/               # Notebook analisis Order Lead Time & Order Accuracy
+└── docs/                       # SRS, daftar endpoint API, desain NLP, & pembagian tugas
+```
 
+---
 
-Konfigurasi Environment (.env)
+## Ringkasan Endpoint API
 
-Proyek ini menggunakan satu file .env terpusat di root repositori (chicken-meet/.env).
+Daftar lengkap kontrak request/response tersedia di **[docs/apiEndpoints.md](./docs/apiEndpoints.md)**.
 
-Salin .env.example di root menjadi .env:
+### Backend REST API (`/api/v1`)
 
+| Method & Endpoint | Akses | Fungsi Utama |
+| :--- | :--- | :--- |
+| `GET /api/v1/` | Publik | Cek status layanan Backend API |
+| `GET /api/v1/store/status` | Publik | Cek status buka/tutup warung (`isOpen`) |
+| `GET /api/v1/menus` | Publik | Katalog menu aktif beserta harga dan varian |
+| `GET /api/v1/menus/search?q={keyword}` | Publik | Pencarian menu toleran *typo* (AI Smart Search + fallback) |
+| `POST /api/v1/recommendations` | Publik | Rekomendasi menu pendamping berdasarkan isi keranjang |
+| `POST /api/v1/image/proofment` | Publik | Unggah gambar bukti pembayaran QRIS (`multipart/form-data`, field `proof`, maks 5 MB) ke S3 → `objectKey` |
+| `POST /api/v1/orders` | Publik | Buat pesanan baru (wajib `Idempotency-Key`), ekstraksi NLP, & buat `PrintJob` (`PENDING`) |
+| `GET /api/v1/orders/:orderId` | Publik | Detail pesanan, nomor antrean, & progress pelanggan |
+| `GET /api/v1/orders/:orderId/payment-proof` | Admin | Generate *presigned URL* S3 gambar bukti pembayaran QRIS (`fileLocation`) |
+| `POST /api/v1/auth/login` | Publik | Login JWT (`admin` / `printer`) |
+| `PUT /api/v1/auth/refresh` | Publik | Perbarui `accessToken` dengan `refreshToken` |
+| `DELETE /api/v1/auth/logout` | Publik | Cabut sesi (`refreshToken`) |
+| `GET /api/v1/admin/orders` | Admin | Daftar pesanan & status cetak *real-time* |
+| `PATCH /api/v1/admin/orders/:orderId/status` | Admin | Perbarui status pesanan (`RECEIVED` / `PREPARING` / `COMPLETED` / `CANCELLED`) |
+| `PATCH /api/v1/admin/menus/:menuId/availability` | Admin | Toggle stok menu (`isAvailable`) |
+| `PATCH /api/v1/admin/store/status` | Admin | Buka / tutup warung (`isOpen`) |
+| `GET /api/v1/print-jobs?status=PENDING` | Printer / Admin | Polling antrean cetak + *recovery* job tersangkut |
+| `PATCH /api/v1/print-jobs/:printJobId/status` | Printer / Admin | Update status cetak (`PRINTING`, `PRINTED`, `PENDING`, `ERROR`) |
+| `POST /api/v1/print-jobs/:printJobId/reprint` | Admin | Picu cetak ulang struk |
+
+### AI Service Internal (`/api/v1`, Khusus Backend)
+
+- `GET /health` — Status layanan & modul aktif AI Service
+- `POST /api/v1/extract-note` — Ekstraksi catatan pelanggan (Gemini API + fallback Regex)
+- `POST /extract-note/batch` — Mendukung pemrosesan "multi-menu" dalam satu pesanan sekaligus (1 sampai 100 macam menu).
+- `POST /api/v1/recommend` — Rekomendasi Top-K menu pendamping (Association Rules)
+- `POST /api/v1/search` — Smart Search hybrid (RapidFuzz + TF-IDF)
+- `POST /api/v1/analyze` — Validasi *Smart Logic* + rekomendasi sekaligus
+- `GET /api/v1/catalog` — Katalog referensi & *bestsellers* AI Engine
+
+---
+
+## Menjalankan Proyek Secara Lokal
+
+### Opsi A — Manual per Layanan (Disarankan untuk Pengembangan)
+1. **Backend (`backend/`):**
+   ```bash
+   cd backend
+   cp .env.example .env   # Isi DATABASE_URL, ACCESS_TOKEN_KEY, REFRESH_TOKEN_KEY, AI_SERVICE_URL
+   npm install
+   npm run prisma:push
+   npm run prisma:generate
+   npm run prisma:seed
+   npm run start:dev
+   ```
+2. **Frontend (`frontend/`):**
+   ```bash
+   cd frontend
+   npm install
+   npm run dev
+   ```
+3. **AI Service (`ai-service/` — opsional, memakai fallback otomatis jika tidak menyala):**
+   ```bash
+   docker compose up --build ai-service
+   ```
+
+### Opsi B — Docker Compose (Seluruh Layanan)
+```bash
 cp .env.example .env
+docker compose up --build
+```
+- Pakai PostgreSQL lokal tanpa Neon: `docker compose --profile local-db up --build`
+- Buka JupyterLab Data Science (`http://localhost:8888`): `docker compose --profile ds up`
 
+| Layanan | URL Lokal |
+| :--- | :--- |
+| **Frontend** | `http://localhost:5173` |
+| **Backend API** | `http://localhost:4000/api/v1` |
+| **AI Service (Swagger)** | `http://127.0.0.1:8000/docs` |
 
-Pastikan variabel untuk AI Service berikut sudah terisi dengan benar:
+---
 
-AI_SERVICE_PORT=8000
-GEMINI_API_KEY=isi_api_key_gemini_baru_anda
-GEMINI_MODEL=gemini-3.5-flash-lite
+## Panduan Deployment Singkat
 
+- **Frontend (Vercel):** Root Directory `frontend`, Build Command `npm run build`, Output `dist`, env `VITE_API_BASE_URL=https://<domain-backend>/api/v1` dan `VITE_USE_BACKEND_API=true`. File [`frontend/vercel.json`](./frontend/vercel.json) juga menyediakan *reverse proxy* `/api/v1/*` dan SPA rewrite fallback.
+- **Backend & AI Service:** Siap di-deploy via Docker menggunakan [`backend/Dockerfile`](./backend/Dockerfile) dan [`ai-service/Dockerfile`](./ai-service/Dockerfile) (Railway / Render / Azure Container Apps / Cloud Run). Pastikan `npm run prisma:push` dan `npm run prisma:seed` dijalankan pada database Neon produksi.
 
-(Jangan pernah melakukan git push pada file .env yang berisi API Key asli.)
+---
 
-Cara Menjalankan (Git Bash)
+## Dokumentasi Modul & Referensi
 
-Masuk ke folder root proyek (wajib pakai tanda kutip jika path mengandung spasi), aktifkan virtual environment .venv, lalu masuk ke ai-service/:
-
-cd "/d/SEMESTER 5/Capstone/chicken-meet"
-source .venv/Scripts/activate
-cd ai-service
-
-
-(Pastikan tanda (.venv) muncul di prompt terminal.)
-
-Instal dependensi jika belum terpasang:
-
-pip install -r requirements.txt
-
-
-Jalankan server FastAPI:
-
-uvicorn app.main:app --reload --port 8000
-
-
-Buka dokumentasi interaktif (Swagger UI) di browser:
-
-Swagger UI: http://127.0.0.1:8000/docs
-
-Health Check: http://127.0.0.1:8000/health
-
-Contoh Payload Batch (POST /api/v1/extract-note/batch)
-
-Gunakan contoh berikut di Swagger UI untuk menguji ekstraksi beberapa menu sekaligus dalam satu pesanan:
-
-{
-  "order_id": "ORD-0201",
-  "items": [
-    {
-      "item_name": "Ceker Mercon",
-      "quantity": 2,
-      "raw_note": "yg satu pedes banget, satunya sedeng aja, sambel dipisah ya bang"
-    },
-    {
-      "item_name": "Sayap Mercon 3 + Nasi",
-      "quantity": 3,
-      "raw_note": "nasinya stgh aja 1 org, sisanya normal, sambel jgn dicampur"
-    },
-    {
-      "item_name": "4pcs Chicken Wings + Nasi",
-      "quantity": 2,
-      "raw_note": ""
-    },
-    {
-      "item_name": "Teh Pucuk",
-      "quantity": 4,
-      "raw_note": "2 dingin banget, 2 suhu ruang ga pake es"
-    }
-  ]
-}
-
-
-Catatan Integrasi Tim
-
-Model Gemini: Menggunakan gemini-3.5-flash-lite (menggantikan gemini-2.0-flash yang sudah dihentikan).
-
-Timeout Backend vs AI: Pastikan nilai AI_TIMEOUT_MS di Backend (port 4000) disesuaikan jika memanggil endpoint /extract-note/batch karena proses ekstraksi berjalan berurutan per item menu.
+- **[Frontend README](./frontend/README.md)** — Rute, state global, pengujian, & deploy Vercel
+- **[Backend README](./backend/README.md)** — Setup Express, Prisma/Neon, seed, & manajemen akun
+- **[AI Service README](./ai-service/README.md)** — Arsitektur NLP Gemini/Regex, Recommender, & Smart Search
+- **[IoT & Auto-Printing README](./iot/README.md)** — Panduan Web Bluetooth 58 mm, lembar cetak warung, & simulator beban
+- **[Data Science README](./data-science/README.md)** — Analisis *Order Lead Time* & *Order Accuracy*
+- **[Daftar Endpoint API](./docs/apiEndpoints.md)** — Referensi lengkap seluruh endpoint
+- **[SRS Chicken Meet](./docs/SRS_chicken_meet.md)** — Spesifikasi kebutuhan perangkat lunak
+- **[Pembagian Tugas Tim (A26-CS046)](./docs/taskDistribution.md)** — Matriks peran & jadwal capstone

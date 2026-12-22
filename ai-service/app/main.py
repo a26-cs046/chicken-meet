@@ -30,5 +30,8 @@ def health_check():
     return {
         "status": "ok",
         "service": "chicken-meet-ai-service",
-        "modules": ["nlp-extractor", "recommendation-smart-logic"],
+        "modules": [
+            "nlp-extractor",
+            "recommendation-smart-logic",
+        ],
     }

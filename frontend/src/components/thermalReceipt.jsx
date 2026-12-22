@@ -1,116 +1,133 @@
-import { formatDurationLabel, formatRupiah } from '../utils/formatUtils';
+import { formatReceiptNumber, normalizeReceiptOrder } from '../utils/escPosBuilder';
+
+const doubleDivider = '='.repeat(32);
+const singleDivider = '-'.repeat(32);
 
 export default function ThermalReceipt({ order, animateKey = 0 }) {
-  if (!order) return null;
-
-  const statusStamp =
-    order.printStatus === 'PRINTED'
-      ? `TERCETAK OTOMATIS (${formatDurationLabel(order.printDuration)} dtk)`
-      : `STATUS ANTREAN: ${order.printStatus}`;
+  const receipt = normalizeReceiptOrder(order);
+  if (!receipt) return null;
 
   return (
     <div
       key={animateKey}
-      className={`receiptPaper px-5 py-6 font-mono text-charcoal text-[12px] leading-snug ${
+      className={`receiptPaper px-4 py-5 font-mono text-charcoal text-[11px] leading-[1.4] select-text ${
         animateKey > 0 ? 'animatePrint' : ''
       }`}
     >
-      <div className="text-center border-b border-dashed border-charcoal pb-3 mb-3">
-        <div className="font-extrabold text-[13px] tracking-tight">WARUNG MERCON &amp;</div>
-        <div className="font-extrabold text-[13px] tracking-tight">CHICKEN MEET</div>
-        <div className="text-[10px] text-stone-600 mt-0.5">Jl. Warakas V Gg.2 No.120, Jakut</div>
-        <div className="text-[10px] text-stone-600">IG: @chicken.meet</div>
+      {/* 1. HEADER TOKO */}
+      <div className="text-center">
+        <div className="font-extrabold text-[12px] tracking-tight">WARUNG MERCON</div>
+        <div className="font-extrabold text-[12px] tracking-tight">&amp; CHICKEN MEET</div>
+        <div className="text-[11px] mt-0.5">Jl. Warakas V Gg. 2 No.120</div>
+        <div className="text-[11px]">IG: @chicken.meet</div>
       </div>
 
-      {/* Nomor Antrean Besar */}
-      <div className="text-center py-2 mb-3 border-2 border-charcoal rounded">
-        <div className="text-[10px] font-bold tracking-widest">NOMOR ANTREAN</div>
-        <div className="text-3xl font-extrabold tracking-wider leading-tight">
-          {order.queueNumber}
+      <div className="text-center text-[10px] tracking-tighter overflow-hidden whitespace-nowrap my-1.5 text-stone-700">
+        {doubleDivider}
+      </div>
+
+      {/* 2. NOMOR ANTREAN (2x2) & TIPE ORDER (Tinggi 2x) */}
+      <div className="text-center py-1">
+        <div className="font-extrabold text-[20px] leading-tight tracking-wide">
+          ANTREAN #{receipt.queueNumber}
         </div>
-        <div className="text-[10px] font-extrabold mt-0.5 bg-charcoal text-white inline-block px-2 py-0.5">
-          {order.orderType === 'TAKE_AWAY'
-            ? 'TAKE AWAY'
-            : `DINE-IN${order.tableNumber ? ` • ${order.tableNumber.toUpperCase()}` : ''}`}
+        <div className="font-extrabold text-[12px] tracking-tight scale-y-125 origin-center mt-1 mb-1">
+          {receipt.orderTypeLabel}
         </div>
       </div>
 
-      {/* Metadata Pemesan */}
-      <div className="text-[11px] space-y-0.5 pb-2.5 mb-2.5 border-b border-dashed border-charcoal">
-        <div className="flex justify-between gap-2">
-          <span>PEMESAN:</span>
-          <span className="font-bold text-right">{order.customerName}</span>
-        </div>
-        {order.whatsapp && (
-          <div className="flex justify-between gap-2">
-            <span>WA&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:</span>
-            <span className="font-bold">{order.whatsapp}</span>
-          </div>
+      <div className="text-center text-[10px] tracking-tighter overflow-hidden whitespace-nowrap my-1.5 text-stone-500">
+        {singleDivider}
+      </div>
+
+      {/* 3. INFO TRANSAKSI, KASIR & PELANGGAN */}
+      <div className="text-[11px] space-y-0.5 whitespace-pre">
+        <div className="truncate">Waktu : {receipt.createdAtFormatted}</div>
+        <div className="truncate">Kasir : {receipt.cashierName}</div>
+        <div className="truncate">Nama  : {receipt.customerName}</div>
+        {receipt.whatsappNumber && (
+          <div className="truncate">WA    : {receipt.whatsappNumber}</div>
         )}
-        <div className="flex justify-between gap-2">
-          <span>WAKTU&nbsp;&nbsp;:</span>
-          <span>{order.createdAt} WIB</span>
+        <div className="truncate">Order : #{receipt.id}</div>
+      </div>
+
+      <div className="text-center text-[10px] tracking-tighter overflow-hidden whitespace-nowrap my-1.5 text-stone-700">
+        {doubleDivider}
+      </div>
+
+      {/* 4. DAFTAR MENU */}
+      <div>
+        <div className="font-extrabold mb-1">PESANAN:</div>
+        <div className="space-y-1.5">
+          {receipt.items.map((item, idx) => (
+            <div key={`${item.name}-${idx}`}>
+              <div className="flex justify-between gap-2">
+                <span className="min-w-0 break-words">
+                  {item.quantity}x {item.name}
+                </span>
+                <span className="shrink-0">{formatReceiptNumber(item.subtotal)}</span>
+              </div>
+              {item.sauce && (
+                <div className="pl-3 text-[11px]">+ {item.sauce}</div>
+              )}
+              {item.addons.length > 0 && (
+                <div className="pl-3 font-extrabold text-[11px]">
+                  {item.addons.map((addon, addonIdx) => (
+                    <div key={`${addon}-${addonIdx}`}>+ {String(addon).toUpperCase()}</div>
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
         </div>
       </div>
 
-      {/* Rincian Item Pesanan */}
-      <div className="space-y-2 pb-2.5 mb-2.5 border-b border-dashed border-charcoal">
-        {order.items.map((item, idx) => (
-          <div key={`${item.name}-${idx}`}>
-            <div className="flex justify-between gap-2 font-bold">
-              <span>
-                {item.qty}x {item.name}
-              </span>
-              <span className="shrink-0">{Number(item.subtotal).toLocaleString('id-ID')}</span>
-            </div>
-            {item.sauce && (
-              <div className="pl-3 text-[10px] text-stone-700">• Saus: {item.sauce}</div>
-            )}
-            {item.addRice && (
-              <div className="pl-3 text-[10px] font-extrabold">• + NASI</div>
-            )}
-          </div>
-        ))}
+      <div className="text-center text-[10px] tracking-tighter overflow-hidden whitespace-nowrap my-1.5 text-stone-500">
+        {singleDivider}
       </div>
 
-      {/* Blok Catatan Khusus NLP */}
-      {order.nlpTags && order.nlpTags.length > 0 && (
-        <div className="mb-3 border-2 border-charcoal bg-stone-100 p-2">
-          <div className="bg-charcoal text-white text-center text-[10px] font-extrabold py-0.5 mb-1.5 tracking-wide">
-            *** CATATAN KHUSUS (NLP) ***
-          </div>
-          <div className="space-y-1">
-            {order.nlpTags.map((tag, idx) => (
-              <div key={`${tag.label}-${idx}`} className="text-[11px] font-extrabold leading-tight">
-                ► {tag.label.toUpperCase()}: {tag.value.toUpperCase()}
-              </div>
+      {/* 5. CATATAN KHUSUS (Tebal, tanpa label NLP) */}
+      {receipt.extractedNotes.length > 0 ? (
+        <>
+          <div className="font-extrabold space-y-0.5">
+            <div>*** CATATAN KHUSUS ***</div>
+            {receipt.extractedNotes.map((note, idx) => (
+              <div key={`${note}-${idx}`}>- {note}</div>
             ))}
           </div>
-          {order.rawNote && (
-            <div className="text-[9px] text-stone-600 mt-1.5 pt-1 border-t border-dotted border-stone-400">
-              Note: &ldquo;{order.rawNote}&rdquo;
-            </div>
-          )}
-        </div>
-      )}
+          <div className="text-center text-[10px] tracking-tighter overflow-hidden whitespace-nowrap my-1.5 text-stone-500">
+            {singleDivider}
+          </div>
+        </>
+      ) : receipt.rawNote ? (
+        <>
+          <div className="font-extrabold space-y-0.5">
+            <div>*** CATATAN KHUSUS ***</div>
+            <div className="break-words">{receipt.rawNote}</div>
+          </div>
+          <div className="text-center text-[10px] tracking-tighter overflow-hidden whitespace-nowrap my-1.5 text-stone-500">
+            {singleDivider}
+          </div>
+        </>
+      ) : null}
 
-      {/* Total & Pembayaran */}
-      <div className="space-y-1 pb-3 mb-3 border-b border-dashed border-charcoal">
-        <div className="flex justify-between text-sm font-extrabold">
+      {/* 6. TOTAL (Tinggi 2x Tebal) & PEMBAYARAN (Normal Tebal) */}
+      <div className="font-extrabold">
+        <div className="flex justify-between items-baseline text-[13px] scale-y-125 origin-left py-0.5">
           <span>TOTAL</span>
-          <span>{formatRupiah(order.totalPrice)}</span>
+          <span>Rp {formatReceiptNumber(receipt.totalPrice)}</span>
         </div>
-        <div className="flex justify-between text-[11px] font-bold">
-          <span>BAYAR:</span>
-          <span>{order.paymentMethod === 'QRIS' ? 'QRIS (LUNAS)' : 'BAYAR DI KASIR'}</span>
-        </div>
+        <div className="mt-1">Bayar : {receipt.paymentLabel}</div>
       </div>
 
-      {/* Footer Telemetri */}
-      <div className="text-center text-[10px] space-y-1">
-        <div className="font-bold">{statusStamp}</div>
-        <div className="text-stone-500">Zero-Touch Auto-Print • RawBT 58mm</div>
-        <div className="pt-1 font-bold">-- TERIMA KASIH --</div>
+      <div className="text-center text-[10px] tracking-tighter overflow-hidden whitespace-nowrap my-1.5 text-stone-700">
+        {doubleDivider}
+      </div>
+
+      {/* 7. FOOTER */}
+      <div className="text-center text-[11px] space-y-0.5 pt-0.5">
+        <div>Terima kasih telah memesan!</div>
+        <div>Harap simpan nomor ini</div>
       </div>
     </div>
   );

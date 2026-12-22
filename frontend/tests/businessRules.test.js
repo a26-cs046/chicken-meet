@@ -9,11 +9,13 @@ import { filterMenuItems } from '../src/utils/fuzzySearch.js';
 import { extractNlpNote } from '../src/utils/nlpExtractor.js';
 import { menuItems } from '../src/utils/menuCatalog.js';
 import {
+  extractMenuListFromResponse,
   mapMenuFromApi,
   mapOrderFromApi,
   mapOrderToCreatePayload
 } from '../src/services/apiMapper.js';
-import { buildEscPosReceiptText } from '../src/utils/escPosBuilder.js';
+import { buildEscPosReceipt, escPosCmd } from '../src/utils/escPosBuilder.js';
+import { escPosStringToBytes } from '../src/utils/rawBtBridge.js';
 
 const sampleCart = [
   {
@@ -169,7 +171,41 @@ test('AC-10: Deteksi anomali urutan timestamp', () => {
   assert.equal(detectTimestampAnomaly(anomalyPrinted), true);
 });
 
-test('API Mapper mengonversi kontrak snake_case backend ke camelCase frontend dengan benar', () => {
+test('API Mapper mendukung envelope respons backend aktual (data.listMenu & Prisma camelCase)', () => {
+  const backendResponse = {
+    status: 'success',
+    success: true,
+    message: 'Get menu successed',
+    data: {
+      listMenu: [
+        {
+          id: 'M13',
+          name: 'Spicy Chicken Wings (5 pcs)',
+          category: 'Spicy Chicken Wings',
+          price: 17000,
+          variantsJson: {
+            sauces: ['Saus', 'Sambal Mercon', 'Sambal Matah', 'Bumbu Woku'],
+            can_add_rice: true
+          },
+          isAvailable: true
+        }
+      ]
+    }
+  };
+
+  const extracted = extractMenuListFromResponse(backendResponse);
+  assert.equal(extracted.length, 1);
+
+  const mapped = mapMenuFromApi(extracted[0]);
+  assert.equal(mapped.id, 'M13');
+  assert.equal(mapped.hasSauce, true);
+  assert.equal(mapped.variants.length, 4);
+  assert.equal(mapped.canAddRice, true);
+  assert.equal(mapped.isAvailable, true);
+  assert.ok(mapped.emoji);
+});
+
+test('API Mapper mengonversi kontrak payload POST /orders dan respons Prisma ke frontend dengan benar', () => {
   const mappedMenu = mapMenuFromApi({
     id: 'M12',
     name: 'Spicy Chicken Wings (4 pcs)',
@@ -182,7 +218,7 @@ test('API Mapper mengonversi kontrak snake_case backend ke camelCase frontend de
   assert.equal(mappedMenu.hasSauce, true);
   assert.equal(mappedMenu.canAddRice, true);
 
-  const createPayload = mapOrderToCreatePayload(
+  const takeAwayPayload = mapOrderToCreatePayload(
     {
       name: 'Dewi',
       orderType: 'TAKE_AWAY',
@@ -193,45 +229,91 @@ test('API Mapper mengonversi kontrak snake_case backend ke camelCase frontend de
     },
     sampleCart
   );
-  assert.equal(createPayload.customer_name, 'Dewi');
-  assert.equal(createPayload.order_type, 'TAKE_AWAY');
-  assert.equal(createPayload.items[0].menu_id, 'M06');
+  assert.equal(takeAwayPayload.customerName, 'Dewi');
+  assert.equal(takeAwayPayload.orderType, 'TAKE_AWAY');
+  assert.equal(takeAwayPayload.paymentMethod, 'QRIS');
+  assert.equal('tableNumber' in takeAwayPayload, false);
+  assert.equal(takeAwayPayload.items[0].menuId, 'M06');
+  assert.equal(takeAwayPayload.items[0].selectedVariant.addRice, true);
+
+  const dineInCashPayload = mapOrderToCreatePayload(
+    {
+      name: 'Sari',
+      orderType: 'DINE_IN',
+      whatsapp: '',
+      paymentMethod: 'CASH',
+      tableNumber: 'Meja 03',
+      note: ''
+    },
+    sampleCart
+  );
+  assert.equal(dineInCashPayload.tableNumber, 'Meja 03');
+  assert.equal(dineInCashPayload.whatsappNumber, '');
 
   const mappedOrder = mapOrderFromApi({
-    id: 'A010',
-    queue_number: 'A010',
-    customer_name: 'Dewi',
-    order_type: 'TAKE_AWAY',
-    payment_method: 'QRIS',
-    total_price: 29000,
+    id: 'ord-uuid-10',
+    queueNumber: 'A010',
+    customerName: 'Dewi',
+    orderType: 'TAKE_AWAY',
+    paymentMethod: 'QRIS',
+    totalPrice: 29000,
     status: 'COMPLETED',
-    created_at: '19:50:00',
-    completed_at: '19:40:00',
-    print_job: { status: 'PRINTED', printed_at: '19:50:02' },
-    order_items: [{ menu_name_snapshot: 'Sayap Mercon (3 Sayap)', quantity: 1, subtotal: 24000 }]
+    createdAt: '19:50:00',
+    completedAt: '19:40:00',
+    printJob: { id: 'pj-uuid-10', status: 'PRINTED', printedAt: '19:50:02' },
+    orderItems: [{ menuNameSnapshot: 'Sayap Mercon (3 Sayap)', quantity: 1, subtotal: 24000 }]
   });
   assert.equal(mappedOrder.queueNumber, '#A010');
+  assert.equal(mappedOrder.printJobId, 'pj-uuid-10');
   assert.equal(mappedOrder.isTimestampAnomaly, true);
 });
 
-test('ESC/POS 58mm menyertakan antrean, item, catatan NLP, dan total', () => {
-  const text = buildEscPosReceiptText({
+test('ESC/POS 58mm menghasilkan perintah biner dan layout struk sesuai standar 32 karakter', () => {
+  const payload = buildEscPosReceipt({
+    id: 'A005',
     queueNumber: '#A005',
     orderType: 'TAKE_AWAY',
     customerName: 'Raka',
     whatsapp: '081234567890',
-    createdAt: '19:55:00',
-    items: [{ name: 'Sayap Mercon (3 Sayap)', qty: 1, sauce: null, addRice: true, subtotal: 29000 }],
+    createdAtFormatted: '07/12/2026 19:55:00',
+    cashierName: 'Kiki',
+    items: [
+      {
+        name: 'Sayap Mercon (3 Sayap)',
+        qty: 1,
+        sauce: 'Sambal Mercon',
+        addRice: true,
+        subtotal: 29000
+      }
+    ],
     nlpTags: [{ label: 'Ayam', value: 'Dipisah' }],
     rawNote: 'ayamnya dipisah',
     totalPrice: 29000,
-    paymentMethod: 'QRIS',
-    printStatus: 'PRINTED',
-    printDuration: 2.3
+    paymentMethod: 'QRIS'
   });
-  assert.match(text, /#A005/);
-  assert.match(text, /Sayap Mercon \(3 Sayap\)/);
-  assert.match(text, /\+ NASI/);
-  assert.match(text, /AYAM: DIPISAH/);
-  assert.match(text, /Rp29\.000/);
+
+  assert.ok(payload.startsWith(escPosCmd.init));
+  assert.ok(payload.endsWith(escPosCmd.feedAndCut));
+  assert.match(payload, /WARUNG MERCON\n& CHICKEN MEET/);
+  assert.match(payload, /ANTREAN #A005/);
+  assert.match(payload, /\*\* TAKE AWAY \*\*/);
+  assert.match(payload, /Kasir : Kiki/);
+  assert.match(payload, /PESANAN:/);
+  assert.match(payload, /\+ Sambal Mercon/);
+  assert.doesNotMatch(payload, /Saus :/);
+  assert.match(payload, /\+ NASI/);
+  assert.doesNotMatch(payload, /\[\+\]/);
+  assert.match(payload, /\*\*\* CATATAN KHUSUS \*\*\*/);
+  assert.doesNotMatch(payload, /\(NLP\)/);
+  assert.match(payload, /- Ayam: Dipisah/);
+  assert.match(payload, /Rp 29\.000/);
+  assert.match(payload, /Bayar : QRIS - CEK BUKTI/);
+  assert.match(payload, /Terima kasih telah memesan!/);
+
+  const bytes = escPosStringToBytes(payload);
+  assert.ok(bytes instanceof Uint8Array);
+  assert.equal(bytes[0], 0x1b); // ESC
+  assert.equal(bytes[1], 0x40); // '@' (INIT)
+  assert.equal(bytes[bytes.length - 4], 0x1d); // GS
+  assert.equal(bytes[bytes.length - 3], 0x56); // 'V' (CUT)
 });

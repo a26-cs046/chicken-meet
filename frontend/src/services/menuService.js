@@ -1,39 +1,52 @@
 import { fetchMenus, fetchRecommendations, searchMenus } from './apiClient';
-import { mapMenuFromApi } from './apiMapper';
+import { extractMenuListFromResponse, mapMenuFromApi } from './apiMapper';
 import { filterMenuItems } from '../utils/fuzzySearch';
 
-const useBackendApi = import.meta.env.VITE_USE_BACKEND_API === 'true';
+// API-first secara default; hanya nonaktif jika VITE_USE_BACKEND_API="false"
+const useBackendApi = import.meta.env.VITE_USE_BACKEND_API !== 'false';
 
-export async function loadCatalogMenus(localCatalog = []) {
+export async function loadCatalogMenus(fallbackCatalog = []) {
   if (useBackendApi) {
     try {
       const response = await fetchMenus();
-      const rawList = Array.isArray(response?.data) ? response.data : response;
-      if (Array.isArray(rawList) && rawList.length > 0) {
+      const rawList = extractMenuListFromResponse(response);
+      if (Array.isArray(rawList)) {
         return {
           items: rawList.map(mapMenuFromApi).filter(Boolean),
-          source: 'api'
+          source: 'api',
+          error: null
         };
       }
-    } catch {
-      // Fallback ke katalog lokal saat backend belum tersedia
+    } catch (error) {
+      return {
+        items: fallbackCatalog,
+        source: 'fallback',
+        error: error?.response?.data?.message || error?.message || 'Gagal memuat menu dari database.'
+      };
     }
   }
 
   return {
-    items: localCatalog,
-    source: 'local-placeholder'
+    items: fallbackCatalog,
+    source: 'fallback',
+    error: null
   };
 }
 
-export async function searchCatalogMenus(query, selectedCategory, localCatalog = []) {
+export async function searchCatalogMenus(query, selectedCategory, currentCatalog = []) {
   const cleanQuery = String(query || '').trim();
+  if (!cleanQuery) {
+    return {
+      items: filterMenuItems(currentCatalog, '', selectedCategory),
+      source: 'catalog'
+    };
+  }
 
-  if (useBackendApi && cleanQuery) {
+  if (useBackendApi) {
     try {
       const response = await searchMenus(cleanQuery);
-      const rawList = Array.isArray(response?.data) ? response.data : response;
-      if (Array.isArray(rawList)) {
+      const rawList = extractMenuListFromResponse(response);
+      if (Array.isArray(rawList) && rawList.length > 0) {
         const mapped = rawList
           .map(mapMenuFromApi)
           .filter(Boolean)
@@ -42,48 +55,98 @@ export async function searchCatalogMenus(query, selectedCategory, localCatalog =
           );
         return { items: mapped, source: 'api' };
       }
-    } catch {
-      // Fallback ke RapidFuzz simulator lokal
+    } catch (error) {
+      // Backend mengembalikan 404 saat kata kunci typo belum memakai RapidFuzz;
+      // lanjutkan fallback fuzzy search pada katalog hasil database.
+      if (error?.response?.status && error.response.status !== 404) {
+        console.warn('Search API fallback:', error.message);
+      }
     }
   }
 
   return {
-    items: filterMenuItems(localCatalog, cleanQuery, selectedCategory),
-    source: 'local-placeholder'
+    items: filterMenuItems(currentCatalog, cleanQuery, selectedCategory),
+    source: 'fuzzy-fallback'
   };
 }
 
 export async function getCompanionRecommendations(cartItems = [], catalog = []) {
   if (!Array.isArray(cartItems) || cartItems.length === 0) {
-    return { items: [], reason: null, source: 'local-placeholder' };
+    return { items: [], reason: null, source: 'fallback' };
   }
 
   const hasMainDish = cartItems.some(
     (item) => item.category !== 'Minuman' && item.menuId !== 'M29'
   );
   if (!hasMainDish) {
-    return { items: [], reason: null, source: 'local-placeholder' };
+    return { items: [], reason: null, source: 'fallback' };
   }
 
   if (useBackendApi) {
     try {
-      const menuIds = cartItems.map((item) => item.menuId);
-      const response = await fetchRecommendations(menuIds);
-      const recommendedIds = response?.recommended_menu_ids || response?.recommendedMenuIds || [];
-      if (Array.isArray(recommendedIds) && recommendedIds.length > 0) {
-        const matched = recommendedIds
-          .map((id) => catalog.find((item) => item.id === id && item.isAvailable !== false))
-          .filter(Boolean);
+      const normalizedCartItems = cartItems.map((item) => ({
+        menuId: item.menuId,
+        name: item.name,
+        sauce: item.sauce || null,
+        qty: item.qty
+      }));
+      const response = await fetchRecommendations(normalizedCartItems);
+      const data = response?.data ?? response;
+      const rawRecommendations = Array.isArray(data)
+        ? data
+        : Array.isArray(data?.recommendations)
+          ? data.recommendations
+          : Array.isArray(data?.recommended_menu_ids || data?.recommendedMenuIds)
+            ? data.recommended_menu_ids || data.recommendedMenuIds
+            : [];
+
+      if (rawRecommendations.length > 0) {
+        const seenIds = new Set();
+        const matched = rawRecommendations
+          .map((entry) => {
+            if (typeof entry === 'string') {
+              return catalog.find(
+                (item) =>
+                  item.isAvailable !== false &&
+                  (item.id === entry || item.name.toLowerCase() === entry.toLowerCase())
+              );
+            }
+            const candidateId = entry?.menu_id || entry?.menuId || entry?.id;
+            const candidateName = String(entry?.menu || entry?.name || '').toLowerCase();
+            return catalog.find(
+              (item) =>
+                item.isAvailable !== false &&
+                ((candidateId && item.id === candidateId) ||
+                  (candidateName &&
+                    (item.name.toLowerCase() === candidateName ||
+                      item.name.toLowerCase().includes(candidateName))))
+            );
+          })
+          .filter((item) => {
+            if (!item || seenIds.has(item.id)) return false;
+            seenIds.add(item.id);
+            return true;
+          });
+
         if (matched.length > 0) {
+          const rawReason =
+            data?.reason ||
+            rawRecommendations.find((entry) => typeof entry?.reason === 'string' && entry.reason)
+              ?.reason ||
+            '';
+          const cleanReason = rawReason
+            .replace(/\s*\([^)]*(confidence|lift)[^)]*\)/gi, '')
+            .replace(/\.+$/, '')
+            .trim();
           return {
             items: matched,
-            reason: response?.reason || 'Cocok buat redain pedas Mercon 🧊',
+            reason: cleanReason || 'Cocok buat redain pedas Mercon 🧊',
             source: 'api'
           };
         }
       }
     } catch {
-      // Fallback ke rekomendasi rule-based lokal
+      // Fallback ke rekomendasi rule-based saat endpoint /recommendations belum aktif
     }
   }
 
@@ -95,6 +158,6 @@ export async function getCompanionRecommendations(cartItems = [], catalog = []) 
   return {
     items: localDrinks,
     reason: 'Cocok buat redain pedas Mercon 🧊',
-    source: 'local-placeholder'
+    source: 'fallback'
   };
 }

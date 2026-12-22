@@ -11,18 +11,30 @@ export default function OrderDetailPage() {
   const { orders, findOrderByCode, showToast } = useOrderContext();
 
   const [isRefreshing, setIsRefreshing] = useState(false);
-  const [dataSource, setDataSource] = useState('local-placeholder');
   const [trackedOrder, setTrackedOrder] = useState(() => findOrderByCode(orderId));
 
   useEffect(() => {
-    setTrackedOrder(findOrderByCode(orderId));
-  }, [orderId, orders, findOrderByCode]);
+    let isCancelled = false;
+
+    const syncOrderFromApi = async () => {
+      const result = await trackOrderStatus(orderId, orders);
+      if (!isCancelled) {
+        setTrackedOrder(result.order);
+      }
+    };
+
+    syncOrderFromApi();
+    const intervalId = window.setInterval(syncOrderFromApi, 5000);
+    return () => {
+      isCancelled = true;
+      window.clearInterval(intervalId);
+    };
+  }, [orderId, orders]);
 
   const handleRefreshStatus = async () => {
     setIsRefreshing(true);
     const result = await trackOrderStatus(orderId, orders);
     setTrackedOrder(result.order);
-    setDataSource(result.source);
     window.setTimeout(() => {
       setIsRefreshing(false);
       showToast(
@@ -65,8 +77,8 @@ export default function OrderDetailPage() {
               <h1 className="text-base sm:text-lg font-extrabold text-charcoal leading-tight">
                 Status &amp; Progress Pesanan
               </h1>
-              <p className="text-xs text-stone-500 font-mono">
-                /order/{orderId} • {dataSource === 'api' ? 'Live API' : 'Local Placeholder'}
+              <p className="text-xs text-stone-500">
+                Warung Mercon &amp; Chicken Meet
               </p>
             </div>
           </div>
@@ -171,7 +183,13 @@ export default function OrderDetailPage() {
                         {item.addRice && (
                           <>
                             {' '}
-                            • <strong className="text-flame">+ Nasi</strong>
+                            • <strong className="text-flame">+ {item.riceType || 'Nasi'}</strong>
+                          </>
+                        )}
+                        {!item.addRice && item.riceType && (
+                          <>
+                            {' '}
+                            • <strong className="text-emerald-700">{item.riceType}</strong>
                           </>
                         )}
                       </div>
@@ -183,26 +201,12 @@ export default function OrderDetailPage() {
                 ))}
               </div>
 
-              {trackedOrder.nlpTags && trackedOrder.nlpTags.length > 0 && (
+              {trackedOrder.rawNote && (
                 <div className="pt-3 border-t border-stone-100">
-                  <div className="text-[11px] font-extrabold uppercase tracking-wider text-sky-700 mb-2">
-                    ✨ Catatan Khusus untuk Dapur
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {trackedOrder.nlpTags.map((tag, idx) => (
-                      <span
-                        key={`${tag.label}-${idx}`}
-                        className="px-2.5 py-1 rounded-lg bg-charcoal text-ambercrispy font-mono text-xs font-bold"
-                      >
-                        [{tag.label}: {tag.value}]
-                      </span>
-                    ))}
-                  </div>
-                  {trackedOrder.rawNote && (
-                    <div className="text-[11px] text-stone-400 mt-1.5 italic">
-                      Asli: &ldquo;{trackedOrder.rawNote}&rdquo;
-                    </div>
-                  )}
+                  <div className="text-xs font-extrabold text-charcoal mb-1">Catatan Pesanan</div>
+                  <p className="text-xs text-stone-600 bg-stone-50 border border-stone-200/80 rounded-xl px-3 py-2">
+                    &ldquo;{trackedOrder.rawNote}&rdquo;
+                  </p>
                 </div>
               )}
 
